@@ -122,6 +122,16 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 .chip-day[data-leg=Makkah]{border-bottom-color:var(--deep)}
 .badge{display:inline-block;margin:2px 0 4px;background:#fff1cf;color:#6b4a06;border-radius:100px;padding:3px 11px;font-size:.8rem;font-weight:720;line-height:1.35}
 .chip-day[data-leg=Road]{border-bottom-color:#d8a94a;background:#fff8e6}
+.stays{display:grid;gap:8px;margin:0 0 14px}
+.place-list .stays{grid-column:1/-1;margin:0}
+.stay{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px 12px;line-height:1.3}
+.stay>div{flex:1;min-width:0}
+.stay b{display:block}
+.stay small{display:block;color:var(--soft);font-size:.86rem}
+.stay .glyph{background:var(--mint);color:var(--green)}
+.pinlink{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:100px;background:var(--mint);color:var(--green);font-weight:720;font-size:.88rem;text-decoration:none;white-space:nowrap}
+.stayline{margin-top:10px!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;color:var(--ink)!important;font-weight:650}
+.stay-edit{display:grid;gap:6px;margin-top:10px}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:4px 0 18px}
 .flow button{position:relative;background:none;padding:0 2px;color:var(--soft);font-size:.78rem;font-weight:720;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px}
 .flow button::before{content:"";position:absolute;top:19px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:var(--line)}
@@ -207,7 +217,7 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 <div class="route-strip" id="route-strip"></div>
 </section>
 <section class="view" id="plan" aria-labelledby="plan-title"><div class="eyebrow">Your itinerary</div><h2 id="plan-title" tabindex="-1">Day by day</h2><p class="lead">Tap a day to jump to it. Open Customise to make the plan your own.</p>
-<div class="layout"><div><details class="custom" id="customise"><summary>Customise this plan<small id="plan-summary"></small></summary><div class="detail form"><div class="form-row"><label class="field">Trip name<input id="f-name" type="text" maxlength="40" autocomplete="off"></label><label class="field"><span id="l-start">Arrival date</span><input id="f-start" type="date"></label></div><p class="hint" id="leave-hint"></p><div><div class="group-label" id="l-route">Route</div><div class="control" id="route-options" role="group" aria-labelledby="l-route"><button type="button" data-route="mm">Madinah → Makkah</button><button type="button" data-route="km">Makkah → Madinah</button><button type="button" data-route="k">Makkah only</button></div></div><div class="form-row"><div id="madinah-stepper"><div class="group-label" id="l-madinah">Nights in Madinah</div><div class="stepper" role="group" aria-labelledby="l-madinah"><button type="button" data-step="madinah" data-delta="-1" aria-label="One night fewer">−</button><output id="n-madinah" aria-live="polite"></output><button type="button" data-step="madinah" data-delta="1" aria-label="One night more">+</button></div></div><div><div class="group-label" id="l-nights">Nights in Makkah</div><div class="stepper" role="group" aria-labelledby="l-nights"><button type="button" data-step="nights" data-delta="-1" aria-label="One night fewer">−</button><output id="n-makkah" aria-live="polite"></output><button type="button" data-step="nights" data-delta="1" aria-label="One night more">+</button></div></div></div><div id="early-field"><div class="group-label" id="l-early">Part of the group leaves Makkah after</div><div class="stepper" role="group" aria-labelledby="l-early"><button type="button" data-step="early" data-delta="-1" aria-label="One night fewer">−</button><output id="n-early" aria-live="polite"></output><button type="button" data-step="early" data-delta="1" aria-label="One night more">+</button></div></div><div><div class="group-label" id="l-transport">Getting around</div><div class="control" id="transport-options" role="group" aria-labelledby="l-transport"><button type="button" data-transport="drive">Self-drive</button><button type="button" data-transport="train">Fly + train</button></div></div><div id="origin-field"><div class="group-label" id="l-origin">Driving from</div><div class="control" id="origin-options" role="group" aria-labelledby="l-origin"><button type="button" data-origin="qatar">Qatar</button><button type="button" data-origin="other">Somewhere else</button></div></div><div id="stops-field"><div class="group-label">Overnight stop on the road</div><label class="check"><input type="checkbox" data-flag="outStop"><span>On the way there</span></label><label class="check"><input type="checkbox" data-flag="backStop"><span>On the way back</span></label></div><div><div class="group-label">Visits to include</div><div class="visits"><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="quba"><span>Quba Mosque</span></label><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="uhud"><span>Mount Uhud</span></label><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="qiblatayn"><span>Qiblatayn Mosque</span></label><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="baqi"><span>Al-Baqi‘</span></label><label class="check"><input type="checkbox" data-group="visits" data-index="hira"><span>Hira exhibition</span></label><label class="check"><input type="checkbox" data-group="visits" data-index="hajj"><span>Hajj sites drive-by</span></label></div><p class="hint" id="plan-hint" role="status" hidden></p></div><div class="actions"><button class="secondary" id="share-plan" type="button">Copy link to this plan</button><button class="secondary" id="reset-plan" type="button">Reset to the original plan</button></div><label class="field" hidden>Link to this plan<input id="share-link" type="text" readonly></label><p class="hint" id="share-status" role="status" hidden></p><p class="hint">Your plan, notes and ticks are saved in this browser only.</p></div></details><div class="strip" id="trip-strip" role="group" aria-label="Trip at a glance"></div><div class="stack" id="days"></div></div><aside class="stack">
+<div class="layout"><div><details class="custom" id="customise"><summary>Customise this plan<small id="plan-summary"></small></summary><div class="detail form"><div class="form-row"><label class="field">Trip name<input id="f-name" type="text" maxlength="40" autocomplete="off"></label><label class="field"><span id="l-start">Arrival date</span><input id="f-start" type="date"></label></div><p class="hint" id="leave-hint"></p><div><div class="group-label" id="l-route">Route</div><div class="control" id="route-options" role="group" aria-labelledby="l-route"><button type="button" data-route="mm">Madinah → Makkah</button><button type="button" data-route="km">Makkah → Madinah</button><button type="button" data-route="k">Makkah only</button></div></div><div class="form-row"><div id="madinah-stepper"><div class="group-label" id="l-madinah">Nights in Madinah</div><div class="stepper" role="group" aria-labelledby="l-madinah"><button type="button" data-step="madinah" data-delta="-1" aria-label="One night fewer">−</button><output id="n-madinah" aria-live="polite"></output><button type="button" data-step="madinah" data-delta="1" aria-label="One night more">+</button></div></div><div><div class="group-label" id="l-nights">Nights in Makkah</div><div class="stepper" role="group" aria-labelledby="l-nights"><button type="button" data-step="nights" data-delta="-1" aria-label="One night fewer">−</button><output id="n-makkah" aria-live="polite"></output><button type="button" data-step="nights" data-delta="1" aria-label="One night more">+</button></div></div></div><div id="early-field"><div class="group-label" id="l-early">Part of the group leaves Makkah after</div><div class="stepper" role="group" aria-labelledby="l-early"><button type="button" data-step="early" data-delta="-1" aria-label="One night fewer">−</button><output id="n-early" aria-live="polite"></output><button type="button" data-step="early" data-delta="1" aria-label="One night more">+</button></div></div><div><div class="group-label" id="l-transport">Getting around</div><div class="control" id="transport-options" role="group" aria-labelledby="l-transport"><button type="button" data-transport="drive">Self-drive</button><button type="button" data-transport="train">Fly + train</button></div></div><div id="origin-field"><div class="group-label" id="l-origin">Driving from</div><div class="control" id="origin-options" role="group" aria-labelledby="l-origin"><button type="button" data-origin="qatar">Qatar</button><button type="button" data-origin="other">Somewhere else</button></div></div><div id="stops-field"><div class="group-label">Overnight stop on the road</div><label class="check"><input type="checkbox" data-flag="outStop"><span>On the way there</span></label><label class="check"><input type="checkbox" data-flag="backStop"><span>On the way back</span></label></div><div id="stay-fields"><div class="group-label">Where you are staying</div><div class="stay-edit" data-stay-row="out"><label class="field">Overnight on the way there<input type="text" data-stay="out" data-part="name" maxlength="60" autocomplete="off" placeholder="Name of the place"></label><div class="field"><input type="url" inputmode="url" data-stay="out" data-part="url" autocomplete="off" placeholder="Paste a Google Maps link" aria-label="Map link: Overnight on the way there"></div></div><div class="stay-edit" data-stay-row="madinah"><label class="field">In Madinah<input type="text" data-stay="madinah" data-part="name" maxlength="60" autocomplete="off" placeholder="Name of the place"></label><div class="field"><input type="url" inputmode="url" data-stay="madinah" data-part="url" autocomplete="off" placeholder="Paste a Google Maps link" aria-label="Map link: In Madinah"></div></div><div class="stay-edit" data-stay-row="makkah"><label class="field">In Makkah<input type="text" data-stay="makkah" data-part="name" maxlength="60" autocomplete="off" placeholder="Name of the place"></label><div class="field"><input type="url" inputmode="url" data-stay="makkah" data-part="url" autocomplete="off" placeholder="Paste a Google Maps link" aria-label="Map link: In Makkah"></div></div><div class="stay-edit" data-stay-row="back"><label class="field">Overnight on the way back<input type="text" data-stay="back" data-part="name" maxlength="60" autocomplete="off" placeholder="Name of the place"></label><div class="field"><input type="url" inputmode="url" data-stay="back" data-part="url" autocomplete="off" placeholder="Paste a Google Maps link" aria-label="Map link: Overnight on the way back"></div></div></div><div><div class="group-label">Visits to include</div><div class="visits"><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="quba"><span>Quba Mosque</span></label><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="uhud"><span>Mount Uhud</span></label><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="qiblatayn"><span>Qiblatayn Mosque</span></label><label class="check" data-madinah><input type="checkbox" data-group="visits" data-index="baqi"><span>Al-Baqi‘</span></label><label class="check"><input type="checkbox" data-group="visits" data-index="hira"><span>Hira exhibition</span></label><label class="check"><input type="checkbox" data-group="visits" data-index="hajj"><span>Hajj sites drive-by</span></label></div><p class="hint" id="plan-hint" role="status" hidden></p></div><div class="actions"><button class="secondary" id="share-plan" type="button">Copy link to this plan</button><button class="secondary" id="reset-plan" type="button">Reset to the original plan</button></div><label class="field" hidden>Link to this plan<input id="share-link" type="text" readonly></label><p class="hint" id="share-status" role="status" hidden></p><p class="hint">Your plan, notes and ticks are saved in this browser only.</p></div></details><div class="strip" id="trip-strip" role="group" aria-label="Trip at a glance"></div><div class="stays" id="stays"></div><div class="stack" id="days"></div></div><aside class="stack">
 <div class="well" id="friday-note" hidden></div>
 <div class="card"><h3>Getting there and around</h3><div id="transport-copy"></div></div>
 <div class="card"><h3>Family travel checklist</h3><p id="plan-prep-status" role="status"></p><a class="ref" href="#prep">Open checklist</a></div>
@@ -245,14 +255,18 @@ const data = JSON.parse(document.getElementById('guide-data').textContent);
 const byId = id => document.getElementById(id);
 const storageKey = 'my-umrah-journey-dec-2026-v1';
 const planDefaults = {name:'My Umrah Journey', start:'2026-12-16', route:'mm', madinah:2, nights:5, early:3, outStop:true, backStop:true, transport:'drive', origin:'qatar',
-  visits:{quba:true, uhud:true, qiblatayn:true, baqi:true, hira:true, hajj:true}};
+  visits:{quba:true, uhud:true, qiblatayn:true, baqi:true, hira:true, hajj:true},
+  stays:{out:{name:'Airbnb in Malham (north-west of Riyadh)', url:'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9'},
+    madinah:{name:'', url:'https://maps.app.goo.gl/oh82DRQoFhFMczCA7'},
+    makkah:{name:'Courtyard by Marriott Makkah', url:'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8'},
+    back:{name:'', url:''}}};
 const defaults = {...planDefaults, kids:false, city:'Madinah', steps:{}, prep:{}, counts:{}, dhikr:'subhan', notes:{}};
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
 const state = {...defaults, ...saved};
 state.visits = {...planDefaults.visits, ...(saved.visits || {})};
 for (const key of ['steps','prep','counts','notes']) if (!state[key] || typeof state[key] !== 'object') state[key] = {};
-const PLAN_VERSION = 2;
+const PLAN_VERSION = 3;
 if (saved.planVersion !== PLAN_VERSION) {
   Object.assign(state, JSON.parse(JSON.stringify(planDefaults)));
   state.planVersion = PLAN_VERSION;
@@ -273,13 +287,26 @@ function sanitize() {
   if (!['drive','train'].includes(state.transport)) state.transport = planDefaults.transport;
   if (!['qatar','other'].includes(state.origin)) state.origin = planDefaults.origin;
   state.name = String(state.name ?? '').slice(0, 40);
+  const stays = state.stays && typeof state.stays === 'object' ? state.stays : {};
+  state.stays = {};
+  for (const key of ['out','madinah','makkah','back']) {
+    const stay = stays[key] || {};
+    state.stays[key] = {name:String(stay.name ?? '').slice(0, 60), url:String(stay.url ?? '').slice(0, 300)};
+  }
 }
+const stayFallback = {out:'Overnight stop', madinah:'Madinah hotel', makkah:'Makkah hotel', back:'Overnight stop'};
+const stayURL = key => { const url = state.stays[key].url.trim(); return /^https:\/\/[^\s"<>]+$/.test(url) ? url : ''; };
+const stayName = (key, fallback) => state.stays[key].name.trim() || fallback || stayFallback[key];
+const stayLink = (key, label) => { const url = stayURL(key); return url ? '<a class="pinlink" href="'+esc(url)+'" target="_blank" rel="noopener">'+label+'</a>' : ''; };
+const hasStay = key => Boolean(state.stays[key].name.trim() || stayURL(key));
 try {
   const shared = new URLSearchParams(location.search).get('plan');
   if (shared) {
     const plan = JSON.parse(shared);
     Object.assign(state, {name:plan.n, start:plan.s, route:plan.r, madinah:plan.m, nights:plan.k, early:plan.e || 0, outStop:Boolean(plan.os), backStop:Boolean(plan.bs), transport:plan.t, origin:plan.o});
     if (Array.isArray(plan.v)) for (const key of Object.keys(state.visits)) state.visits[key] = plan.v.includes(key);
+    state.stays = {};
+    if (plan.st && typeof plan.st === 'object') for (const key of Object.keys(plan.st)) state.stays[key] = {name:plan.st[key][0], url:plan.st[key][1]};
     history.replaceState(null, '', location.pathname + location.hash);
     sanitize();
     save();
@@ -362,9 +389,31 @@ function childTip(text) {
   return '<div class="child" '+(state.kids ? '' : 'hidden')+'><b>For kids</b> · '+text+'</div>';
 }
 
+function stayList(t) {
+  const list = [], qatar = state.origin === 'qatar';
+  const add = (key, label, fallback, from, to) => list.push({key, label, fallback, from, to});
+  if (t.pre) add('out', 'Overnight on the way there', qatar ? 'Riyadh stop' : 'Overnight stop', t.first, t.date(0));
+  const madinah = () => add('madinah', 'Madinah', 'Madinah hotel', t.date(t.madinah[0]), t.date(t.madinah[1]));
+  const makkah = () => add('makkah', 'Makkah', 'Makkah hotel', t.date(t.makkah[0]), t.date(t.makkah[1]));
+  if (state.route === 'mm') { madinah(); makkah(); }
+  else { makkah(); if (state.route === 'km') madinah(); }
+  if (t.post) add('back', 'Overnight on the way back', qatar ? 'Riyadh stop' : 'Overnight stop', t.date(t.total), t.last);
+  return list;
+}
+function stayRow(item) {
+  const nights = Math.round((item.to - item.from) / DAY);
+  return '<div class="stay"><span class="glyph" aria-hidden="true">⌂</span><div><b>'+esc(stayName(item.key, item.fallback))+'</b><small>'+item.label+' · '+span(item.from, item.to)+' · '+nightsText(nights)+'</small></div>'
+    +(stayLink(item.key, 'Open pin') || '<small>No pin yet</small>')+'</div>';
+}
+function stayLine(key) {
+  if (!key || !hasStay(key)) return '';
+  return '<p class="stayline"><span><span class="label">Staying at</span>'+esc(stayName(key))+'</span>'+stayLink(key, 'Open pin')+'</p>';
+}
 function buildDays(t) {
   const v = state.visits, drive = state.transport === 'drive', qatar = state.origin === 'qatar', M = t.M, K = t.K, E = t.E;
-  const stop = qatar ? 'Riyadh' : 'your overnight stop';
+  const malham = t.pre && /malham/i.test(state.stays.out.name);
+  const stop = malham ? 'Malham' : qatar ? 'Riyadh' : 'your overnight stop';
+  const nm = (key, fallback) => esc(stayName(key, fallback));
   const legTime = drive ? 'About 4–5 hours by road, plus stops' : 'About 2–2½ hours by train, plus station time';
   const loop = [v.quba && 'Quba', v.uhud && 'Uhud', v.qiblatayn && 'Qiblatayn'].filter(Boolean);
   const usual = ['First part of the day','Later in the day'];
@@ -373,9 +422,9 @@ function buildDays(t) {
 
   const driveOut = () => qatar
     ? {kind:'driveOut', city:'Road', tag:'Drive', title:'Doha to Riyadh', labels:['Doha to the border','Border to Riyadh'],
-        bullets:['9:00 am: leave Doha','About 10:00 am: Abu Samra → Salwa border','Passports, car papers and Saudi insurance to hand','About 5½ hours from the border to Riyadh','Lunch stop: Al-Ahsa (Hofuf), roughly halfway','Overnight in Riyadh and an early night'],
+        bullets:['9:00 am: leave Doha','About 10:00 am: Abu Samra → Salwa border','Passports, car papers and Saudi insurance to hand','About 5½ hours from the border to Riyadh','Lunch stop: Al-Ahsa (Hofuf), roughly halfway','Overnight: '+nm('out', 'Riyadh')].concat(malham ? ['Malham is about 45 minutes north-west of Riyadh'] : [], ['Early night: tomorrow is the longest drive']),
         first:'Leave Doha at 9:00 am and reach the Abu Samra crossing at about 10:00 am. Have passports, residence IDs, vehicle registration and Saudi motor insurance ready. Queues vary, and Metrash pre-registration can open a faster lane on the Qatar side.',
-        second:'From Salwa it is about 480 km to Riyadh. Al-Ahsa (Hofuf), a UNESCO-listed oasis, is roughly halfway and makes a natural lunch, fuel and prayer stop. Check in at your Riyadh hotel, refuel for the morning and sleep early, because tomorrow is the longest drive.',
+        second:'From Salwa it is about 480 km to Riyadh. Al-Ahsa (Hofuf), a UNESCO-listed oasis, is roughly halfway and makes a natural lunch, fuel and prayer stop. '+(malham ? 'Malham is about 67 km north-west of Riyadh, roughly 45 minutes further on. ' : '')+'Check in at '+nm('out', 'your Riyadh hotel')+', refuel for the morning and sleep early, because tomorrow is the longest drive.'+(malham ? ' Check tomorrow’s route to Madinah from Malham on live maps before you sleep.' : ''),
         child:'Say the travel dua with your family as the car sets off.'}
     : {kind:'driveOut', city:'Road', tag:'Drive', title:'Drive to your overnight stop', labels:['Setting off','On the road'],
         bullets:['Leave in good time for the border','Passports, car papers and Saudi insurance to hand','Plan fuel, meal and prayer stops','Overnight stop and an early night'],
@@ -401,7 +450,7 @@ function buildDays(t) {
       day.labels = ['On the road','Arrival'];
       day.bullets = ['Leave '+stop+' early'+(qatar ? ': about 8 hours of driving' : '')]
         .concat(qatar ? ['Fill up at Qassim (Buraydah): fuel is sparse after it'] : [], ['Check in and save the hotel pin and nearest mosque gate','Pray at the Prophet’s Mosque if timing allows','Rawdah slot whenever it is assigned (adults only)']);
-      day.first = qatar ? 'Leave Riyadh early. Madinah is about 840 km away, around 8 hours of driving plus stops. Fill the tank at Qassim (Buraydah), because fuel stations are sparse on the stretch after it. Rotate drivers and aim to arrive before dark.'
+      day.first = qatar ? 'Leave '+stop+' early. Madinah is about 840 km from Riyadh, around 8 hours of driving plus stops. Fill the tank at Qassim (Buraydah), because fuel stations are sparse on the stretch after it. Rotate drivers and aim to arrive before dark.'
         : 'Leave your overnight stop early, rotate drivers and aim to reach Madinah before dark.';
       day.second = madinahStay()+' Attend a prayer at Al-Masjid an-Nabawi if timing allows, and use your Rawdah appointment whenever it is assigned.'+rawdahNote;
     }
@@ -565,6 +614,8 @@ function buildDays(t) {
       : day.kind === 'makkah' || day.kind === 'madinah' ? 'Friday: go early for Jumu‘ah and expect crowds and road closures'
       : 'Friday: plan the journey around Jumu‘ah');
   });
+  const stayOf = {driveOut:'out', arriveMadinah:'madinah', toMadinah:'madinah', toMakkah:'makkah', arriveMakkah:'makkah'};
+  days.forEach(day => { day.stay = stayOf[day.kind] || (day.kind === 'depart' && t.post ? 'back' : ''); });
   const tags = {'Arrive in Madinah':'Arrive','Explore Madinah':'Visits','A quiet day at the Prophet’s Mosque':'Mosque','Madinah to Makkah':'Travel','Arrive in Makkah and perform Umrah':'Umrah','A quiet Haram day':'Haram','Hira Cultural District':'Hira','Haram and the Hajj sites':'Hajj sites','Another day in Makkah':'Haram','Makkah to Madinah':'Travel'};
   days.forEach(day => { day.tag = day.tag || tags[day.title] || 'Depart'; });
   return {days, unplaced};
@@ -640,6 +691,9 @@ function renderPlan() {
     button.disabled = value < low || value > high;
   });
   document.querySelectorAll('[data-flag]').forEach(input => { input.checked = Boolean(state[input.dataset.flag]); });
+  const active = stayList(t).map(item => item.key);
+  document.querySelectorAll('[data-stay-row]').forEach(row => { row.hidden = !active.includes(row.dataset.stayRow); });
+  document.querySelectorAll('[data-stay]').forEach(input => { if (document.activeElement !== input) input.value = state.stays[input.dataset.stay][input.dataset.part]; });
   document.querySelectorAll('[data-group="visits"]').forEach(input => {
     input.checked = Boolean(state.visits[input.dataset.index]);
     input.closest('label').hidden = state.route === 'k' && input.closest('label').hasAttribute('data-madinah');
@@ -656,10 +710,12 @@ function renderPlan() {
     const date = t.date(index - t.pre), key = iso(date), note = state.notes[key] || '';
     return '<article class="card day" id="day-'+index+'" tabindex="-1"><div><div class="date">'+dShort(date).toUpperCase()+' · '+fmt(date, {weekday:'short'}).toUpperCase()+'</div><div class="kicker">'+(day.city === 'Road' ? 'On the road' : day.city)+'</div><div class="daynum">Day '+(index+1)+' of '+days.length+'</div></div><div><h3>'+day.title+'</h3>'+(day.badge ? '<div class="badge">'+day.badge+'</div>' : '')
       +'<ul class="glance">'+day.bullets.map(text => '<li>'+text+'</li>').join('')+'</ul>'
+      +stayLine(day.stay)
       +'<p class="mynote" data-note-view="'+key+'"'+(note ? '' : ' hidden')+'>'+esc(note)+'</p>'+childTip(day.child)
       +'<details><summary>Full plan and my notes</summary><div class="detail"><span class="slot">'+day.labels[0]+'</span><p>'+day.first+'</p><span class="slot">'+day.labels[1]+'</span><p>'+day.second+'</p>'
       +'<label class="field note">My notes for this day<textarea data-note="'+key+'" rows="3" placeholder="Flight times, bookings, who is doing what">'+esc(note)+'</textarea></label></div></details></div></article>';
   }).join('');
+  byId('stays').innerHTML = stayList(t).map(stayRow).join('');
   const friday = days.findIndex((_, index) => t.date(index - t.pre).getUTCDay() === 5);
   byId('friday-note').hidden = friday < 0;
   if (friday >= 0) {
@@ -678,7 +734,7 @@ function transportCard(t) {
   if (drive) {
     stops.push(qatar ? ['Doha', dShort(t.first)+(t.pre ? ' · leave 9:00 am' : ' · leave very early')] : ['Home', dShort(t.first)]);
     if (qatar) stops.push(['Abu Samra → Salwa', t.pre ? 'Border, about 10:00 am' : 'Border crossing']);
-    if (t.pre) stops.push([qatar ? 'Riyadh' : 'Overnight stop', 'Overnight '+dShort(t.first)]);
+    if (t.pre) stops.push([esc(stayName('out', qatar ? 'Riyadh' : 'Overnight stop')), 'Overnight '+dShort(t.first)]);
   } else stops.push(['Flight in', route === 'mm' ? 'To Madinah' : 'Usually to Jeddah']);
   const madinah = when => ['Madinah', dShort(when)+' · '+nightsText(t.M)];
   const makkah = when => ['Makkah', dShort(when)+' · '+nightsText(t.K)+' · Umrah'];
@@ -688,7 +744,7 @@ function transportCard(t) {
     if (route === 'km') stops.push(madinah(t.date(t.transfer)));
   }
   if (t.E) stops.push([t.E+'-night group heads home', dShort(t.date(t.makkah[0] + t.E))]);
-  if (drive && t.post) stops.push([qatar ? 'Riyadh' : 'Overnight stop', 'Overnight '+dShort(t.date(t.total))]);
+  if (drive && t.post) stops.push([esc(stayName('back', qatar ? 'Riyadh' : 'Overnight stop')), 'Overnight '+dShort(t.date(t.total))]);
   stops.push([drive ? (qatar ? 'Doha' : 'Home') : 'Journey home', dShort(t.last)]);
   const between = route === 'k' ? [] : [drive ? 'Between the cities: about 4–5 hours plus stops' : 'Between the cities: Haramain train, about 2–2½ hours'];
   let tips;
@@ -894,7 +950,9 @@ function renderPlaces() {
     byId('map').insertAdjacentHTML('beforeend','<p class="refs subhead">'+link(routeURL, state.route === 'mm' ? 'Driving route via the miqat' : 'Driving route to Madinah')+'</p>');
   }
   const list = transfer ? map.list.map(id => data.places.find(item => item[1] === id)) : data.places.filter(item=>item[0]===state.city);
-  byId('place-list').innerHTML = list.map(([,id,name,area,history,action,query,key,label,why,todo]) =>
+  const stayKeys = state.city === 'Madinah' ? ['madinah'] : state.city === 'Makkah' ? ['makkah'] : ['out','back'];
+  const stayRows = stayList(trip()).filter(item => stayKeys.includes(item.key) && hasStay(item.key)).map(stayRow).join('');
+  byId('place-list').innerHTML = (stayRows ? '<div class="stays"><span class="label">Your stay</span>'+stayRows+'</div>' : '') + list.map(([,id,name,area,history,action,query,key,label,why,todo]) =>
     '<article class="card" tabindex="-1" id="place-'+id+'"><div class="tile-head"><div><div class="kicker">'+area+'</div><h3>'+name+'</h3></div>'+mini(id)+'</div>'
     +'<p class="why"><span class="label">Why it matters</span>'+why+'</p><span class="label">What to do</span>'+ticks(todo)
     +'<div class="refs">'+link(mapLink(query),'Open map')+(key?link(data.sources[key],label):'')+'</div>'
@@ -922,6 +980,8 @@ function renderAll() {
 }
 function sharePlan() {
   const plan = {n:tripName(), s:state.start, r:state.route, m:state.madinah, k:state.nights, e:state.early, os:state.outStop, bs:state.backStop, t:state.transport, o:state.origin, v:Object.keys(state.visits).filter(key => state.visits[key])};
+  plan.st = {};
+  for (const key of Object.keys(state.stays)) if (hasStay(key)) plan.st[key] = [state.stays[key].name.trim(), stayURL(key)];
   const url = location.href.split(/[?#]/)[0] + '?plan=' + encodeURIComponent(JSON.stringify(plan));
   const field = byId('share-link'), status = byId('share-status');
   field.parentElement.hidden = false;
@@ -973,6 +1033,10 @@ document.addEventListener('input',event => {
   if (field.id === 'f-name') {
     state.name = field.value.slice(0, 40);
     renderHero(trip());
+    save();
+  } else if (field.dataset.stay) {
+    state.stays[field.dataset.stay][field.dataset.part] = field.value;
+    renderAll();
     save();
   } else if (field.dataset.note) {
     const key = field.dataset.note, text = field.value.trim();
