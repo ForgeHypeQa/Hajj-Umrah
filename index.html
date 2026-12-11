@@ -346,7 +346,7 @@ const planDefaults = {name:'My Umrah Journey', start:'2026-12-16', route:'mm', m
   visits:{quba:true, uhud:true, qiblatayn:true, baqi:true, hira:true, hajj:true},
   stays:{out:{name:'Airbnb in Malham (north-west of Riyadh)', url:'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9'},
     madinah:{name:'Airbnb in Madinah', url:'https://maps.app.goo.gl/jFJ4erpiVxbEG5Kq8'},
-    makkah:{name:'Courtyard by Marriott Makkah', url:'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8'},
+    makkah:{name:'Le Méridien Towers Makkah', url:'https://maps.app.goo.gl/XDMLWug1zAa6dtLg7'},
     back:{name:'', url:''}}};
 const defaults = {...planDefaults, kids:false, city:'Madinah', steps:{}, prep:{}, counts:{}, points:{}, dhikr:'subhan', notes:{}};
 let saved = {};
@@ -354,7 +354,7 @@ try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catc
 const state = {...defaults, ...saved};
 state.visits = {...planDefaults.visits, ...(saved.visits || {})};
 for (const key of ['steps','prep','counts','points','notes']) if (!state[key] || typeof state[key] !== 'object') state[key] = {};
-const PLAN_VERSION = 4;
+const PLAN_VERSION = 5;
 if (saved.planVersion !== PLAN_VERSION) {
   Object.assign(state, JSON.parse(JSON.stringify(planDefaults)));
   state.planVersion = PLAN_VERSION;
@@ -1159,9 +1159,9 @@ function renderPrep() {
   byId('prep-list').innerHTML = items.map(item =>
     '<article class="card">'+check('prep',item.key,item.name)+(item.extra || '')+'<ul class="glance">'+item.points.map(text => '<li>'+text+'</li>').join('')+'</ul>'+details('Read the full text','<p>'+item.body+'</p>')+item.refs+'</article>').join('');
 }
-const stayPins = {'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8':[21.40415, 39.83042], 'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9':[25.1657, 46.3338]};
+const stayPins = {'https://maps.app.goo.gl/XDMLWug1zAa6dtLg7':[21.40280, 39.82654], 'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9':[25.1657, 46.3338]};
 const stayAt = key => stayPins[stayURL(key).split('?')[0]] || null;
-const stayPhotos = {'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8':['img/stay-makkah.jpg', 'top'], 'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9':['img/stay-malham.jpg', 'center']};
+const stayPhotos = {'https://maps.app.goo.gl/XDMLWug1zAa6dtLg7':['img/stay-lemeridien.jpg', 'center'], 'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9':['img/stay-malham.jpg', 'center']};
 const mapArt = (() => {
   const W = '#fbf7ea', S = '#e2d9c0', G = '#d8a93b';
   const sh = '<ellipse cx="30" cy="44.5" rx="25" ry="3" fill="#1b3b2f" opacity=".13"/>';
@@ -1305,16 +1305,16 @@ function haramMap(ids) {
   if (pin) marks.push({stay:'makkah', at:pin, label:esc(stayName('makkah'))});
   const km = Math.hypot((pin ? pin[0] - KAABA[0] : 0) * 111.2, (pin ? pin[1] - KAABA[1] : 0) * 103.5);
   return geoMap({ids, marks, title:pin ? 'From your hotel to the Haram' : 'Around the Haram', box:[21.4285, 21.4005, 39.8145, 39.8405], bar:[.5, '500 m'], alt:'Close-up map of the Haram with the Kaaba, Safa, Marwah, the Clock Tower'+(pin ? ' and your hotel' : ''),
-    caption:(pin ? esc(stayName('makkah'))+' is about '+km.toFixed(1)+' km south of the Kaaba in a straight line, along Ajyad Street. ' : '')+'Safa and Marwah are inside the mosque on its east side. The Clock Tower stands at the south gate.',
+    caption:(pin ? esc(stayName('makkah'))+' is about '+km.toFixed(1)+' km south of the Kaaba in a straight line, on Kudai Road in Misfalah. ' : '')+'Safa and Marwah are inside the mosque on its east side. The Clock Tower stands at the south gate.',
     base:g => { const x = g.X(KAABA[1]), y = g.Y(KAABA[0]); return '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/>'
       +[[21.4265, 39.8345, 15], [21.4215, 39.8370, 17], [21.4150, 39.8375, 14], [21.4155, 39.8185, 15], [21.4085, 39.8195, 14], [21.4035, 39.8215, 13], [21.4095, 39.8380, 14], [21.4268, 39.8168, 12]].map(([lat, lon, s]) => g.hill(lat, lon, s)).join('')
-      +g.road([[21.4190, 39.8240], [21.4140, 39.8215], [21.4080, 39.8190], [21.4005, 39.8170]], 3)+g.road([[21.4258, 39.8240], [21.4285, 39.8215]], 3)+g.road([[21.4240, 39.8300], [21.4262, 39.8405]], 3)+g.road([[21.4222, 39.8215], [21.4226, 39.8145]], 3)
-      +g.way([[21.4200, 39.8276], [21.4168, 39.8290], [21.4125, 39.8298], [21.4080, 39.8303], pin || [21.4041, 39.8304], [21.4005, 39.8310]], '#d9541e', '', 3.400)
+      +g.road([[21.4195, 39.8248], [21.4150, 39.8240], [21.4100, 39.8242], [21.4060, 39.8255], [21.4028, 39.8265], [21.4005, 39.8272]], 3)+g.road([[21.4200, 39.8276], [21.4168, 39.8290], [21.4125, 39.8298], [21.4080, 39.8303], [21.4041, 39.8304], [21.4005, 39.8310]], 3)+g.road([[21.4258, 39.8240], [21.4285, 39.8215]], 3)+g.road([[21.4240, 39.8300], [21.4262, 39.8405]], 3)+g.road([[21.4222, 39.8215], [21.4226, 39.8145]], 3)
+      +(pin ? g.way([[21.4195, 39.8248], [21.4150, 39.8240], [21.4100, 39.8242], [21.4060, 39.8255], pin], '#d9541e', '', 3.400) : '')
       +'<rect x="'+(x - 62)+'" y="'+(y - 86)+'" width="64" height="52" rx="9" fill="#fbf7ea" stroke="#cdbf9d"/><rect x="'+(x - 34)+'" y="'+(y - 34)+'" width="60" height="66" rx="12" fill="#fbf7ea" stroke="#cdbf9d"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="#fff" stroke="#cdbf9d"/>'
       +'<rect x="'+(x - 3.500)+'" y="'+(y - 3.500)+'" width="7" height="7" fill="#1d2622" transform="rotate(35 '+x+' '+y+')"/>'
       +'<path d="'+g.line([[21.42195, 39.82735], [21.42545, 39.82745]])+'" stroke="#cdbf9d" stroke-width="9" stroke-linecap="round"/><path d="'+g.line([[21.42195, 39.82735], [21.42545, 39.82745]])+'" stroke="#0b7a55" stroke-width="2.400" stroke-dasharray="5 3.500"/>'
       +'<rect x="'+(g.X(39.8256) - 17)+'" y="'+(g.Y(21.4189) - 15)+'" width="34" height="30" rx="4" fill="#dcd2b3" stroke="#b9ae8c"/>'
-      +g.text(21.4262, 39.8232, 'Masjid al-Haram', 't-road')+g.text(21.4122, 39.8312, 'Ajyad St', 't-road', -84, 'middle')+g.text(21.4075, 39.8172, 'Ibrahim al-Khalil Rd', 't-road', 63); }});
+      +g.text(21.4262, 39.8232, 'Masjid al-Haram', 't-road')+g.text(21.4122, 39.8312, 'Ajyad St', 't-road', -84, 'middle')+g.text(21.4118, 39.8229, 'Ibrahim al-Khalil Rd', 't-road', -90); }});
 }
 function driveMap(ids, t) {
   const A = [[25.29, 51.53], [24.98, 51.10], [24.75, 50.86], [24.72, 50.72], [25.05, 50.15], [25.38, 49.59], [25.20, 48.80], [25.07, 48.03], [24.85, 47.20], [24.71, 46.68]];
