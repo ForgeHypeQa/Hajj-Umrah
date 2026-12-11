@@ -343,7 +343,7 @@ const storageKey = 'my-umrah-journey-dec-2026-v1';
 const planDefaults = {name:'My Umrah Journey', start:'2026-12-16', route:'mm', madinah:2, nights:5, early:3, outStop:true, backStop:true, transport:'drive', origin:'qatar',
   visits:{quba:true, uhud:true, qiblatayn:true, baqi:true, hira:true, hajj:true},
   stays:{out:{name:'Airbnb in Malham (north-west of Riyadh)', url:'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9'},
-    madinah:{name:'', url:'https://maps.app.goo.gl/oh82DRQoFhFMczCA7'},
+    madinah:{name:'Airbnb in Madinah', url:'https://maps.app.goo.gl/jFJ4erpiVxbEG5Kq8'},
     makkah:{name:'Courtyard by Marriott Makkah', url:'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8'},
     back:{name:'', url:''}}};
 const defaults = {...planDefaults, kids:false, city:'Madinah', steps:{}, prep:{}, counts:{}, points:{}, dhikr:'subhan', notes:{}};
@@ -352,7 +352,7 @@ try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catc
 const state = {...defaults, ...saved};
 state.visits = {...planDefaults.visits, ...(saved.visits || {})};
 for (const key of ['steps','prep','counts','points','notes']) if (!state[key] || typeof state[key] !== 'object') state[key] = {};
-const PLAN_VERSION = 3;
+const PLAN_VERSION = 4;
 if (saved.planVersion !== PLAN_VERSION) {
   Object.assign(state, JSON.parse(JSON.stringify(planDefaults)));
   state.planVersion = PLAN_VERSION;
