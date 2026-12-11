@@ -83,7 +83,7 @@ progress{height:9px;width:100%;accent-color:var(--green)}
 .counter p{margin-top:6px}
 .drawing{margin:16px 0;background:#e7eee3;border:1px solid #d3e1d4;border-radius:19px;overflow:hidden}
 .mapboard{position:relative;min-height:365px;background:radial-gradient(ellipse at 30% 20%,#f8f7e8,transparent 43%),repeating-linear-gradient(28deg,transparent 0 24px,#47756110 25px,transparent 26px 35px),#dce9de}
-.mapboard svg{width:100%;height:100%;position:absolute;inset:0}
+.mapboard>svg{width:100%;height:100%;position:absolute;inset:0}
 .pin{position:absolute;transform:translate(-50%,-50%);min-width:56px;min-height:44px;background:var(--white);padding:4px 6px;box-shadow:0 3px 10px #193c3640;border:1px solid #cbd9cd;border-radius:11px;display:flex;flex-direction:column;align-items:center;line-height:1.08;color:var(--deep);font-weight:730;font-size:.77rem;text-align:center}
 .pin .mini{width:38px;height:28px}
 .mini svg,.pin .mini svg{position:static;width:100%;height:100%;display:block}
@@ -188,6 +188,36 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 .g-nav button{flex:0 0 auto;min-height:50px;background:var(--white)}
 .g-nav .g-next{flex:1;background:var(--green);color:#fff;font-size:1rem}
 .g-reset{display:block;margin:6px auto 0;background:transparent;font-size:.86rem;font-weight:650}
+.map-title{padding:10px 13px 0;font-weight:750;font-size:.95rem;color:var(--deep);background:#efe7d3}
+.mapboard.geo{min-height:0;background:#efe7d3}
+.mapboard text{font-family:inherit;font-weight:600;font-size:8.5px;fill:#5b6a5f;paint-order:stroke;stroke:#efe7d3;stroke-width:2.6px;stroke-linejoin:round}
+.mapboard .t-big{font-size:10.5px;letter-spacing:.16em;fill:#8a7a5c}
+.mapboard .t-light{fill:#fff3e6;stroke:#a85a41}
+.mapboard .t-sea{font-style:italic;fill:#3f7f9c;stroke:none}
+.mapboard .t-road{font-size:7.6px;fill:#75694f}
+.mapboard .t-n{font-size:7px;fill:#b4521c;stroke:none}
+.mapboard .t-badge{font-size:8px;fill:#fff;stroke:none;font-weight:700}
+.spot{position:absolute;z-index:1;transform:translate(-50%,-58%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;margin:0;min-height:0;background:none;border:0;border-radius:10px;color:var(--deep);text-decoration:none;font:inherit;line-height:1.1;cursor:pointer}
+.spot.still{cursor:default}
+.spot .art{display:block;flex:none;filter:drop-shadow(0 2px 2px #1b3b2f33)}
+.spot span{background:#fffefaf2;border:1px solid #cbd9cd;border-radius:8px;padding:2px 6px;font-size:.69rem;font-weight:730;white-space:nowrap;box-shadow:0 1px 4px #193c3626}
+.spot small{font-weight:600;color:var(--soft);font-size:.62rem;margin-left:4px}
+.spot.top{flex-direction:column-reverse}
+button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
+.spot.dot{flex-direction:row;gap:4px;padding:8px 0;transform:translate(-5px,-50%)}
+.spot.dot i{width:9px;height:9px;border-radius:50%;background:#fff;border:2.5px solid #2c4a3e;flex:none}
+.spot.dot.left{flex-direction:row-reverse;transform:translate(calc(-100% + 5px),-50%)}
+.spot.stay{z-index:3;transform:translate(-50%,-100%)}
+.spot.stay span{background:#d9541e;color:#fff;border-color:#fff;max-width:128px}
+.spot.stay.below{flex-direction:column-reverse;transform:translate(-50%,-33px)}
+.spot.stay span{white-space:normal;text-align:center;line-height:1.15}
+.spot.lead{align-items:flex-start;transform:translate(calc(var(--h,23px) * -1),-58%)}
+.spot.trail{align-items:flex-end;transform:translate(calc(-100% + var(--h,23px)),-58%)}
+.spot.dot.above{flex-direction:column-reverse;gap:2px;padding:0;transform:translate(-50%,calc(-100% + 5px))}
+.spot.dot.below{flex-direction:column;gap:2px;padding:0;transform:translate(-50%,-5px)}
+#map{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:16px 0}
+#map .drawing{flex:1 1 320px;max-width:540px;margin:0}
+#map>p{flex-basis:100%;margin:0!important}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:4px 0 18px}
 .flow button{position:relative;background:none;padding:0 2px;color:var(--soft);font-size:.78rem;font-weight:720;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px}
 .flow button::before{content:"";position:absolute;top:19px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:var(--line)}
@@ -284,7 +314,7 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 <div class="well"><h3>Your progress</h3><p id="step-progress" role="status"></p><progress id="rite-progress" value="0" max="5" aria-label="Umrah steps completed"></progress></div>
 <div class="card"><h3>Find your way inside</h3><p>Follow current staff and gate signage. This is the order of the rites.</p><div class="haram-map"><div><b>Tawaf</b><p class="direction">Kaaba on your left · 7 circles</p></div><div><b>Sa‘i</b><p class="direction">Safa → Marwah · 7 lengths</p></div></div><a href="#duas" class="ref">Open the duas</a></div>
 <div class="stack" id="common"></div><div class="card"><h3>Start a fresh set of rites</h3><p>This clears the five step checkmarks and both rite counters on this device.</p><button class="secondary" id="reset-rites" type="button">Reset rite progress</button></div></aside></div></section>
-<section class="view" id="places" hidden aria-labelledby="places-title"><div class="eyebrow">Visit and learn</div><h2 id="places-title" tabindex="-1">Places &amp; maps</h2><p class="lead">Tap a landmark on the map. Each card shows why it matters and what to do. The maps are approximate, so open live directions to navigate.</p>
+<section class="view" id="places" hidden aria-labelledby="places-title"><div class="eyebrow">Visit and learn</div><h2 id="places-title" tabindex="-1">Places &amp; maps</h2><p class="lead">Tap a picture on the map to jump to its card. Places are drawn in their real positions, to scale. Roads are simplified, so use live directions to navigate.</p>
 <div class="control" id="city-options" aria-label="Map to show"><button type="button" data-city="Madinah">Madinah</button><button type="button" data-city="Transfer">Miqat &amp; route</button><button type="button" data-city="Makkah">Makkah</button></div>
 <div id="map"></div><div class="place-list" id="place-list"></div>
 </section>
@@ -1126,10 +1156,223 @@ function renderPrep() {
   byId('prep-list').innerHTML = items.map(item =>
     '<article class="card">'+check('prep',item.key,item.name)+(item.extra || '')+'<ul class="glance">'+item.points.map(text => '<li>'+text+'</li>').join('')+'</ul>'+details('Read the full text','<p>'+item.body+'</p>')+item.refs+'</article>').join('');
 }
-const maps = {
-  Madinah:{route:'M 29 71 Q 48 56 52 42 T 54 15 M 17 34 L 52 42 L 77 47 M 52 42 L 49 80',caption:'Central mosque area → Quba → Uhud and Qiblatayn. Al-Baqi‘ is directly east of the Prophet’s Mosque.',pins:[['uhud',54,15,'Uhud'],['qiblatayn',17,34,'Qiblatayn'],['nabawi',52,42,'Nabawi'],['rawdah',32,61,'Rawdah'],['baqi',79,45,'Al-Baqi‘'],['quba',53,82,'Quba']]},
-  Makkah:{route:'M 72 17 Q 60 33 39 52 L 61 51 Q 78 55 77 80',caption:'Haram and Sa‘i are central. Hira is northeast. The Hajj sites lie east and southeast.',pins:[['hira',72,17,'Hira'],['haram',36,47,'Haram'],['safa',60,60,'Safa / Marwah'],['hajj',77,83,'Hajj sites']]}
-};
+const stayPins = {'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8':[21.40415, 39.83042], 'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9':[25.1657, 46.3338]};
+const stayAt = key => stayPins[stayURL(key).split('?')[0]] || null;
+const mapArt = (() => {
+  const W = '#fbf7ea', S = '#e2d9c0', G = '#d8a93b';
+  const sh = '<ellipse cx="30" cy="44.5" rx="25" ry="3" fill="#1b3b2f" opacity=".13"/>';
+  const min = (x, t, b) => '<path d="M'+(x - 1.5)+' '+b+'V'+(t + 5)+'h3V'+b+'z" fill="'+W+'" stroke="#cfc5a8" stroke-width=".4"/><path d="M'+(x - 2.3)+' '+(t + 9)+'h4.6v1.3h-4.6z" fill="'+S+'"/><path d="M'+x+' '+t+'l1.9 5h-3.8z" fill="'+G+'"/>';
+  const dome = (x, y, r, fill) => '<path d="M'+(x - r)+' '+y+'a'+r+' '+r+' 0 0 1 '+(2 * r)+' 0z" fill="'+fill+'" stroke="#00000022" stroke-width=".4"/><path d="M'+x+' '+(y - r - 3)+'v3" stroke="'+G+'" stroke-width="1"/>';
+  const hall = (x, y, w, h) => '<path d="M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z" fill="'+W+'" stroke="#cfc5a8" stroke-width=".4"/><path d="M'+x+' '+y+'h'+w+'v1.8h-'+w+'z" fill="'+S+'"/>';
+  const arches = (x, y, n, gap) => { let d = ''; for (let i = 0; i < n; i++) d += 'M'+(x + i * gap)+' '+y+'v-5a1.6 1.6 0 0 1 3.2 0v5z'; return '<path d="'+d+'" fill="#bfb393"/>'; };
+  const palm = (x, y) => '<path d="M'+x+' '+y+'v-10" stroke="#8c6a4f" stroke-width="1.5"/><path d="M'+x+' '+(y - 10)+'q-5-3-7 1M'+x+' '+(y - 10)+'q5-3 7 1M'+x+' '+(y - 10)+'q-3-5-6-4M'+x+' '+(y - 10)+'q3-5 6-4" stroke="#2f8a57" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  const tent = (x, y, s) => '<path d="M'+x+' '+y+'l'+s+' '+(-s * 1.3)+'l'+s+' '+(s * 1.3)+'z" fill="#fff" stroke="#cfc5a8" stroke-width=".4"/><path d="M'+(x + s)+' '+(y - s * 1.3)+'l'+s+' '+(s * 1.3)+'h'+(-s * .8)+'z" fill="#ded6c2"/>';
+  const cube = '<path d="M22 21l8-4 8 4v13l-8 4-8-4z" fill="#1d2622"/><path d="M22 21l8 4 8-4-8-4z" fill="#3b4741"/><path d="M22 25.5l8 4 8-4" stroke="'+G+'" stroke-width="1.7" fill="none"/><path d="M32 38v-5l2.4-1.2v5z" fill="'+G+'"/>';
+  const art = {
+    nabawi:sh+min(9, 4, 44)+min(51, 4, 44)+min(19, 11, 44)+min(41, 11, 44)+hall(6, 30, 48, 14)+arches(10, 44, 7, 6)+dome(30, 30, 7.5, '#1f7a54'),
+    quba:sh+min(8, 9, 44)+min(52, 9, 44)+min(16, 15, 44)+min(44, 15, 44)+hall(11, 31, 38, 13)+arches(15, 44, 5, 6.6)+dome(21, 31, 4.5, '#f3eddb')+dome(39, 31, 4.5, '#f3eddb')+dome(30, 31, 6, '#f3eddb'),
+    twin:sh+min(11, 7, 44)+min(49, 7, 44)+hall(14, 31, 32, 13)+arches(18, 44, 4, 6.8)+dome(23.5, 31, 5.5, '#f3eddb')+dome(36.5, 31, 5.5, '#f3eddb'),
+    miqat:sh+palm(8, 44)+'<path d="M43 44V9h5v35z" fill="'+W+'" stroke="#cfc5a8" stroke-width=".4"/><path d="M42 16h7v1.6h-7z" fill="'+S+'"/><path d="M45.500 3l2.6 6h-5.200z" fill="'+G+'"/>'+hall(14, 32, 30, 12)+arches(17, 44, 4, 6.4)+dome(28, 32, 6, '#f3eddb')+palm(54, 44),
+    uhud:sh+'<path d="M2 44L11 22l7 5 7-13 9 7 8-9 9 13 6 19z" fill="#b5654a"/><path d="M25 14l9 7-5 23H15l3-17z" fill="#cf8463"/><path d="M42 12l9 13-4 19H36l-2-23z" fill="#c47557"/><path d="M19 44q9-10 20 0z" fill="#dcbf93"/><path d="M26 39v-3M30 38v-3M34 39v-3" stroke="#7b5a3c" stroke-width="1"/>',
+    baqi:sh+'<path d="M6 30l24-9 24 9-24 11z" fill="#efe6cf"/><path d="M6 30v4l24 11v-4z" fill="#d6caa9"/><path d="M54 30v4L30 45v-4z" fill="#c4b792"/><path d="M20 29.500h2M26 27.500h2M32 25.500h2M24 32.500h2M30 30.500h2M36 28.500h2M28 35.500h2M34 33.500h2M40 31.500h2" stroke="#8a8371" stroke-width="1.6" stroke-linecap="round"/>',
+    haram:sh+min(7, 9, 38)+min(53, 9, 38)+'<ellipse cx="30" cy="33" rx="26" ry="10" fill="'+S+'"/><ellipse cx="30" cy="32" rx="26" ry="10" fill="'+W+'" stroke="#cfc5a8" stroke-width=".4"/><ellipse cx="30" cy="32" rx="19" ry="6.800" fill="#ece5d2"/>'+cube,
+    kaaba:'<ellipse cx="30" cy="38" rx="17" ry="5" fill="#1b3b2f" opacity=".15"/>'+cube,
+    clock:sh+'<path d="M6 44V32h7v12zM47 44V31h7v13z" fill="#b9ae8c"/><path d="M13 44V25h10v19zM37 44V23h10v21z" fill="#cdc2a1"/><path d="M24.500 44V14h11v30z" fill="#dcd2b3" stroke="#b9ae8c" stroke-width=".4"/><circle cx="30" cy="20" r="4" fill="#fff" stroke="#1f7a54" stroke-width="1.2"/><path d="M30 20v-2.400M30 20h1.800" stroke="#1d2622" stroke-width=".8"/><path d="M27 14l3-10 3 10z" fill="'+G+'"/>',
+    hira:sh+'<path d="M4 44L26 8l10 14 8-6 13 28z" fill="#93806e"/><path d="M26 8l10 14-6 22H15z" fill="#b8a48e"/><path d="M23.500 18a2.600 3 0 0 1 5.200 0v2h-5.200z" fill="#2b241f"/><path d="M19 44l6-8-4-6 5-8" stroke="#f6eedb" stroke-width="1.1" fill="none" stroke-dasharray="2 1.600"/>',
+    thawr:sh+'<path d="M3 44Q13 15 28 12q17 1 29 32z" fill="#a08a72"/><path d="M28 12q13 4 18 32H30z" fill="#87725c"/><ellipse cx="26.500" cy="20" rx="3.200" ry="2.300" fill="#2b241f"/>',
+    tents:sh+tent(8, 31, 5)+tent(19, 31, 5)+tent(30, 31, 5)+tent(41, 31, 5)+tent(3, 43, 6)+tent(16, 43, 6)+tent(29, 43, 6)+tent(42, 43, 6),
+    muzdalifah:sh+'<path d="M47 6a6 6 0 1 0 6 8.500 5 5 0 1 1-6-8.500z" fill="'+G+'"/>'+min(16, 18, 44)+min(40, 18, 44)+hall(18, 33, 20, 11)+dome(28, 33, 5.500, '#f3eddb')+'<path d="M6 42h3M48 41h3M10 38h2" stroke="#b9a98a" stroke-width="1.6" stroke-linecap="round"/>',
+    arafat:sh+'<path d="M5 44Q15 23 30 19q16 4 25 25z" fill="#b59f84"/><path d="M30 19q11 5 15 25H31z" fill="#9c876d"/><path d="M28.500 19V7h3v12z" fill="#fff" stroke="#bfb393" stroke-width=".5"/><path d="M19 36h1.600M24 32h1.600M36 34h1.600M40 39h1.600" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+    museum:sh+'<path d="M6 25L30 12l24 13z" fill="#d8b46a"/><path d="M9 44V25h42v19z" fill="#efe6cf" stroke="#cfc5a8" stroke-width=".4"/><path d="M13 44V28h3v16zM20.500 44V28h3v16zM36.500 44V28h3v16zM44 44V28h3v16z" fill="#cdbf9c"/><path d="M27 44v-9a3 3 0 0 1 6 0v9z" fill="#7b6a48"/>',
+    masaa:sh+'<path d="M3 44q5-9 11-2zM46 28q5-9 11-1l-3 5z" fill="#a58a6c"/><path d="M8 31l40-14 7 4-40 14z" fill="#efe6cf"/><path d="M8 31l7 4v9l-7-4z" fill="#cfc5a8"/><path d="M15 35l40-14v9L15 44z" fill="'+W+'"/><path d="M19 41.500v-4l3-1v4zM26 39v-4l3-1v4zM33 36.600v-4l3-1v4zM40 34.200v-4l3-1v4zM47 31.800v-4l3-1v4z" fill="#bfb393"/>',
+    rawdah:'<ellipse cx="30" cy="41" rx="20" ry="4" fill="#1b3b2f" opacity=".13"/><path d="M10 34l20-8 20 8-20 8z" fill="#2f8a57"/><path d="M16 34l14-5.600L44 34l-14 5.600z" fill="none" stroke="#bfe3cc" stroke-width=".8"/><path d="M17 30V15h3v16zM40 31V15h3v15z" fill="'+W+'" stroke="#cfc5a8" stroke-width=".4"/><path d="M15 15h30v-2.500H15z" fill="'+G+'"/><path d="M27 31v-7a3 3 0 0 1 6 0v7z" fill="'+W+'" stroke="'+G+'" stroke-width=".8"/>',
+    city:sh+'<path d="M8 44V27h7v17zM46 44V29h7v15z" fill="#a9b8bd"/><path d="M17 44V15h8v29zM28 44V23h6v21z" fill="#8fa3ad"/><path d="M36 44V9l3.500 5 3.500-5v35z" fill="#6f8794"/><path d="M19 19h4M19 24h4M19 29h4M19 34h4" stroke="#dfe8ea" stroke-width="1"/>',
+    doha:sh+'<path d="M4 43q4-2 8 0t8 0 8 0 8 0 8 0 8 0v3H4z" fill="#8fc3d8"/><path d="M9 42V26h6v16zM44 42V24h7v18z" fill="#a9b8bd"/><path d="M19 42q-2-22 4-33 6 11 4 33z" fill="#6f8794"/><path d="M30 42V17l6-4v29z" fill="#8fa3ad"/><path d="M38 42V28h4v14z" fill="#c2cdd0"/>',
+    border:sh+'<path d="M6 21h48v5H6z" fill="#1f7a54"/><path d="M11 26h4v18h-4zM45 26h4v18h-4z" fill="#cfc5a8"/><path d="M24 31h12v13H24z" fill="'+W+'" stroke="#cfc5a8" stroke-width=".4"/><path d="M27 34h6v4h-6z" fill="#8fc3d8"/><path d="M15 39h8M37 39h8" stroke="#c0392b" stroke-width="2"/>',
+    oasis:sh+'<ellipse cx="30" cy="41" rx="14" ry="3.500" fill="#8fc3d8"/>'+palm(14, 42)+palm(30, 36)+palm(46, 42),
+    badr:sh+'<path d="M2 44q14-18 28-8 13-14 28 8z" fill="#e2c794"/><path d="M30 36q13-14 28 8H36z" fill="#cfb07a"/><path d="M26.500 37V23h7v14z" fill="'+W+'" stroke="#bfb393" stroke-width=".5"/><path d="M28 27h4M28 30h4" stroke="#bfb393" stroke-width=".8"/>',
+    taif:sh+'<path d="M3 44L20 14l9 11 8-7 20 26z" fill="#7f9b72"/><path d="M20 14l9 11-5 19H12z" fill="#9db58d"/><path d="M38 44V34h9v10z" fill="'+W+'" stroke="#cfc5a8" stroke-width=".4"/><path d="M38 34h2v-2h1.500v2h2v-2H45v2h2" fill="none" stroke="#cfc5a8" stroke-width=".8"/><circle cx="14" cy="40" r="1.6" fill="#e58aa0"/><circle cx="24" cy="38" r="1.6" fill="#e58aa0"/><circle cx="31" cy="41" r="1.6" fill="#e58aa0"/>'
+  };
+  return (name, size) => '<svg class="art" viewBox="0 0 60 48" width="'+size+'" height="'+(size * .8)+'" aria-hidden="true">'+art[name]+'</svg>';
+})();
+const stayPinArt = '<svg class="art" viewBox="0 0 28 36" width="26" height="33" aria-hidden="true"><path d="M14 35C6 24 2 19 2 13a12 12 0 0 1 24 0c0 6-4 11-12 22z" fill="#d9541e" stroke="#fff" stroke-width="2"/><path d="M8 17v-6M8 14.500h12V17M20 14.500v-1.800a2 2 0 0 0-2-2h-5v3.800" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function geoMap(m) {
+  const [north, south, west, east] = m.box, W = 360;
+  const cosv = Math.cos((north + south) / 2 * Math.PI / 180), k = W / ((east - west) * cosv), H = Math.round((north - south) * k), km = k / 111.2;
+  const X = lon => (lon - west) * cosv * k, Y = lat => (north - lat) * k, f = n => n.toFixed(1);
+  const g = {X, Y, W, H, km,
+    line:pts => 'M'+pts.map(([lat, lon]) => f(X(lon))+' '+f(Y(lat))).join('L'),
+    smooth:pts => {
+      const q = pts.map(([lat, lon]) => [X(lon), Y(lat)]);
+      let d = 'M'+f(q[0][0])+' '+f(q[0][1]);
+      for (let i = 0; i < q.length - 1; i++) {
+        const a = q[Math.max(0, i - 1)], b = q[i], c = q[i + 1], e = q[Math.min(q.length - 1, i + 2)];
+        d += 'C'+f(b[0] + (c[0] - a[0]) / 6)+' '+f(b[1] + (c[1] - a[1]) / 6)+' '+f(c[0] - (e[0] - b[0]) / 6)+' '+f(c[1] - (e[1] - b[1]) / 6)+' '+f(c[0])+' '+f(c[1]);
+      }
+      return d;
+    }};
+  g.road = (pts, width, color) => '<path d="'+g.smooth(pts)+'" fill="none" stroke="#cdbf9d" stroke-width="'+((width || 2.4) + 1.4)+'" stroke-linecap="round"/><path d="'+g.smooth(pts)+'" fill="none" stroke="'+(color || '#fffdf6')+'" stroke-width="'+(width || 2.4)+'" stroke-linecap="round"/>';
+  g.way = (pts, color, dash, width) => '<path d="'+g.smooth(pts)+'" fill="none" stroke="#fffefa" stroke-width="'+((width || 3) + 2.4)+'" stroke-linecap="round" stroke-opacity=".9"/><path d="'+g.smooth(pts)+'" fill="none" stroke="'+(color || '#0b7a55')+'" stroke-width="'+(width || 3)+'" stroke-linecap="round"'+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>';
+  g.text = (lat, lon, words, cls, turn, anchor) => '<text x="'+f(X(lon))+'" y="'+f(Y(lat))+'" class="'+(cls || '')+'" text-anchor="'+(anchor || 'middle')+'"'+(turn ? ' transform="rotate('+turn+' '+f(X(lon))+' '+f(Y(lat))+')"' : '')+'>'+words+'</text>';
+  g.hill = (lat, lon, s, tone) => { const x = X(lon), y = Y(lat), c = tone || ['#bda88c','#d6c5a8']; return '<path d="M'+f(x - s)+' '+f(y)+'l'+f(s * .75)+' '+f(-s)+'l'+f(s * .55)+' '+f(s * .45)+'l'+f(s * .5)+' '+f(-s * .75)+'l'+f(s * .9)+' '+f(s * 1.3)+'z" fill="'+c[0]+'"/><path d="M'+f(x - s * .25)+' '+f(y - s)+'l'+f(s * .55)+' '+f(s * .45)+'l'+f(-s * .2)+' '+f(s * .55)+'h'+f(-s * .9)+'z" fill="'+c[1]+'"/>'; };
+  g.badge = (lat, lon, words) => { const x = X(lon), y = Y(lat), w = words.length * 4.6 + 9; return '<rect x="'+f(x - w / 2)+'" y="'+f(y - 7)+'" width="'+f(w)+'" height="14" rx="7" fill="#0b7a55" stroke="#fff" stroke-width="1.3"/><text x="'+f(x)+'" y="'+f(y + 3.1)+'" class="t-badge" text-anchor="middle">'+words+'</text>'; };
+  let leaders = '', spots = '';
+  for (const s of m.marks) {
+    const x = X(s.at[1]), y = Y(s.at[0]), [dx, dy] = s.off || [0, 0];
+    if (dx || dy) leaders += '<path d="M'+f(x)+' '+f(y)+'L'+f(x + dx)+' '+f(y + dy)+'" stroke="#2c4a3e" stroke-width="1.1" stroke-dasharray="2.500 2"/><circle cx="'+f(x)+'" cy="'+f(y)+'" r="2.800" fill="#fff" stroke="#2c4a3e" stroke-width="1.3"/>';
+    const place = 'left:'+((x + dx) / W * 100).toFixed(2)+'%;top:'+((y + dy) / H * 100).toFixed(2)+'%;--h:'+((s.size || m.size || 46) / 2)+'px';
+    const words = '<span>'+s.label+(s.sub ? '<small>'+s.sub+'</small>' : '')+'</span>';
+    if (s.stay) spots += '<a class="spot stay'+(s.side ? ' '+s.side : '')+'" href="'+esc(stayURL(s.stay))+'" target="_blank" rel="noopener" style="'+place+'">'+words+stayPinArt+'</a>';
+    else {
+      const tap = s.id && m.ids.includes(s.id), inner = (s.art ? mapArt(s.art, s.size || m.size || 46) : '<i></i>')+words;
+      const cls = 'spot'+(s.art ? '' : ' dot')+(s.side ? ' '+s.side : '');
+      spots += tap ? '<button type="button" class="'+cls+'" data-pin="'+s.id+'" style="'+place+'">'+inner+'</button>' : '<div class="'+cls+' still" style="'+place+'">'+inner+'</div>';
+    }
+  }
+  const [barKm, barText] = m.bar, bar = barKm * km;
+  return '<figure class="drawing">'+(m.title ? '<div class="map-title">'+m.title+'</div>' : '')+'<div class="mapboard geo" style="aspect-ratio:'+W+'/'+H+'"><svg role="img" aria-label="'+m.alt+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'
+    +m.base(g)+leaders
+    +'<g transform="translate('+(m.north === 'left' ? 22 : W - 22)+' 22)"><circle r="13" fill="#fffefa" fill-opacity=".85" stroke="#cdbf9d"/><path d="M0-10l3.500 9h-7z" fill="#b4521c"/><path d="M0 10l3.500-9h-7z" fill="#9aa79d"/><text y="-14.500" class="t-n" text-anchor="middle">N</text></g>'
+    +'<g transform="translate('+f(m.barAt === 'right' ? W - 12 - bar : 10)+' '+(H - 10)+')"><path d="M0-4V0h'+f(bar)+'v-4" fill="none" stroke="#2c4a3e" stroke-width="1.4"/><text x="'+f(bar / 2)+'" y="-5" class="t-road" text-anchor="middle">'+barText+'</text></g>'
+    +'</svg>'+spots+'</div><figcaption class="figure-caption">'+m.caption+'</figcaption></figure>';
+}
+const NABAWI = [24.4672, 39.6112], KAABA = [21.4225, 39.8262];
+function madinahMap(ids) {
+  const marks = [
+    {id:'uhud', at:[24.5034, 39.6118], art:'uhud', label:'Uhud martyrs', sub:'4 km'},
+    {id:'qiblatayn', at:[24.4841, 39.5790], art:'twin', label:'Qiblatayn', sub:'4 km', side:'trail'},
+    {id:'nabawi', at:NABAWI, art:'nabawi', label:'Prophet’s Mosque', size:54, side:'top'},
+    {id:'rawdah', at:NABAWI, off:[-70, 36], art:'rawdah', label:'Rawdah', sub:'inside', size:36},
+    {id:'baqi', at:[24.4672, 39.6160], off:[62, 30], art:'baqi', label:'Al-Baqi‘', sub:'next door', size:38, side:'trail'},
+    {id:'quba', at:[24.4393, 39.6173], art:'quba', label:'Quba', sub:'3 km'},
+    {id:'miqat', at:[24.4137, 39.5430], art:'miqat', label:'Dhul Hulayfah miqat', sub:'9 km', side:'lead'}
+  ];
+  const pin = stayAt('madinah');
+  if (pin) marks.push({stay:'madinah', at:pin, label:esc(stayName('madinah'))});
+  return geoMap({ids, marks, title:'Madinah', barAt:'right', box:[24.528, 24.396, 39.518, 39.652], bar:[2, '2 km'], alt:'Map of Madinah showing the Prophet’s Mosque, Quba, Uhud, Qiblatayn, Al-Baqi and the miqat in their real positions',
+    caption:'Drawn to scale. Distances are straight lines from the Prophet’s Mosque. Al-Baqi‘ sits against the mosque’s east side, and the Rawdah is inside it.'+(pin || !hasStay('madinah') ? '' : ' Your Madinah stay is not on this map yet. Use “Open pin” below.'),
+    base:g => '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/><ellipse cx="'+g.X(39.606)+'" cy="'+g.Y(24.466)+'" rx="112" ry="118" fill="#f8f4e7"/>'
+      +'<path d="'+g.smooth([[24.396, 39.540], [24.420, 39.548], [24.450, 39.562], [24.480, 39.570], [24.505, 39.566], [24.528, 39.556]])+'" fill="none" stroke="#bcd9df" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 7"/>'
+      +g.text(24.455, 39.553, 'Wadi al-‘Aqiq', 't-sea', -62)
+      +'<path d="M150 62L172 30l14 12 16-26 20 18 18-24 22 22 20-16 26 24 12 20z" fill="#b5654a"/><path d="M202 16l20 18-6 28h-32l2-20zM240 10l22 22-4 30h-30l-6-28zM282 16l26 24-6 22h-34l-4-30z" fill="#cf8463" fill-opacity=".8"/>'
+      +g.text(24.5105, 39.607, 'MOUNT UHUD', 't-big t-light')
+      +'<ellipse cx="'+g.X(39.606)+'" cy="'+g.Y(24.466)+'" rx="88" ry="96" fill="none" stroke="#cdbf9d" stroke-width="4.200"/><ellipse cx="'+g.X(39.606)+'" cy="'+g.Y(24.466)+'" rx="88" ry="96" fill="none" stroke="#f4d98a" stroke-width="2.600"/>'
+      +'<circle cx="'+g.X(39.6112)+'" cy="'+g.Y(24.4672)+'" r="27" fill="none" stroke="#cdbf9d" stroke-width="3.600"/><circle cx="'+g.X(39.6112)+'" cy="'+g.Y(24.4672)+'" r="27" fill="none" stroke="#fffdf6" stroke-width="2.200"/>'
+      +g.road([NABAWI, [24.485, 39.6115], [24.5034, 39.6118]])+g.road([NABAWI, [24.452, 39.6150], [24.4393, 39.6173]])+g.road([NABAWI, [24.476, 39.596], [24.4841, 39.5790]])
+      +g.road([[24.4672, 39.6112], [24.452, 39.592], [24.432, 39.566], [24.4137, 39.5430], [24.396, 39.524]], 2.800, '#f4d98a')
+      +g.road([[24.470, 39.6112], [24.476, 39.630], [24.484, 39.652]], 2.800, '#f4d98a')
+      +g.text(24.4425, 39.5830, 'Hijrah Rd', 't-road', 47)+g.text(24.4005, 39.5215, '↙ Makkah', 't-road', 0, 'start')+g.text(24.4885, 39.6500, 'Riyadh →', 't-road', 0, 'end')
+      
+      +g.text(24.4335, 39.6340, '2nd ring road', 't-road', -52)});
+}
+function makkahMap(ids) {
+  const marks = [
+    {id:'hira', at:[21.4575, 39.8593], art:'hira', label:'Hira', sub:'5 km'},
+    {id:'exhibition', at:[21.4338, 39.7544], art:'museum', label:'Exhibition', size:38, side:'lead'},
+    {id:'haram', at:KAABA, off:[-24, -16], art:'haram', label:'Haram', side:'top'},
+    {id:'thawr', at:[21.3725, 39.8553], art:'thawr', label:'Thawr', sub:'6 km', size:42},
+    {id:'hajj', at:[21.4133, 39.8933], art:'tents', label:'Mina', sub:'7 km', size:40},
+    {id:'hajj', at:[21.3894, 39.9122], off:[14, 30], art:'muzdalifah', label:'Muzdalifah', size:36},
+    {id:'hajj', at:[21.3548, 39.9840], art:'arafat', label:'Arafat', sub:'18 km', size:42, side:'trail'}
+  ];
+  const pin = stayAt('makkah');
+  if (pin) marks.push({stay:'makkah', at:pin, label:'Your hotel', side:'below'});
+  return geoMap({ids, marks, title:'Greater Makkah', box:[21.505, 21.315, 39.735, 40.005], bar:[5, '5 km'], alt:'Map of Makkah showing the Haram, Hira, Thawr, Mina, Muzdalifah and Arafat in their real positions',
+    caption:'Drawn to scale. Distances are straight lines from the Kaaba: Hira north-east, Thawr south, and Mina, Muzdalifah and Arafat in a line to the south-east. The Two Holy Mosques exhibition is 8 km west.',
+    base:g => '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/><ellipse cx="'+g.X(39.826)+'" cy="'+g.Y(21.420)+'" rx="62" ry="54" fill="#f8f4e7"/>'
+      +'<ellipse cx="'+g.X(39.893)+'" cy="'+g.Y(21.414)+'" rx="30" ry="15" fill="#f6d9a8" fill-opacity=".55" transform="rotate(-18 '+g.X(39.893)+' '+g.Y(21.414)+')"/><ellipse cx="'+g.X(39.918)+'" cy="'+g.Y(21.386)+'" rx="26" ry="15" fill="#cfe3d2" fill-opacity=".8"/><ellipse cx="'+g.X(39.975)+'" cy="'+g.Y(21.352)+'" rx="38" ry="24" fill="#f6d9a8" fill-opacity=".55"/>'
+      +[[21.49, 39.76, 9], [21.485, 39.80, 11], [21.492, 39.90, 10], [21.47, 39.93, 12], [21.45, 39.97, 11], [21.40, 39.99, 9], [21.34, 39.77, 10], [21.36, 39.81, 12], [21.33, 39.90, 10], [21.395, 39.76, 9], [21.44, 39.90, 9], [21.36, 39.905, 8]].map(([lat, lon, s]) => g.hill(lat, lon, s)).join('')
+      +'<ellipse cx="'+g.X(39.826)+'" cy="'+g.Y(21.420)+'" rx="50" ry="44" fill="none" stroke="#cdbf9d" stroke-width="3.800"/><ellipse cx="'+g.X(39.826)+'" cy="'+g.Y(21.420)+'" rx="50" ry="44" fill="none" stroke="#f4d98a" stroke-width="2.400"/>'
+      +g.road([KAABA, [21.430, 39.800], [21.4338, 39.7544], [21.436, 39.735]], 2.600, '#f4d98a')
+      +g.road([KAABA, [21.4215, 39.8729], [21.4133, 39.8933], [21.3894, 39.9122], [21.3700, 39.9500], [21.3548, 39.9840], [21.345, 40.005]], 2.600, '#f4d98a')
+      +g.road([KAABA, [21.445, 39.845], [21.4575, 39.8640], [21.480, 39.900], [21.505, 39.935]], 2.600, '#f4d98a')
+      +g.road([KAABA, [21.400, 39.838], [21.3725, 39.8500], [21.315, 39.866]])
+      +g.road([[21.452, 39.800], [21.475, 39.782], [21.505, 39.768]], 2.600, '#f4d98a')
+      +g.text(21.4395, 39.7370, '← Jeddah', 't-road', 0, 'start')+g.text(21.4985, 39.7745, '↑ Madinah', 't-road', 0, 'start')+g.text(21.4925, 39.9330, 'Riyadh ↗', 't-road', 0, 'end')+g.text(21.3215, 40.0030, 'Taif →', 't-road', 0, 'end')});
+}
+function haramMap(ids) {
+  const pin = stayAt('makkah');
+  const marks = [
+    {id:'safa', at:[21.42545, 39.82745], off:[58, -12], art:'masaa', label:'Marwah', sub:'Sa‘i ends', size:38},
+    {id:'haram', at:KAABA, off:[-64, -6], art:'haram', label:'Kaaba', sub:'Tawaf', size:48},
+    {id:'safa', at:[21.42195, 39.82735], off:[66, 34], label:'Safa', sub:'Sa‘i starts', side:'right'},
+    {id:'clock', at:[21.4189, 39.8256], off:[-52, 22], art:'clock', label:'Clock Tower', size:44}
+  ];
+  if (pin) marks.push({stay:'makkah', at:pin, label:esc(stayName('makkah'))});
+  const km = Math.hypot((pin ? pin[0] - KAABA[0] : 0) * 111.2, (pin ? pin[1] - KAABA[1] : 0) * 103.5);
+  return geoMap({ids, marks, title:pin ? 'From your hotel to the Haram' : 'Around the Haram', box:[21.4285, 21.4005, 39.8145, 39.8405], bar:[.5, '500 m'], alt:'Close-up map of the Haram with the Kaaba, Safa, Marwah, the Clock Tower'+(pin ? ' and your hotel' : ''),
+    caption:(pin ? esc(stayName('makkah'))+' is about '+km.toFixed(1)+' km south of the Kaaba in a straight line, along Ajyad Street. ' : '')+'Safa and Marwah are inside the mosque on its east side. The Clock Tower stands at the south gate.',
+    base:g => { const x = g.X(KAABA[1]), y = g.Y(KAABA[0]); return '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/>'
+      +[[21.4265, 39.8345, 15], [21.4215, 39.8370, 17], [21.4150, 39.8375, 14], [21.4155, 39.8185, 15], [21.4085, 39.8195, 14], [21.4035, 39.8215, 13], [21.4095, 39.8380, 14], [21.4268, 39.8168, 12]].map(([lat, lon, s]) => g.hill(lat, lon, s)).join('')
+      +g.road([[21.4190, 39.8240], [21.4140, 39.8215], [21.4080, 39.8190], [21.4005, 39.8170]], 3)+g.road([[21.4258, 39.8240], [21.4285, 39.8215]], 3)+g.road([[21.4240, 39.8300], [21.4262, 39.8405]], 3)+g.road([[21.4222, 39.8215], [21.4226, 39.8145]], 3)
+      +g.way([[21.4200, 39.8276], [21.4168, 39.8290], [21.4125, 39.8298], [21.4080, 39.8303], pin || [21.4041, 39.8304], [21.4005, 39.8310]], '#d9541e', '', 3.400)
+      +'<rect x="'+(x - 62)+'" y="'+(y - 86)+'" width="64" height="52" rx="9" fill="#fbf7ea" stroke="#cdbf9d"/><rect x="'+(x - 34)+'" y="'+(y - 34)+'" width="60" height="66" rx="12" fill="#fbf7ea" stroke="#cdbf9d"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="#fff" stroke="#cdbf9d"/>'
+      +'<rect x="'+(x - 3.500)+'" y="'+(y - 3.500)+'" width="7" height="7" fill="#1d2622" transform="rotate(35 '+x+' '+y+')"/>'
+      +'<path d="'+g.line([[21.42195, 39.82735], [21.42545, 39.82745]])+'" stroke="#cdbf9d" stroke-width="9" stroke-linecap="round"/><path d="'+g.line([[21.42195, 39.82735], [21.42545, 39.82745]])+'" stroke="#0b7a55" stroke-width="2.400" stroke-dasharray="5 3.500"/>'
+      +'<rect x="'+(g.X(39.8256) - 17)+'" y="'+(g.Y(21.4189) - 15)+'" width="34" height="30" rx="4" fill="#dcd2b3" stroke="#b9ae8c"/>'
+      +g.text(21.4262, 39.8232, 'Masjid al-Haram', 't-road')+g.text(21.4122, 39.8312, 'Ajyad St', 't-road', -84, 'middle')+g.text(21.4075, 39.8172, 'Ibrahim al-Khalil Rd', 't-road', 63); }});
+}
+function driveMap(ids, t) {
+  const A = [[25.29, 51.53], [24.98, 51.10], [24.75, 50.86], [24.72, 50.72], [25.05, 50.15], [25.38, 49.59], [25.20, 48.80], [25.07, 48.03], [24.85, 47.20], [24.71, 46.68]];
+  const B = [[24.71, 46.68], [25.17, 46.33], [25.90, 45.35], [26.33, 43.97], [25.87, 43.50], [25.84, 42.19], [24.88, 40.51], [24.47, 39.61]];
+  const C = [[24.47, 39.61], [23.85, 39.45], [23.20, 39.33], [22.60, 39.30], [22.15, 39.33], [21.92, 39.36], [21.62, 39.70], [21.42, 39.83]];
+  const D = [[21.42, 39.83], [21.63, 40.42], [22.43, 41.76], [22.72, 42.17], [23.49, 44.39], [24.07, 45.28], [24.71, 46.68]];
+  const order = state.route === 'mm' ? [['A', '1 · 5'], ['B', '2'], ['C', '3'], ['D', '4']] : state.route === 'km' ? [['A', '1 · 5'], ['D', '2'], ['C', '3'], ['B', '4']] : [['A', '1 · 4'], ['D', '2 · 3']];
+  const legs = {A:[A, [24.96, 47.60]], B:[B, [26.05, 44.90]], C:[C, [23.00, 39.31]], D:[D, [22.95, 43.00]]};
+  const words = {mm:'1 Doha → Riyadh 576 km · 2 Riyadh → Madinah 840 km · 3 Madinah → Makkah 450 km · 4 Makkah → Riyadh 870 km · 5 Riyadh → Doha', km:'1 Doha → Riyadh 576 km · 2 Riyadh → Makkah 870 km · 3 Makkah → Madinah 450 km · 4 Madinah → Riyadh 840 km · 5 Riyadh → Doha', k:'1 Doha → Riyadh 576 km · 2 Riyadh → Makkah 870 km · 3 Makkah → Riyadh · 4 Riyadh → Doha'};
+  const marks = [
+    {at:[25.29, 51.53], art:'doha', label:'Doha', side:'top lead', size:30},
+    {at:[24.75, 50.86], label:'Border', side:'left'},
+    {id:'alahsa', at:[25.38, 49.59], label:'Al-Ahsa', side:'above'},
+    {at:[24.71, 46.68], off:[4, 24], art:'city', label:'Riyadh'},
+    {id:'nabawi', at:[24.47, 39.61], art:'nabawi', label:'Madinah', side:'top'},
+    {id:'haram', at:[21.42, 39.83], off:[10, 14], art:'kaaba', label:'Makkah'},
+    {at:[21.54, 39.17], label:'Jeddah', side:'left'},
+    {id:'taif', at:[21.27, 40.42], label:'Taif', side:'right'}
+  ];
+  for (const key of ['out', 'back']) {
+    const pin = (key === 'out' ? t.pre : t.post) && stayAt(key);
+    if (pin) marks.push({stay:key, at:pin, label:/malham/i.test(state.stays[key].name) ? 'Malham stay' : 'Stay'});
+  }
+  return geoMap({ids, marks, size:32, north:'left', title:'The whole drive', box:[28.2, 19.0, 36.3, 52.9], bar:[300, '300 km'], alt:'Map of the drive from Doha through Riyadh to Madinah and Makkah and back',
+    caption:words[state.route]+'. Road distances are approximate.',
+    base:g => '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/>'
+      +'<path d="'+g.line([[26.6, 36.3], [26.24, 36.47], [25.02, 37.27], [24.09, 38.06], [23.50, 38.60], [22.80, 39.03], [21.50, 39.15], [20.15, 40.27], [19.13, 41.08], [19.0, 41.15], [19.0, 36.3]])+'z" fill="#bfe0ea"/>'
+      +'<path d="'+g.line([[28.2, 48.6], [27.55, 48.9], [27.0, 49.66], [26.65, 50.16], [26.3, 50.21], [25.64, 50.22], [25.1, 50.55], [24.62, 50.84], [24.75, 50.86], [25.43, 50.76], [25.95, 51.0], [26.15, 51.22], [25.68, 51.55], [25.29, 51.56], [24.95, 51.6], [24.6, 51.4], [24.3, 51.45], [24.05, 51.76], [24.1, 52.9], [28.2, 52.9]])+'z" fill="#bfe0ea"/><ellipse cx="'+g.X(50.55)+'" cy="'+g.Y(26.05)+'" rx="2.500" ry="5" fill="#efe7d3"/>'
+      +'<path d="'+g.line([[24.75, 50.86], [24.6, 51.4]])+'" stroke="#9c8f73" stroke-width="1" stroke-dasharray="2 2"/>'
+      +[[25.6, 37.9, 7], [24.6, 38.9, 7], [23.4, 39.9, 7], [22.3, 40.5, 7], [21.0, 41.0, 7], [20.2, 41.6, 7], [27.1, 37.2, 7]].map(([lat, lon, s]) => g.hill(lat, lon, s)).join('')
+      +['A', 'B', 'C', 'D'].filter(key => !order.some(leg => leg[0] === key)).map(key => g.way(legs[key][0], '#b7b09c', '4 4', 2)).join('')
+      +order.map(([key]) => g.way(legs[key][0])).join('')+order.map(([key, n]) => g.badge(legs[key][1][0], legs[key][1][1], n)).join('')
+      +g.text(22.9, 37.5, 'Red Sea', 't-sea', 55)+g.text(27.35, 50.9, 'Gulf', 't-sea')+g.text(22.2, 46.6, 'SAUDI ARABIA', 't-big')});
+}
+function hejazMap(ids, t, caption) {
+  const mm = state.route === 'mm', train = state.transport === 'train';
+  const road = [[24.47, 39.61], [24.41, 39.54], [23.85, 39.45], [23.20, 39.33], [22.60, 39.30], [22.15, 39.33], [21.92, 39.36], [21.62, 39.70], [21.42, 39.83]];
+  const rail = [[24.50, 39.69], [23.60, 39.30], [22.80, 39.16], [22.44, 39.20], [21.69, 39.16], [21.52, 39.26], [21.41, 39.78]];
+  const marks = [
+    {id:'nabawi', at:[24.4672, 39.6112], art:'nabawi', label:'Madinah', side:'top', size:50},
+    {id:'miqat', at:[24.4137, 39.5430], off:[66, 48], art:'miqat', label:'Dhul Hulayfah', sub:mm ? 'enter ihram' : 'miqat', size:44},
+    {id:'badr', at:[23.78, 38.79], art:'badr', label:'Badr', sub:'optional', size:40},
+    {id:'miqats', at:[22.705, 39.146], label:'Juhfah miqat', side:'left'},
+    {id:'miqats', at:[21.93, 40.425], label:'Dhat ‘Irq miqat', side:'left'},
+    {id:'miqats', at:[21.633, 40.424], label:'Qarn al-Manazil miqat', side:'left'},
+    {at:[21.54, 39.17], label:'Jeddah', side:'left'},
+    {id:'haram', at:[21.4225, 39.8262], off:[0, 22], art:'haram', label:'Makkah', size:50},
+    {id:'taif', at:[21.27, 40.42], art:'taif', label:'Taif', size:34, side:'top'}
+  ];
+  return geoMap({ids, marks, north:'left', title:'Madinah to Makkah', box:[24.78, 20.95, 38.0, 40.9], bar:[100, '100 km'], alt:'Map from Madinah to Makkah showing the miqat, Badr, Jeddah and Taif in their real positions', caption,
+    base:g => '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/>'
+      +'<path d="'+g.smooth([[24.15, 38.0], [24.08, 38.06], [23.90, 38.25], [23.57, 38.58], [23.10, 38.83], [22.80, 39.02], [22.50, 39.06], [22.28, 39.10], [21.95, 39.02], [21.75, 39.11], [21.50, 39.16], [21.25, 39.15], [20.95, 39.35]])+'L0 '+g.H+'L0 '+g.Y(24.15)+'z" fill="#bfe0ea"/>'
+      +'<ellipse cx="'+g.X(40.0)+'" cy="'+g.Y(23.3)+'" rx="46" ry="96" fill="#d9cfbd" fill-opacity=".55"/>'+g.text(23.3, 40.05, 'Harrat Rahat lava field', 't-road', 90)
+      +[[24.2, 38.9, 12], [23.9, 39.9, 11], [23.2, 38.95, 11], [22.6, 39.75, 13], [22.2, 40.1, 12], [21.85, 39.9, 10], [21.1, 39.9, 11], [21.2, 40.75, 12], [22.9, 40.6, 11], [24.4, 40.5, 11], [24.6, 38.6, 10], [23.55, 39.62, 10]].map(([lat, lon, s]) => g.hill(lat, lon, s)).join('')
+      +g.road([[24.47, 39.61], [24.60, 40.20], [24.78, 40.9]], 2.600, '#f4d98a')+g.road([[21.42, 39.83], [21.63, 40.42], [21.95, 40.9]], 2.600, '#f4d98a')
+      +g.road([[21.42, 39.83], [21.48, 39.50], [21.54, 39.22]], 2.600, '#f4d98a')
+      +g.way([[24.47, 39.61], [24.10, 39.20], [23.78, 38.79], [23.30, 38.90], [22.82, 39.12], [22.30, 39.20], [21.92, 39.36]], '#8a7a5c', '4 4', 2)+g.way([[21.42, 39.83], [21.36, 40.15], [21.27, 40.42]], '#8a7a5c', '4 4', 2)
+      +(train ? g.way(road, '#b7b09c', '', 2)+g.way(rail, '#0b7a55', '7 3', 3.200) : '<path d="'+g.smooth(rail)+'" fill="none" stroke="#6f7f86" stroke-width="1.6" stroke-dasharray="6 3"/>'+g.way(road, '#0b7a55', '', 3.400))
+      +g.text(22.95, 39.42, train ? 'Hijrah Highway' : 'Hijrah Highway · 450 km', 't-road', 88)+g.text(23.45, 39.16, train ? 'Haramain railway' : 'railway', 't-road', 72)
+      +g.text(24.70, 40.88, 'Riyadh 840 km →', 't-road', 0, 'end')+g.text(21.99, 40.88, 'Riyadh 870 km →', 't-road', 0, 'end')+g.text(21.03, 39.40, 'Yalamlam miqat ↓', 't-road')
+      +g.text(22.5, 38.45, 'Red Sea', 't-sea', 62)});
+}
 function transferMap() {
   const t = trip(), path = 'M 28 17 Q 44 24 43 42 T 62 82', drive = state.transport === 'drive', qatar = state.origin === 'qatar';
   if (state.route === 'mm') return {route:path, caption:dShort(t.date(t.transfer))+' · Madinah → Dhul Hulayfah (enter ihram) → Makkah. By train, enter ihram before boarding.',
@@ -1149,10 +1392,10 @@ function mini(id) {
 function renderPlaces() {
   pressed('city-options','city',state.city);
   const transfer = state.city === 'Transfer';
-  const map = transfer ? transferMap() : maps[state.city];
-  byId('map').innerHTML = map.route ? '<figure class="drawing"><div class="mapboard"><svg role="img" aria-label="Approximate relationship of landmarks" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+map.route+'" fill="none" stroke="#47775e" stroke-width=".65" stroke-linecap="round" stroke-dasharray="1.7 2" /></svg>'
-    +map.pins.map(([id,x,y,name])=>'<button type="button" class="pin" data-pin="'+id+'" style="left:'+x+'%;top:'+y+'%">'+mini(id)+name+'</button>').join('')
-    +'</div><figcaption class="figure-caption">'+map.caption+'</figcaption></figure>' : '';
+  const map = transfer ? transferMap() : null, t = trip();
+  const ids = transfer ? map.list : data.places.filter(item => item[0] === state.city).map(item => item[1]);
+  byId('map').innerHTML = state.city === 'Madinah' ? madinahMap(ids) : state.city === 'Makkah' ? makkahMap(ids) + haramMap(ids)
+    : (state.transport === 'drive' && state.origin === 'qatar' ? driveMap(ids, t) : '') + hejazMap(ids, t, map.caption || 'Makkah with Jeddah, Taif and the miqats around it.');
   if (transfer && state.route !== 'k') {
     const ends = ['Al Masjid an Nabawi, Madinah','Masjid al Haram, Makkah'];
     if (state.route === 'km') ends.reverse();
