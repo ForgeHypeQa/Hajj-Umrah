@@ -129,6 +129,8 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 .stay b{display:block}
 .stay small{display:block;color:var(--soft);font-size:.86rem}
 .stay .glyph{background:var(--mint);color:var(--green)}
+.stay-photo{flex:none;width:84px;height:100px;border-radius:12px;overflow:hidden;background:var(--mint)}
+.stay-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .pinlink{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:100px;background:var(--mint);color:var(--green);font-weight:720;font-size:.88rem;text-decoration:none;white-space:nowrap}
 .stayline{margin-top:10px!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;color:var(--ink)!important;font-weight:650}
 .stay-edit{display:grid;gap:6px;margin-top:10px}
@@ -488,7 +490,8 @@ function stayList(t) {
 }
 function stayRow(item) {
   const nights = Math.round((item.to - item.from) / DAY);
-  return '<div class="stay"><span class="glyph" aria-hidden="true">⌂</span><div><b>'+esc(stayName(item.key, item.fallback))+'</b><small>'+item.label+' · '+span(item.from, item.to)+' · '+nightsText(nights)+'</small></div>'
+  const photo = stayPhotos[stayURL(item.key).split('?')[0]], name = esc(stayName(item.key, item.fallback));
+  return '<div class="stay">'+(photo ? '<a class="stay-photo" href="'+photo[0]+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+photo[0]+'" alt="Photo of '+name+'" style="object-position:'+photo[1]+'"></a>' : '<span class="glyph" aria-hidden="true">⌂</span>')+'<div><b>'+name+'</b><small>'+item.label+' · '+span(item.from, item.to)+' · '+nightsText(nights)+'</small></div>'
     +(stayLink(item.key, 'Open pin') || '<small>No pin yet</small>')+'</div>';
 }
 function stayLine(key) {
@@ -1158,6 +1161,7 @@ function renderPrep() {
 }
 const stayPins = {'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8':[21.40415, 39.83042], 'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9':[25.1657, 46.3338]};
 const stayAt = key => stayPins[stayURL(key).split('?')[0]] || null;
+const stayPhotos = {'https://maps.app.goo.gl/GKJKk8pgkMiPakpg8':['img/stay-makkah.jpg', 'top'], 'https://maps.app.goo.gl/X9sfLpzSK7dFpDTN9':['img/stay-malham.jpg', 'center']};
 const mapArt = (() => {
   const W = '#fbf7ea', S = '#e2d9c0', G = '#d8a93b';
   const sh = '<ellipse cx="30" cy="44.5" rx="25" ry="3" fill="#1b3b2f" opacity=".13"/>';
