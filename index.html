@@ -111,6 +111,7 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 .fuel li{margin:.4rem 0;line-height:1.4}
 .fuel li span{display:block}
 .fuel li .ref{display:inline-block;margin-top:3px}
+.fuel p{margin:8px 0 0;font-size:.9rem;line-height:1.45;color:var(--ink)}
 .glance li{margin:.24rem 0;line-height:1.42}
 .glance li::marker{color:var(--green)}
 .daynum{color:var(--soft);font-size:.82rem;margin-top:2px}
@@ -509,20 +510,24 @@ function stayLine(key) {
 const fuelStops = {
   out:[['WOQOD Abu Samra', 'Fill up here, about 1.5 km before the Saudi border.', [24.75207, 50.85169]],
     ['SASCO, 3661 Khurais Branch Road, Riyadh', 'Refill during the overnight stop so the tank is full for the morning.', [24.750182, 46.820214]]],
-  toMadinah:[['Fuel Way 218, Buraidah', 'First stop, about 340 km from Riyadh. Alternative: SASCO near Buraidah.', [26.31246, 43.87938]],
+  toMadinah:[['Fuel Way 218, Buraidah', 'First stop, about 340 km from Riyadh.', null, 'Fuel Way 218 Buraidah'],
+    ['SASCO near Buraidah', 'Alternative to Fuel Way 218.', [26.31246, 43.87938], '', true],
     ['Uqlat As Suqur petrol station', 'Second stop. From here you continue to Madinah.', [25.84530, 42.24530]]],
   toMakkah:[['Petromin near Al Akhal', 'About 150–170 km from Madinah. Makkah is another 270–290 km.', [23.28858, 39.93424]]],
-  toRiyadh:[['SASCO Dhalm', 'First stop, about 340 km from Makkah.', null],
-    ['Liter R030 Halaban', 'Second stop, about 250 km after Dhalm. Riyadh is another 290 km.', null],
+  toRiyadh:[['SASCO Dhalm', 'First stop, about 340 km from Makkah.', null, 'SASCO Dhalm'],
+    ['Liter R030 Halaban', 'Second stop, about 250 km after Dhalm. Riyadh is another 290 km.', null, 'Liter R030 Halaban'],
     ['Riyadh', 'Refill before leaving for Qatar.', null]],
   home:[['SASCO Al Shehabiyah, Hofuf', 'First stop, about 315–320 km from Riyadh. Salwa is another 160 km.', [25.36148, 49.62390]],
     ['WOQOD Abu Samra', 'Final fuel stop, on the Qatar side after the border. Doha is about 100 km further.', [24.75207, 50.85169]]]
 };
-const fuelLine = list => 'Refuel: '+list.map(stop => stop[0].split(',')[0]).join(', then ');
+const fuelGaps = new Map([[fuelStops.out, 'Salwa to Riyadh'], [fuelStops.toMadinah, 'Riyadh to Buraidah'], [fuelStops.toRiyadh, 'Makkah to Dhalm'], [fuelStops.home, 'Riyadh to Hofuf']]);
+const fuelLine = list => 'Refuel: '+list.filter(stop => !stop[4]).map(stop => stop[0].split(',')[0]).join(', then ');
 function fuelBox(day) {
   if (!day.fuel) return '';
   return '<div class="fuel"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M4 20h11M7.500 8h4v3h-4zM14 11h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 0 3 0V9l-2.500-2.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(day.fuelTitle || 'Refuelling stops')+'</b><ol>'
-    +day.fuel.map(([name, note, at]) => '<li><span><strong>'+name+'</strong> '+note+'</span>'+(at ? link(mapLink(at.join(',')), 'Map') : '')+'</li>').join('')+'</ol></div>';
+    +day.fuel.map(([name, note, at, find]) => '<li><span><strong>'+name+'</strong> '+note+'</span>'+(at ? link(mapLink(at.join(',')), 'Open pin') : find ? link(mapLink(find), 'Search by name') : '')+'</li>').join('')+'</ol>'
+    +(fuelGaps.has(day.fuel) ? '<p><strong>Half-tank rule:</strong> '+fuelGaps.get(day.fuel)+' is over 300 km without a listed stop. In Google Maps use Search along route → Petrol stations and pick a pump about 200–250 km after your last fill.</p>' : '')
+    +'<p>Tap a link, then Directions and Start. For a name search, check the station name and that its entrance is on your side of the highway.</p></div>';
 }
 function buildDays(t) {
   const v = state.visits, drive = state.transport === 'drive', qatar = state.origin === 'qatar', M = t.M, K = t.K, E = t.E;
