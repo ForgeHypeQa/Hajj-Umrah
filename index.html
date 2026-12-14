@@ -104,6 +104,13 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 .haram-map div{background:var(--mint);border-radius:13px;padding:10px}
 .direction{font-weight:750;color:var(--green)}
 .glance{margin:8px 0 2px;padding-left:1.15rem;color:var(--ink)}
+.fuel{margin-top:10px;background:#fff6e6;border:1px solid #efd9a6;border-radius:14px;padding:10px 12px}
+.fuel>b{display:flex;align-items:center;gap:6px;color:#7a4a05}
+.fuel svg{width:20px;height:20px;flex:none}
+.fuel ol{margin:6px 0 0;padding-left:1.25rem}
+.fuel li{margin:.4rem 0;line-height:1.4}
+.fuel li span{display:block}
+.fuel li .ref{display:inline-block;margin-top:3px}
 .glance li{margin:.24rem 0;line-height:1.42}
 .glance li::marker{color:var(--green)}
 .daynum{color:var(--soft);font-size:.82rem;margin-top:2px}
@@ -208,6 +215,7 @@ footer{margin-top:28px;color:var(--soft);font-size:.91rem}
 button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 .spot.dot{flex-direction:row;gap:4px;padding:8px 0;transform:translate(-5px,-50%)}
 .spot.dot i{width:9px;height:9px;border-radius:50%;background:#fff;border:2.5px solid #2c4a3e;flex:none}
+.spot.dot.fuel i{border-color:#fff;background:#f2a01e;box-shadow:0 0 0 1px #b06f0a}
 .spot.dot.left{flex-direction:row-reverse;transform:translate(calc(-100% + 5px),-50%)}
 .spot.stay{z-index:3;transform:translate(-50%,-100%)}
 .spot.stay span{background:#d9541e;color:#fff;border-color:#fff;max-width:128px}
@@ -498,6 +506,24 @@ function stayLine(key) {
   if (!key || !hasStay(key)) return '';
   return '<p class="stayline"><span><span class="label">Staying at</span>'+esc(stayName(key))+'</span>'+stayLink(key, 'Open pin')+'</p>';
 }
+const fuelStops = {
+  out:[['WOQOD Abu Samra', 'Fill up here, about 1.5 km before the Saudi border.', [24.75207, 50.85169]],
+    ['SASCO, 3661 Khurais Branch Road, Riyadh', 'Refill during the overnight stop so the tank is full for the morning.', [24.750182, 46.820214]]],
+  toMadinah:[['Fuel Way 218, Buraidah', 'First stop, about 340 km from Riyadh. Alternative: SASCO near Buraidah.', [26.31246, 43.87938]],
+    ['Uqlat As Suqur petrol station', 'Second stop. From here you continue to Madinah.', [25.84530, 42.24530]]],
+  toMakkah:[['Petromin near Al Akhal', 'About 150–170 km from Madinah. Makkah is another 270–290 km.', [23.28858, 39.93424]]],
+  toRiyadh:[['SASCO Dhalm', 'First stop, about 340 km from Makkah.', null],
+    ['Liter R030 Halaban', 'Second stop, about 250 km after Dhalm. Riyadh is another 290 km.', null],
+    ['Riyadh', 'Refill before leaving for Qatar.', null]],
+  home:[['SASCO Al Shehabiyah, Hofuf', 'First stop, about 315–320 km from Riyadh. Salwa is another 160 km.', [25.36148, 49.62390]],
+    ['WOQOD Abu Samra', 'Final fuel stop, on the Qatar side after the border. Doha is about 100 km further.', [24.75207, 50.85169]]]
+};
+const fuelLine = list => 'Refuel: '+list.map(stop => stop[0].split(',')[0]).join(', then ');
+function fuelBox(day) {
+  if (!day.fuel) return '';
+  return '<div class="fuel"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M4 20h11M7.500 8h4v3h-4zM14 11h1.500a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 0 3 0V9l-2.500-2.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(day.fuelTitle || 'Refuelling stops')+'</b><ol>'
+    +day.fuel.map(([name, note, at]) => '<li><span><strong>'+name+'</strong> '+note+'</span>'+(at ? link(mapLink(at.join(',')), 'Map') : '')+'</li>').join('')+'</ol></div>';
+}
 function buildDays(t) {
   const v = state.visits, drive = state.transport === 'drive', qatar = state.origin === 'qatar', M = t.M, K = t.K, E = t.E;
   const malham = t.pre && /malham/i.test(state.stays.out.name);
@@ -511,7 +537,7 @@ function buildDays(t) {
 
   const driveOut = () => qatar
     ? {kind:'driveOut', city:'Road', tag:'Drive', title:'Doha to Riyadh', labels:['Doha to the border','Border to Riyadh'],
-        bullets:['9:00 am: leave Doha','About 10:00 am: Abu Samra → Salwa border','Passports, car papers and Saudi insurance to hand','About 5½ hours from the border to Riyadh','Lunch stop: Al-Ahsa (Hofuf), roughly halfway','Overnight: '+nm('out', 'Riyadh')].concat(malham ? ['Malham is about 45 minutes north-west of Riyadh'] : [], ['Early night: tomorrow is the longest drive']),
+        fuel:fuelStops.out, bullets:['9:00 am: leave Doha',fuelLine(fuelStops.out),'About 10:00 am: Abu Samra → Salwa border','Passports, car papers and Saudi insurance to hand','About 5½ hours from the border to Riyadh','Lunch stop: Al-Ahsa (Hofuf), roughly halfway','Overnight: '+nm('out', 'Riyadh')].concat(malham ? ['Malham is about 45 minutes north-west of Riyadh'] : [], ['Early night: tomorrow is the longest drive']),
         first:'Leave Doha at 9:00 am and reach the Abu Samra crossing at about 10:00 am. Have passports, residence IDs, vehicle registration and Saudi motor insurance ready. Queues vary, and Metrash pre-registration can open a faster lane on the Qatar side.',
         second:'From Salwa it is about 480 km to Riyadh. Al-Ahsa (Hofuf), a UNESCO-listed oasis, is roughly halfway and makes a natural lunch, fuel and prayer stop. '+(malham ? 'Malham is about 67 km north-west of Riyadh, roughly 45 minutes further on. ' : '')+'Check in at '+nm('out', 'your Riyadh hotel')+', refuel for the morning and sleep early, because tomorrow is the longest drive.'+(malham ? ' Check tomorrow’s route to Madinah from Malham on live maps before you sleep.' : ''),
         child:'Say the travel dua with your family as the car sets off.'}
@@ -521,8 +547,8 @@ function buildDays(t) {
         second:'Break the journey with planned fuel, meal and prayer stops. Check in at your overnight stop, refuel for the morning and sleep early.',
         child:'Say the travel dua with your family as the car sets off.'};
 
-  const driveHome = () => ({kind:'driveHome', city:'Road', tag:'Home', title:qatar ? 'Riyadh to Doha' : 'The last leg home', labels:['On the road','Arrival'],
-    bullets:(qatar ? ['Leave after breakfast: about 6 hours plus the border','Salwa → Abu Samra border','Home by evening'] : ['Leave after breakfast','Allow time at the border','Home by evening']).concat(['A dua of thanks for a safe journey']),
+  const driveHome = () => ({kind:'driveHome', city:'Road', tag:'Home', title:qatar ? 'Riyadh to Doha' : 'The last leg home', labels:['On the road','Arrival'], fuel:qatar ? fuelStops.home : null,
+    bullets:(qatar ? ['Leave after breakfast: about 6 hours plus the border',fuelLine(fuelStops.home),'Salwa → Abu Samra border','Home by evening'] : ['Leave after breakfast','Allow time at the border','Home by evening']).concat(['A dua of thanks for a safe journey']),
     first:qatar ? 'Leave Riyadh after breakfast. Doha is about 575 km away, around 6 hours of driving plus the Salwa and Abu Samra crossing.' : 'Leave after breakfast and allow time for the border crossing.',
     second:'Keep passports and vehicle papers within reach for the border. Thank Allah for a safe journey and ask Him to accept your Umrah.',
     child:'Tell the family your favourite moment of the whole trip.'});
@@ -538,10 +564,11 @@ function buildDays(t) {
       day.tag = 'Drive';
       day.labels = ['On the road','Arrival'];
       day.bullets = ['Leave '+stop+' early'+(qatar ? ': about 8 hours of driving' : '')]
-        .concat(qatar ? ['Fill up at Qassim (Buraydah): fuel is sparse after it'] : [], ['Check in and save the hotel pin and nearest mosque gate','Pray at the Prophet’s Mosque if timing allows','Rawdah slot whenever it is assigned (adults only)']);
+        .concat(qatar ? [fuelLine(fuelStops.toMadinah)+': fuel is sparse after Buraidah'] : [], ['Check in and save the hotel pin and nearest mosque gate','Pray at the Prophet’s Mosque if timing allows','Rawdah slot whenever it is assigned (adults only)']);
       day.first = qatar ? 'Leave '+stop+' early. Madinah is about 840 km from Riyadh, around 8 hours of driving plus stops. Fill the tank at Qassim (Buraydah), because fuel stations are sparse on the stretch after it. Rotate drivers and aim to arrive before dark.'
         : 'Leave your overnight stop early, rotate drivers and aim to reach Madinah before dark.';
       day.second = madinahStay()+' Attend a prayer at Al-Masjid an-Nabawi if timing allows, and use your Rawdah appointment whenever it is assigned.'+rawdahNote;
+      if (qatar) day.fuel = fuelStops.toMadinah;
     }
     return day;
   };
@@ -572,11 +599,11 @@ function buildDays(t) {
     second:'Keep the afternoon light for the children. Return for Maghrib and Isha if energy allows.'+(packIhram ? ' Pack the ihram kit in a small, easy-to-reach bag tonight.' : ''),
     child:'Learn the dua for entering the mosque and say it at the gate.'});
 
-  const toMakkah = friday => ({kind:'toMakkah', city:'Transfer', title:'Madinah to Makkah', labels:['Departure','Arrival'],
+  const toMakkah = friday => ({kind:'toMakkah', city:'Transfer', title:'Madinah to Makkah', labels:['Departure','Arrival'], fuel:drive ? fuelStops.toMakkah : null,
     bullets:['Check out after breakfast',
       drive ? 'Stop at Dhul Hulayfah (Abyar Ali) and enter ihram' : 'Enter ihram before boarding: the train does not stop at the miqat',
       'Recite the Talbiyah on the way', legTime]
-      .concat(drive ? ['Optional, with an early start: detour to Badr'] : [], ['Check in and rest, then perform Umrah in your Nusuk window']),
+      .concat(drive ? [fuelLine(fuelStops.toMakkah), 'Optional, with an early start: detour to Badr'] : [], ['Check in and rest, then perform Umrah in your Nusuk window']),
     first:'Check out after breakfast. '+(friday ? 'It is Friday: choose either an early departure with a confirmed Friday prayer and Umrah plan, or pray Jumu‘ah in Madinah and depart afterwards. ' : '')+'Confirm the Makkah hotel’s late check-in'+(drive ? ' and parking' : '')+' before leaving.',
     second:(drive ? 'Stop at Dhul Hulayfah (Abyar Ali), enter ihram and make your intention before driving on. The direct highway has rest areas but few landmarks. If you want to see something on the way, the battlefield of Badr lies about 150 km from Madinah on the older coastal road. It takes longer than the highway, so it only fits with an early start'+(friday ? ', and today you would need to plan Jumu‘ah around it' : '')+'.'
         : 'The train does not stop at the miqat and passes it soon after leaving Madinah. Put on ihram at the hotel or at Dhul Hulayfah and make your intention before boarding.')
@@ -640,10 +667,11 @@ function buildDays(t) {
       day.tag = 'Drive';
       day.labels = ['Before you leave','On the road'];
       day.bullets = ['Check out after '+nightsText(nights)+' in '+city, qatar ? 'Leave early: about '+hours+' hours to Riyadh' : 'Leave early for the first leg home']
-        .concat(qatar && city === 'Makkah' ? ['Optional stop: Taif, about an hour up the road'] : [], ['Keep passports and permits within reach','A dua of thanks before you leave', qatar ? 'Overnight in Riyadh' : 'Overnight stop on the way']);
+        .concat(qatar && city === 'Makkah' ? [fuelLine(fuelStops.toRiyadh.slice(0, 2)), 'Optional stop: Taif, about an hour up the road'] : [], ['Keep passports and permits within reach','A dua of thanks before you leave', qatar ? 'Overnight in Riyadh' : 'Overnight stop on the way']);
       day.first = 'Check out after '+nightsText(nights)+' in '+city+', collect the car and fill the tank.'+farewell;
       day.second = (qatar ? (city === 'Makkah' ? 'Riyadh is about 870 km away, around 9 hours of driving plus stops. Taif, about 90 km up the road, is an easy first stop for breakfast or fuel. ' : 'Riyadh is about 840 km away, around 8 hours of driving plus stops. Fill up at Qassim. ') : 'Break the drive with planned fuel, meal and prayer stops. ')
         +'Rotate drivers, travel in daylight where possible and sleep early at your overnight stop.';
+      if (qatar && city === 'Makkah') day.fuel = fuelStops.toRiyadh;
     }
     return day;
   };
@@ -671,6 +699,7 @@ function buildDays(t) {
       const leave = fullDays[E - 1];
       leave.badge = goes+' leaves · '+stays+' stays';
       leave.bullets.unshift(goes+': check out and '+(drive ? 'start the drive home' : 'leave for home'));
+      if (drive && t.post && qatar && (state.route === 'mm' || state.route === 'k')) { leave.fuel = fuelStops.toRiyadh; leave.fuelTitle = 'Refuelling stops for the '+goes; }
       leave.first = 'The '+goes+' checks out this morning'+journey+'. The '+stays+' carries on as follows. '+leave.first;
       for (let n = E; n < full; n++) fullDays[n].badge = stays+' only';
     }
@@ -799,7 +828,7 @@ function renderPlan() {
     const date = t.date(index - t.pre), key = iso(date), note = state.notes[key] || '';
     return '<article class="card day" id="day-'+index+'" tabindex="-1"><div><div class="date">'+dShort(date).toUpperCase()+' · '+fmt(date, {weekday:'short'}).toUpperCase()+'</div><div class="kicker">'+(day.city === 'Road' ? 'On the road' : day.city)+'</div><div class="daynum">Day '+(index+1)+' of '+days.length+'</div></div><div><h3>'+day.title+'</h3>'+(day.badge ? '<div class="badge">'+day.badge+'</div>' : '')
       +'<ul class="glance">'+day.bullets.map(text => '<li>'+text+'</li>').join('')+'</ul>'
-      +stayLine(day.stay)
+      +fuelBox(day)+stayLine(day.stay)
       +'<p class="mynote" data-note-view="'+key+'"'+(note ? '' : ' hidden')+'>'+esc(note)+'</p>'+childTip(day.child)
       +'<details><summary>Full plan and my notes</summary><div class="detail"><span class="slot">'+day.labels[0]+'</span><p>'+day.first+'</p><span class="slot">'+day.labels[1]+'</span><p>'+day.second+'</p>'
       +'<label class="field note">My notes for this day<textarea data-note="'+key+'" rows="3" placeholder="Flight times, bookings, who is doing what">'+esc(note)+'</textarea></label></div></details></div></article>';
@@ -1319,10 +1348,10 @@ function haramMap(ids) {
 function driveMap(ids, t) {
   const A = [[25.29, 51.53], [24.98, 51.10], [24.75, 50.86], [24.72, 50.72], [25.05, 50.15], [25.38, 49.59], [25.20, 48.80], [25.07, 48.03], [24.85, 47.20], [24.71, 46.68]];
   const B = [[24.71, 46.68], [25.17, 46.33], [25.90, 45.35], [26.33, 43.97], [25.87, 43.50], [25.84, 42.19], [24.88, 40.51], [24.47, 39.61]];
-  const C = [[24.47, 39.61], [23.85, 39.45], [23.20, 39.33], [22.60, 39.30], [22.15, 39.33], [21.92, 39.36], [21.62, 39.70], [21.42, 39.83]];
+  const C = [[24.47, 39.61], [24.41, 39.54], [24.00, 39.72], [23.65, 39.86], [23.29, 39.93], [22.85, 39.72], [22.45, 39.45], [22.15, 39.33], [21.92, 39.36], [21.62, 39.70], [21.42, 39.83]];
   const D = [[21.42, 39.83], [21.63, 40.42], [22.43, 41.76], [22.72, 42.17], [23.49, 44.39], [24.07, 45.28], [24.71, 46.68]];
   const order = state.route === 'mm' ? [['A', '1 · 5'], ['B', '2'], ['C', '3'], ['D', '4']] : state.route === 'km' ? [['A', '1 · 5'], ['D', '2'], ['C', '3'], ['B', '4']] : [['A', '1 · 4'], ['D', '2 · 3']];
-  const legs = {A:[A, [24.96, 47.60]], B:[B, [26.05, 44.90]], C:[C, [23.00, 39.31]], D:[D, [22.95, 43.00]]};
+  const legs = {A:[A, [24.96, 47.60]], B:[B, [26.05, 44.90]], C:[C, [22.62, 39.56]], D:[D, [22.95, 43.00]]};
   const words = {mm:'1 Doha → Riyadh 576 km · 2 Riyadh → Madinah 840 km · 3 Madinah → Makkah 450 km · 4 Makkah → Riyadh 870 km · 5 Riyadh → Doha', km:'1 Doha → Riyadh 576 km · 2 Riyadh → Makkah 870 km · 3 Makkah → Madinah 450 km · 4 Madinah → Riyadh 840 km · 5 Riyadh → Doha', k:'1 Doha → Riyadh 576 km · 2 Riyadh → Makkah 870 km · 3 Makkah → Riyadh · 4 Riyadh → Doha'};
   const marks = [
     {at:[25.29, 51.53], art:'doha', label:'Doha', side:'top lead', size:30},
@@ -1339,19 +1368,19 @@ function driveMap(ids, t) {
     if (pin) marks.push({stay:key, at:pin, label:/malham/i.test(state.stays[key].name) ? 'Malham stay' : 'Stay'});
   }
   return geoMap({ids, marks, size:32, north:'left', title:'The whole drive', box:[28.2, 19.0, 36.3, 52.9], bar:[300, '300 km'], alt:'Map of the drive from Doha through Riyadh to Madinah and Makkah and back',
-    caption:words[state.route]+'. Road distances are approximate.',
+    caption:words[state.route]+'. Road distances are approximate. Orange dots are fuel stops.',
     base:g => '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/>'
       +'<path d="'+g.line([[26.6, 36.3], [26.24, 36.47], [25.02, 37.27], [24.09, 38.06], [23.50, 38.60], [22.80, 39.03], [21.50, 39.15], [20.15, 40.27], [19.13, 41.08], [19.0, 41.15], [19.0, 36.3]])+'z" fill="#bfe0ea"/>'
       +'<path d="'+g.line([[28.2, 48.6], [27.55, 48.9], [27.0, 49.66], [26.65, 50.16], [26.3, 50.21], [25.64, 50.22], [25.1, 50.55], [24.62, 50.84], [24.75, 50.86], [25.43, 50.76], [25.95, 51.0], [26.15, 51.22], [25.68, 51.55], [25.29, 51.56], [24.95, 51.6], [24.6, 51.4], [24.3, 51.45], [24.05, 51.76], [24.1, 52.9], [28.2, 52.9]])+'z" fill="#bfe0ea"/><ellipse cx="'+g.X(50.55)+'" cy="'+g.Y(26.05)+'" rx="2.500" ry="5" fill="#efe7d3"/>'
       +'<path d="'+g.line([[24.75, 50.86], [24.6, 51.4]])+'" stroke="#9c8f73" stroke-width="1" stroke-dasharray="2 2"/>'
       +[[25.6, 37.9, 7], [24.6, 38.9, 7], [23.4, 39.9, 7], [22.3, 40.5, 7], [21.0, 41.0, 7], [20.2, 41.6, 7], [27.1, 37.2, 7]].map(([lat, lon, s]) => g.hill(lat, lon, s)).join('')
       +['A', 'B', 'C', 'D'].filter(key => !order.some(leg => leg[0] === key)).map(key => g.way(legs[key][0], '#b7b09c', '4 4', 2)).join('')
-      +order.map(([key]) => g.way(legs[key][0])).join('')+order.map(([key, n]) => g.badge(legs[key][1][0], legs[key][1][1], n)).join('')
+      +order.map(([key]) => g.way(legs[key][0])).join('')+order.map(([key]) => ({A:[[24.752, 50.852], [25.361, 49.624], [24.750, 46.820]], B:[[26.312, 43.879], [25.845, 42.245]], C:[[23.289, 39.934]], D:[[22.72, 42.17], [23.49, 44.39]]})[key].map(([lat, lon]) => '<circle cx="'+g.X(lon).toFixed(1)+'" cy="'+g.Y(lat).toFixed(1)+'" r="3.200" fill="#f2a01e" stroke="#fff" stroke-width="1.300"/>').join('')).join('')+order.map(([key, n]) => g.badge(legs[key][1][0], legs[key][1][1], n)).join('')
       +g.text(22.9, 37.5, 'Red Sea', 't-sea', 55)+g.text(27.35, 50.9, 'Gulf', 't-sea')+g.text(22.2, 46.6, 'SAUDI ARABIA', 't-big')});
 }
 function hejazMap(ids, t, caption) {
   const mm = state.route === 'mm', train = state.transport === 'train';
-  const road = [[24.47, 39.61], [24.41, 39.54], [23.85, 39.45], [23.20, 39.33], [22.60, 39.30], [22.15, 39.33], [21.92, 39.36], [21.62, 39.70], [21.42, 39.83]];
+  const road = [[24.47, 39.61], [24.41, 39.54], [24.00, 39.72], [23.65, 39.86], [23.29, 39.93], [22.85, 39.72], [22.45, 39.45], [22.15, 39.33], [21.92, 39.36], [21.62, 39.70], [21.42, 39.83]];
   const rail = [[24.50, 39.69], [23.60, 39.30], [22.80, 39.16], [22.44, 39.20], [21.69, 39.16], [21.52, 39.26], [21.41, 39.78]];
   const marks = [
     {id:'nabawi', at:[24.4672, 39.6112], art:'nabawi', label:'Madinah', side:'top', size:50},
@@ -1360,20 +1389,20 @@ function hejazMap(ids, t, caption) {
     {id:'miqats', at:[22.705, 39.146], label:'Juhfah miqat', side:'left'},
     {id:'miqats', at:[21.93, 40.425], label:'Dhat ‘Irq miqat', side:'left'},
     {id:'miqats', at:[21.633, 40.424], label:'Qarn al-Manazil miqat', side:'left'},
-    {at:[21.54, 39.17], label:'Jeddah', side:'left'},
+    {at:[21.54, 39.17], label:'Jeddah', side:'left'}].concat(train ? [] : [{at:[23.28858, 39.93424], label:'Fuel', sub:'Al Akhal', side:'right fuel'}], [
     {id:'haram', at:[21.4225, 39.8262], off:[0, 22], art:'haram', label:'Makkah', size:50},
     {id:'taif', at:[21.27, 40.42], art:'taif', label:'Taif', size:34, side:'top'}
-  ];
+  ]);
   return geoMap({ids, marks, north:'left', title:'Madinah to Makkah', box:[24.78, 20.95, 38.0, 40.9], bar:[100, '100 km'], alt:'Map from Madinah to Makkah showing the miqat, Badr, Jeddah and Taif in their real positions', caption,
     base:g => '<rect width="'+g.W+'" height="'+g.H+'" fill="#efe7d3"/>'
       +'<path d="'+g.smooth([[24.15, 38.0], [24.08, 38.06], [23.90, 38.25], [23.57, 38.58], [23.10, 38.83], [22.80, 39.02], [22.50, 39.06], [22.28, 39.10], [21.95, 39.02], [21.75, 39.11], [21.50, 39.16], [21.25, 39.15], [20.95, 39.35]])+'L0 '+g.H+'L0 '+g.Y(24.15)+'z" fill="#bfe0ea"/>'
-      +'<ellipse cx="'+g.X(40.0)+'" cy="'+g.Y(23.3)+'" rx="46" ry="96" fill="#d9cfbd" fill-opacity=".55"/>'+g.text(23.3, 40.05, 'Harrat Rahat lava field', 't-road', 90)
+      +'<ellipse cx="'+g.X(40.33)+'" cy="'+g.Y(23.1)+'" rx="40" ry="92" fill="#d9cfbd" fill-opacity=".55"/>'+g.text(23.1, 40.40, 'Harrat Rahat lava field', 't-road', 90)
       +[[24.2, 38.9, 12], [23.9, 39.9, 11], [23.2, 38.95, 11], [22.6, 39.75, 13], [22.2, 40.1, 12], [21.85, 39.9, 10], [21.1, 39.9, 11], [21.2, 40.75, 12], [22.9, 40.6, 11], [24.4, 40.5, 11], [24.6, 38.6, 10], [23.55, 39.62, 10]].map(([lat, lon, s]) => g.hill(lat, lon, s)).join('')
       +g.road([[24.47, 39.61], [24.60, 40.20], [24.78, 40.9]], 2.600, '#f4d98a')+g.road([[21.42, 39.83], [21.63, 40.42], [21.95, 40.9]], 2.600, '#f4d98a')
       +g.road([[21.42, 39.83], [21.48, 39.50], [21.54, 39.22]], 2.600, '#f4d98a')
       +g.way([[24.47, 39.61], [24.10, 39.20], [23.78, 38.79], [23.30, 38.90], [22.82, 39.12], [22.30, 39.20], [21.92, 39.36]], '#8a7a5c', '4 4', 2)+g.way([[21.42, 39.83], [21.36, 40.15], [21.27, 40.42]], '#8a7a5c', '4 4', 2)
       +(train ? g.way(road, '#b7b09c', '', 2)+g.way(rail, '#0b7a55', '7 3', 3.200) : '<path d="'+g.smooth(rail)+'" fill="none" stroke="#6f7f86" stroke-width="1.6" stroke-dasharray="6 3"/>'+g.way(road, '#0b7a55', '', 3.400))
-      +g.text(22.95, 39.42, train ? 'Hijrah Highway' : 'Hijrah Highway · 450 km', 't-road', 88)+g.text(23.45, 39.16, train ? 'Haramain railway' : 'railway', 't-road', 72)
+      +g.text(22.70, 39.76, train ? 'Hijrah Highway' : 'Hijrah Highway · 450 km', 't-road', -60)+g.text(23.45, 39.16, train ? 'Haramain railway' : 'railway', 't-road', 72)
       +g.text(24.70, 40.88, 'Riyadh 840 km →', 't-road', 0, 'end')+g.text(21.99, 40.88, 'Riyadh 870 km →', 't-road', 0, 'end')+g.text(21.03, 39.40, 'Yalamlam miqat ↓', 't-road')
       +g.text(22.5, 38.45, 'Red Sea', 't-sea', 62)});
 }
