@@ -374,7 +374,7 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 <form class="card c-form" id="cost-form" autocomplete="off"><h3>Add an expense</h3>
 <label class="field">What was it for<input id="c-what" maxlength="60" placeholder="Lunch, dinner, fuel, hotel" required></label>
 <div class="c-row"><label class="field">Amount<input id="c-amt" inputmode="decimal" placeholder="0" required></label><div class="field">Currency<div class="control" id="c-cur"><button type="button" data-cur="SAR">SAR</button><button type="button" data-cur="QAR">QAR</button></div></div></div>
-<div class="field">Paid by<div class="control" id="c-by"><button type="button" data-by="0">Arif Shaun</button><button type="button" data-by="1">Arifur Rahman</button><button type="button" data-by="2">Ashraf Azad</button><button type="button" data-by="3">Noor</button></div></div>
+<div class="field">Paid by<div class="control" id="c-by"><button type="button" data-by="0">Arif Shaon</button><button type="button" data-by="1">Arifur Rahman</button><button type="button" data-by="2">Ashraf Azad</button><button type="button" data-by="3">Noor</button></div></div>
 <button class="primary c-add" type="submit">Add expense</button><p class="c-status" id="cost-status" role="status"></p></form>
 <div class="card"><h3>Per-head split</h3><p>Set how many people each of you is paying for. One head each means an equal four-way split.</p><div id="cost-summary"></div>
 <div class="c-actions"><button type="button" class="secondary" id="cost-copy">Share summary</button><button type="button" class="secondary" id="cost-share">Send my list to the group</button></div></div>
@@ -1636,7 +1636,7 @@ document.addEventListener('click',event => {
 window.addEventListener('beforeprint', () => document.querySelectorAll('main details:not(.custom)').forEach(item => { item.open = true; }));
 byId('kid-toggle').setAttribute('aria-pressed',String(state.kids));
 byId('kid-toggle').textContent=state.kids?'Kids mode on':'Kids mode';
-const PEOPLE = ['Arif Shaun', 'Arifur Rahman', 'Ashraf Azad', 'Noor'], QAR_TO_SAR = 3.75 / 3.64, costId = /^[a-z0-9]{6,24}$/;
+const PEOPLE = ['Arif Shaon', 'Arifur Rahman', 'Ashraf Azad', 'Noor'], QAR_TO_SAR = 3.75 / 3.64, costId = /^[a-z0-9]{6,24}$/;
 function cleanCost(item) {
   if (!item || typeof item !== 'object') return null;
   const amt = Math.round(Number(item.amt) * 100) / 100, by = Number(item.by);
