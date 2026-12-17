@@ -262,6 +262,17 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 .c-list span{font-size:.84rem;color:var(--soft)}
 .c-list strong{white-space:nowrap}
 .c-list button{flex:none;width:36px;height:36px;border-radius:50%;background:#f4ece6;color:#b4521c;font-size:1.2rem;line-height:1}
+.prayers{margin-top:10px;font-size:.86rem;line-height:1.45;color:var(--soft);background:var(--mint);border-radius:12px;padding:8px 11px}
+.day details.sess{margin-top:10px}
+.sess summary{display:grid;gap:1px;line-height:1.3}
+.sess summary span{font-size:.84rem;font-weight:600;color:var(--soft)}
+.times{list-style:none;margin:0;padding:0 13px 6px}
+.times li{display:grid;grid-template-columns:3.3rem minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);line-height:1.35}
+.times time{font-weight:760;color:var(--green);font-size:.9rem}
+.times div{display:grid;gap:1px}
+.times span{font-size:.84rem;color:var(--soft)}
+.times .ref{justify-self:start;font-size:.86rem}
+.sess-note{margin:0;padding:0 13px 12px;font-size:.88rem;line-height:1.45;color:var(--soft)}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:4px 0 18px}
 .flow button{position:relative;background:none;padding:0 2px;color:var(--soft);font-size:.78rem;font-weight:720;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px}
 .flow button::before{content:"";position:absolute;top:19px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:var(--line)}
@@ -573,6 +584,49 @@ function fuelBox(day) {
     +(fuelGaps.has(day.fuel) ? '<p><strong>Half-tank rule:</strong> '+fuelGaps.get(day.fuel)+' is over 300 km without a listed stop. In Google Maps use Search along route → Petrol stations and pick a pump about 200–250 km after your last fill.</p>' : '')
     +'<p>Tap a link, then Directions and Start. For a name search, check the station name and that its entrance is on your side of the highway.</p></div>';
 }
+const madinahPrayers = 'Madinah prayer times, calculated: Fajr 5:35 · Sunrise 6:59 · Dhuhr 12:18 · Asr 3:17 · Maghrib 5:36 · Isha 7:06. Follow the mosque’s adhan.';
+const ziyarat = {
+  '2026-12-17':{kind:'madinah', title:'Madinah ziyarat: Uhud, Quba and the wells', tag:'Visits',
+    bullets:['8:00–11:30 am: Uhud and northern Madinah, by car', '12:18 pm: Dhuhr, lunch and rest', '1:30–5:00 pm: Quba, the wells and gardens', 'Make wudu at your stay before Quba', 'Maghrib and Isha at the Prophet’s Mosque', 'Your Rawdah slot comes before any visit', 'Tonight: pack the ihram kit and fill the tank'],
+    first:'Use the car today so that Friday morning can be on foot. Session 1 covers Uhud and the north of the city, and you are back for Dhuhr at 12:18 pm. Keep the family together on level ground at Uhud.',
+    second:'After lunch and a rest, make wudu at your stay and drive to Quba. Pray Asr there, then see the wells and gardens on the way back. Some houses and gardens can only be seen from outside. Be back at the Prophet’s Mosque for Maghrib and Isha, and keep your Rawdah appointment whenever it falls. Pack the ihram kit and fill the tank tonight, because tomorrow you leave straight after Jumu‘ah.',
+    sessions:[
+      {name:'Session 1 · Uhud and northern Madinah', when:'8:00–11:30 am · by car · about 25 km', rows:[
+        ['8:00', 'Leave the Prophet’s Mosque area'], ['8:15', 'Masjid al-Dir‘', '4.1 km', 'Masjid Al Dir Madinah'], ['8:35', 'Masjid al-Mustarah', '900 m', 'Masjid Al Mustarah Madinah'],
+        ['9:00', 'Uhud Martyrs’ Cemetery', '3.1 km', [24.5034, 39.6118]], ['9:20', 'Archers’ Hill', 'on foot', 'Archers Hill Jabal al-Rumah Madinah'],
+        ['10:00', 'Bir Rumah, Uthman’s well and garden', '6.1 km', 'Bir Rumah Uthman well Madinah'], ['10:45', 'Masjid Bani Haram', '6.5 km', 'Masjid Bani Haram Madinah'], ['11:30', 'Back at the Prophet’s Mosque', '4.6 km'],
+        ['12:18', 'Dhuhr, then lunch and rest until 1:30']]},
+      {name:'Session 2 · Quba, wells and gardens', when:'1:30–5:00 pm · by car and on foot · about 22 km', rows:[
+        ['1:30', 'Leave your stay with wudu'], ['1:45', 'Masjid al-Jumu‘ah', '3.7 km', 'Masjid Al Jumuah Madinah'], ['2:10', 'Quba Mosque: pray two rak‘ahs', '', [24.4393, 39.6173]],
+        ['2:30', 'House of Sa‘d ibn Khaythamah', 'beside Quba', 'House of Saad ibn Khaythama Quba Madinah'], ['2:40', 'House of Kulthum ibn al-Hidm', 'beside Quba', 'House of Kulthum ibn Al Hidm Quba Madinah'],
+        ['2:50', 'Bir Aris, the Well of the Ring', 'beside Quba', 'Bir Aris well Quba Madinah'], ['3:00', 'Mazra‘at al-Mustadhill, the Garden of Shade', 'beside Quba', 'Al Mustadhill farm Quba Madinah'],
+        ['3:17', 'Asr at Quba Mosque'], ['3:45', 'Bir Ghars', '2.9 km', 'Bir Ghars well Madinah'], ['4:10', 'Salman al-Farsi’s garden (Mazra‘at al-Fuqayr)', 'garden area', 'Salman Al Farsi garden Madinah'],
+        ['4:20', 'Bir al-Faqir', '2.6 km', 'Bir Al Faqir Salman Al Farsi well Madinah'], ['4:40', 'Aliyah orchard, only if you can reach it', 'optional'], ['5:00', 'Head back to the Prophet’s Mosque', 'about 6 km']],
+        note:'Your plan lists Salman al-Farsi’s well as opening only after Jumu‘ah on Fridays, so see it today. Masjid al-Hujum and the Aliyah orchard are optional: their exact locations were not confirmed.'},
+      {name:'Thursday evening', when:'At the Prophet’s Mosque', rows:[
+        ['5:36', 'Maghrib at the Prophet’s Mosque'], ['6:00', 'Rest, shopping or dinner'], ['7:06', 'Isha'], ['Later', 'Worship, Qur’an and the Rawdah if booked. Pack the ihram kit and fill the tank.']]}]},
+  '2026-12-18':{kind:'toMakkah', title:'Jumu‘ah in Madinah, then to Makkah', tag:'Travel',
+    bullets:['5:00–8:15 am: Fajr, salam, Al-Baqi‘ and the nearby mosques, on foot', '9:00 am: check out and load the car', '10:00 am: back in the mosque for Jumu‘ah, about 12:18 pm', 'After Jumu‘ah: lunch, then Dhul Hulayfah and enter ihram', 'Refuel: Petromin near Al Akhal', 'Reach Makkah about 9 pm', 'Umrah tonight or after rest, staying in ihram'],
+    first:'Everything before Jumu‘ah is on foot. Go in for Fajr, give salam to the Prophet ﷺ, visit Al-Baqi‘ and walk round the small mosques west of the Prophet’s Mosque. Al-Baqi‘ is usually open to men after Fajr, and others can make dua from outside. Check out at 9:00, load the car and be back inside the mosque by 10:00, because it fills well before the adhan. If you want to bathe for ihram, do it before check-out or use the showers at Dhul Hulayfah.',
+    second:'After Jumu‘ah, eat and drive about 9 km to Dhul Hulayfah (Abyar Ali). Put on ihram, pray, make your intention for Umrah and begin the Talbiyah. Asr is at 3:17 pm, so pray it there before driving on. Makkah is about 450 km and 4½–5 hours away, with one fuel stop near Al Akhal, so expect to arrive about 9 pm. Check in, eat, and perform Umrah in your Nusuk window when the family can manage it. If you leave Tawaf until after rest, stay in ihram until the rites are complete. The times after Jumu‘ah are estimates.',
+    sessions:[
+      {name:'Session 3 · The Prophet’s Mosque and nearby', when:'5:00–10:00 am · on foot · about 2 km', rows:[
+        ['5:00', 'Arrive at the Prophet’s Mosque'], ['5:36', 'Fajr'], ['6:00', 'Give salam to the Prophet ﷺ and his two companions'], ['6:30', 'Al-Baqi‘ cemetery', 'men; others from outside', [24.4672, 39.6160]],
+        ['7:00', 'Masjid al-Ghamamah', '', 'Masjid Al Ghamamah Madinah'], ['7:15', 'Masjid Abu Bakr al-Siddiq', '', 'Masjid Abu Bakr Al Siddiq Madinah'], ['7:30', 'Masjid Umar ibn al-Khattab', '', 'Masjid Umar ibn Al Khattab Madinah'],
+        ['7:45', 'Masjid Ali ibn Abi Talib', '', 'Masjid Ali ibn Abi Talib Madinah'], ['8:00', 'Site of Masjid Uthman'], ['8:15', 'Breakfast'], ['9:00', 'Check out and load the car'], ['10:00', 'Back inside the Prophet’s Mosque']],
+        note:'Your Rawdah appointment takes priority over any of these visits.'},
+      {name:'Jumu‘ah, the miqat and the drive', when:'From 12:18 pm · by car · about 450 km', rows:[
+        ['12:18', 'Jumu‘ah at the Prophet’s Mosque', 'time is approximate'], ['1:00', 'Lunch near the mosque'], ['1:45', 'Leave for Dhul Hulayfah', '9 km', [24.4137, 39.5430]],
+        ['2:15', 'Dhul Hulayfah: ihram, prayer, intention, Talbiyah'], ['3:17', 'Asr at the miqat mosque, then drive on'], ['5:20', 'Fuel at Petromin near Al Akhal; Maghrib about 5:40', 'about 160 km', [23.28858, 39.93424]],
+        ['9:00', 'Arrive in Makkah and check in', 'about 280 km'], ['Later', 'Umrah tonight, or after rest while staying in ihram']],
+        note:'Times after Jumu‘ah are estimates. They move with the khutbah, traffic and how long you spend at the miqat.'}]}
+};
+function sessionBox(day) {
+  if (!day.sessions) return '';
+  return '<p class="prayers">'+madinahPrayers+'</p>'+day.sessions.map(part => '<details class="sess" open><summary><b>'+part.name+'</b><span>'+part.when+'</span></summary><ol class="times">'
+    +part.rows.map(([time, what, extra, at]) => '<li><time>'+time+'</time><div><b>'+what+'</b>'+(extra ? '<span>'+extra+'</span>' : '')+(at ? link(mapLink(Array.isArray(at) ? at.join(',') : at), Array.isArray(at) ? 'Open pin' : 'Search map') : '')+'</div></li>').join('')
+    +'</ol>'+(part.note ? '<p class="sess-note">'+part.note+'</p>' : '')+'</details>').join('');
+}
 function buildDays(t) {
   const v = state.visits, drive = state.transport === 'drive', qatar = state.origin === 'qatar', M = t.M, K = t.K, E = t.E;
   const malham = t.pre && /malham/i.test(state.stays.out.name);
@@ -785,6 +839,10 @@ function buildDays(t) {
   days.forEach(day => { day.stay = stayOf[day.kind] || (day.kind === 'depart' && t.post ? 'back' : ''); });
   const tags = {'Arrive in Madinah':'Arrive','Explore Madinah':'Visits','A quiet day at the Prophet’s Mosque':'Mosque','Madinah to Makkah':'Travel','Arrive in Makkah and perform Umrah':'Umrah','A quiet Haram day':'Haram','Hira Cultural District':'Hira','Haram and the Hajj sites':'Hajj sites','Another day in Makkah':'Haram','Makkah to Madinah':'Travel'};
   days.forEach(day => { day.tag = day.tag || tags[day.title] || 'Depart'; });
+  if (state.route === 'mm' && drive) days.forEach((day, index) => {
+    const own = ziyarat[iso(t.date(index - t.pre))];
+    if (own && own.kind === day.kind) Object.assign(day, own);
+  });
   return {days, unplaced};
 }
 
@@ -877,7 +935,7 @@ function renderPlan() {
     const date = t.date(index - t.pre), key = iso(date), note = state.notes[key] || '';
     return '<article class="card day" id="day-'+index+'" tabindex="-1"><div><div class="date">'+dShort(date).toUpperCase()+' · '+fmt(date, {weekday:'short'}).toUpperCase()+'</div><div class="kicker">'+(day.city === 'Road' ? 'On the road' : day.city)+'</div><div class="daynum">Day '+(index+1)+' of '+days.length+'</div></div><div><h3>'+day.title+'</h3>'+(day.badge ? '<div class="badge">'+day.badge+'</div>' : '')
       +'<ul class="glance">'+day.bullets.map(text => '<li>'+text+'</li>').join('')+'</ul>'
-      +fuelBox(day)+stayLine(day.stay)
+      +sessionBox(day)+fuelBox(day)+stayLine(day.stay)
       +'<p class="mynote" data-note-view="'+key+'"'+(note ? '' : ' hidden')+'>'+esc(note)+'</p>'+childTip(day.child)
       +'<details><summary>Full plan and my notes</summary><div class="detail"><span class="slot">'+day.labels[0]+'</span><p>'+day.first+'</p><span class="slot">'+day.labels[1]+'</span><p>'+day.second+'</p>'
       +'<label class="field note">My notes for this day<textarea data-note="'+key+'" rows="3" placeholder="Flight times, bookings, who is doing what">'+esc(note)+'</textarea></label></div></details></div></article>';
@@ -887,7 +945,7 @@ function renderPlan() {
   byId('friday-note').hidden = friday < 0;
   if (friday >= 0) {
     const kind = days[friday].kind;
-    byId('friday-note').innerHTML = '<h3>'+dLong(t.date(friday - t.pre))+'</h3>'+(kind === 'toMakkah'
+    byId('friday-note').innerHTML = '<h3>'+dLong(t.date(friday - t.pre))+'</h3>'+(days[friday].sessions ? ticks(['Pray Jumu‘ah at the Prophet’s Mosque, then leave','Be inside by 10:00 am: it fills well before the adhan','Miqat, one fuel stop and a late arrival in Makkah follow'])+'<a class="ref" href="#transfer">See the transfer route</a>' : kind === 'toMakkah'
       ? ticks(['Option 1: pray Jumu‘ah in Madinah, then leave','Option 2: leave early with a confirmed place to pray','Fit the miqat stop, check-in and Nusuk window around it'])+'<a class="ref" href="#transfer">See the transfer route</a>'
       : kind === 'makkah' || kind === 'madinah'
         ? ticks(['Go early: the mosque fills well before the adhan','Expect road closures nearby','Agree on the meeting point before you separate'])
