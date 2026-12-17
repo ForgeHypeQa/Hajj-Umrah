@@ -290,6 +290,15 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 .c-list button{width:auto;height:auto;border-radius:100px;padding:4px 11px;margin-top:7px;font-size:.8rem;font-weight:700}
 .c-list .h-none{color:var(--soft);border-top:0}
 .c-person>b{display:block}
+.c-ctl{width:118px;display:flex;justify-content:flex-end}
+.c-ctl .c-heads{width:118px;justify-content:space-between}
+.c-in{width:118px;min-height:40px;border-radius:100px;background:#f4ece6;color:#b4521c;font-weight:720;font-size:.84rem}
+.c-in[aria-pressed="true"]{background:var(--mint);color:var(--green)}
+.c-cancel{display:block;margin:0 auto;background:transparent;color:var(--green);font-weight:700;text-decoration:underline;padding:6px}
+.c-list .h-btns{display:flex;gap:8px;margin-top:7px}
+.c-list .h-btns button{flex:none;margin-top:0}
+.c-heads .c-x{width:auto;min-width:2.6rem;height:36px;padding:0 4px;background:transparent;color:var(--deep);font-size:1rem;font-weight:760}
+.c-list .h-edit{background:var(--mint);color:var(--green)}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:4px 0 18px}
 .flow button{position:relative;background:none;padding:0 2px;color:var(--soft);font-size:.78rem;font-weight:720;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px}
 .flow button::before{content:"";position:absolute;top:19px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:var(--line)}
@@ -397,17 +406,18 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 <div class="control" id="dhikr-options" aria-label="Choose remembrance"><button data-dhikr="subhan" type="button">Subḥān Allāh</button><button data-dhikr="hamd" type="button">Alḥamdulillāh</button><button data-dhikr="akbar" type="button">Allāhu akbar</button><button data-dhikr="free" type="button">Free count</button></div>
 <p id="dhikr-meaning"></p><div id="dhikr-counter"></div><p>In the narration, each is said 33 times, then the hundredth is completed with the longer declaration of Allah’s oneness.</p><a href="https://sunnah.com/muslim:597a" target="_blank" rel="noopener" class="ref">Muslim 597a</a></div>
 <div class="well"><h3>A family dua activity</h3><p>Before leaving the hotel, let each child choose one person to pray for and one blessing to thank Allah for. Take turns sharing the meaning of a dua.</p></div></aside></div></section>
-<section class="view" id="costs" hidden aria-labelledby="costs-title"><div class="eyebrow">Shared money</div><h2 id="costs-title" tabindex="-1">Trip costs</h2><p class="lead">Add each expense with what every person paid towards it. It is shared per head, and the history keeps every payment.</p>
+<section class="view" id="costs" hidden aria-labelledby="costs-title"><div class="eyebrow">Shared money</div><h2 id="costs-title" tabindex="-1">Trip costs</h2><p class="lead">Add each expense with what every person paid towards it. Choose for each one whether it is split equally or per head, and who shares it.</p>
 <div class="layout"><div class="stack">
 <form class="card c-form" id="cost-form" autocomplete="off"><h3>Add an expense</h3>
-<div class="c-row"><label class="field">What was it for<input id="c-what" maxlength="60" placeholder="Lunch, dinner, fuel, hotel" required></label><div class="field">Currency<div class="control" id="c-cur"><button type="button" data-cur="SAR">SAR</button><button type="button" data-cur="QAR">QAR</button></div></div></div>
-<div class="c-head"><span>Who</span><span>Paid</span><span>Heads sharing</span></div><div id="c-people"></div>
+<label class="field">What was it for<input id="c-what" maxlength="60" placeholder="Lunch, dinner, fuel, hotel" required></label>
+<div class="field">How to split it<div class="control" id="c-mode"><button type="button" data-mode="equal">Equally</button><button type="button" data-mode="head">Per head</button></div></div>
+<div class="c-head"><span>Who</span><span>Paid</span><span id="c-col"></span></div><div id="c-people"></div>
 <p class="c-preview" id="c-preview"></p>
-<button class="primary c-add" type="submit">Add expense</button><p class="c-status" id="cost-status" role="status"></p></form>
+<button class="primary c-add" id="c-submit" type="submit">Add expense</button><button type="button" class="c-cancel" id="c-cancel" hidden>Cancel editing</button><p class="c-status" id="cost-status" role="status"></p></form>
 <div class="card"><h3 id="cost-count"></h3><ul class="c-list" id="cost-list"></ul></div>
-<div class="card"><h3>Who owes what</h3><p>Every expense is split by the heads set when it was added.</p><div id="cost-summary"></div>
+<div class="card"><h3>Who owes what</h3><p>Every expense keeps the split you chose when you added it.</p><div id="cost-summary"></div>
 <div class="c-actions"><button type="button" class="secondary" id="cost-copy">Share summary and history</button><button type="button" class="secondary" id="cost-share">Send my list to the group</button></div></div>
-</div><aside class="stack"><div class="well"><h3>How the split works</h3><p>Leave “Paid” empty for anyone who did not pay. “Heads sharing” is how many people each of you covers. Set it to 0 for anyone not part of that expense. The numbers stay as you set them for the next expense.</p></div>
+</div><aside class="stack"><div class="well"><h3>How the split works</h3><p>Leave “Paid” empty for anyone who did not pay. “Equally” divides the expense between the people marked Shares. Tap Shares to take someone out of that expense. “Per head” divides it by head count. Tap a ×number to take that person out or put them back. After each expense everyone is back in. Use Edit in the history to correct an expense.</p></div>
 <div class="well"><h3>One list between four phones</h3><p>Expenses are saved on the phone where they are typed. To combine them, tap “Send my list to the group” and post the link in your chat. Whoever opens it gets your entries added to theirs, without duplicates.</p></div></aside></div></section>
 <section class="view" id="prep" hidden aria-labelledby="prep-title"><div class="eyebrow">Before you leave</div><h2 id="prep-title" tabindex="-1">Travel checklist</h2><p class="lead">Tick each item when it is ready. Checked against official sources on 8 December 2026. Rules change, so confirm for your own dates.</p>
 <div class="layout"><div class="stack" id="prep-list"></div><aside class="stack">
@@ -1712,9 +1722,12 @@ document.addEventListener('click',event => {
 window.addEventListener('beforeprint', () => document.querySelectorAll('main details:not(.custom)').forEach(item => { item.open = true; }));
 byId('kid-toggle').setAttribute('aria-pressed',String(state.kids));
 byId('kid-toggle').textContent=state.kids?'Kids mode on':'Kids mode';
-const PEOPLE = ['Arif Shaon', 'Arifur Rahman', 'Ashraf Azad', 'Noor'], SHORT = ['Shaon', 'Arif', 'Azad', 'Noor'], HEADS = [3, 2, 4, 4], QAR_TO_SAR = 3.75 / 3.64, costId = /^[a-z0-9]{6,24}$/;
+const PEOPLE = ['Arif Shaon', 'Arifur Rahman', 'Ashraf Azad', 'Noor'], SHORT = ['Shaon', 'Arif', 'Azad', 'Noor'], HEADS = [3, 2, 4, 4], UNIT = 'QR', costId = /^[a-z0-9]{6,24}$/;
 const sum = list => list.reduce((a, b) => a + b, 0), cents = n => Math.round(Number(n) * 100) / 100;
-const headList = list => PEOPLE.map((_, i) => { const n = Math.round(Number((list || [])[i])); return Number.isFinite(n) ? clamp(n, 0, 15) : HEADS[i]; });
+const headList = list => PEOPLE.map((_, i) => { const n = Math.round(Number((list || [])[i])); return Number.isFinite(n) ? clamp(n, 0, 15) : 0; });
+const draft = {out:PEOPLE.map(() => false), heads:null, edit:''};
+const isEqual = h => h.every(n => n <= 1);
+const draftShares = c => { if (!draft.heads) draft.heads = c.heads.slice(); return c.mode === 'head' ? draft.heads.slice() : draft.out.map(out => out ? 0 : 1); };
 function cleanCost(item, heads) {
   if (!item || typeof item !== 'object' || !costId.test(item.id)) return null;
   let pay = Array.isArray(item.pay) ? PEOPLE.map((_, i) => cents(item.pay[i] || 0)) : null;
@@ -1729,10 +1742,11 @@ function cleanCost(item, heads) {
 }
 function costState() {
   const c = state.costs && typeof state.costs === 'object' ? state.costs : (state.costs = {});
-  c.heads = !Array.isArray(c.heads) || c.heads.every(n => n === 1) ? HEADS.slice() : headList(c.heads);
-  if (!c.heads.some(n => n > 0)) c.heads = HEADS.slice();
+  c.heads = PEOPLE.map((_, i) => { const n = Math.round(Number((c.heads || [])[i])); return n >= 1 && n <= 15 ? n : HEADS[i]; });
+  if (c.heads.every(n => n === 1)) c.heads = HEADS.slice();
+  c.mode = c.mode === 'head' ? 'head' : 'equal';
   c.gone = (Array.isArray(c.gone) ? c.gone : []).filter(id => costId.test(id)).slice(-500);
-  c.items = (Array.isArray(c.items) ? c.items : []).map(item => cleanCost(item, c.heads)).filter(item => item && !c.gone.includes(item.id));
+  c.items = (Array.isArray(c.items) ? c.items : []).map(item => cleanCost(item, [1, 1, 1, 1])).filter(item => item && !c.gone.includes(item.id));
   c.cur = c.cur === 'QAR' ? 'QAR' : 'SAR';
   return c;
 }
@@ -1740,8 +1754,8 @@ const money = n => cents(n).toLocaleString('en-GB', {maximumFractionDigits:2});
 function costSplit() {
   const c = costState(), paid = PEOPLE.map(() => 0), share = PEOPLE.map(() => 0);
   for (const item of c.items) {
-    const rate = item.cur === 'QAR' ? QAR_TO_SAR : 1, per = item.amt * rate / sum(item.h);
-    item.pay.forEach((n, i) => { paid[i] += n * rate; share[i] += item.h[i] * per; });
+    const per = item.amt / sum(item.h);
+    item.pay.forEach((n, i) => { paid[i] += n; share[i] += item.h[i] * per; });
   }
   const balance = paid.map((n, i) => cents(n - share[i]));
   const owes = balance.map((n, i) => [i, -n]).filter(row => row[1] > .005).sort((a, b) => b[1] - a[1]);
@@ -1759,39 +1773,53 @@ function costSplit() {
   return {c, total:sum(paid), paid, share, balance, pays};
 }
 const paidLine = item => item.pay.map((n, i) => n > 0 ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(' · ');
-const shareLine = item => item.h.map((n, i) => n > 0 ? SHORT[i]+' ×'+n+' = '+money(n * item.amt / sum(item.h)) : '').filter(Boolean).join(' · ');
+const shareLine = item => item.h.map((n, i) => n > 0 ? SHORT[i]+(isEqual(item.h) ? ' ' : ' ×'+n+' = ')+money(n * item.amt / sum(item.h)) : '').filter(Boolean).join(' · ');
+const outLine = item => item.h.map((n, i) => n > 0 ? '' : SHORT[i]).filter(Boolean).join(', ');
+const splitLine = item => isEqual(item.h) ? 'split equally between '+sum(item.h)+' · '+UNIT+' '+money(item.amt / sum(item.h))+' each' : sum(item.h)+' heads · '+UNIT+' '+money(item.amt / sum(item.h))+' per head';
 const costOrder = list => list.slice().sort((x, y) => (y.day + y.id).localeCompare(x.day + x.id));
 function costPreview() {
-  const c = costState(), total = sum(PEOPLE.map((_, i) => Number(String(byId('c-pay-'+i).value).replace(',', '.')) || 0)), heads = sum(c.heads);
-  PEOPLE.forEach((_, i) => {
-    byId('c-h-'+i).textContent = '×'+c.heads[i];
-    byId('c-people').querySelector('[data-head="'+i+'"][data-delta="-1"]').disabled = c.heads[i] <= 0;
-    byId('c-people').querySelector('[data-head="'+i+'"][data-delta="1"]').disabled = c.heads[i] >= 15;
+  const c = costState(), shares = draftShares(c), head = c.mode === 'head', parts = sum(shares);
+  const total = sum(PEOPLE.map((_, i) => Number(String(byId('c-pay-'+i).value).replace(',', '.')) || 0));
+  pressed('c-mode', 'mode', c.mode);
+  byId('c-col').textContent = head ? 'Heads' : 'Shares in it';
+  PEOPLE.forEach((name, i) => {
+    byId('c-ctl-'+i).innerHTML = head
+      ? '<div class="c-heads"><button type="button" data-head="'+i+'" data-delta="-1" aria-label="One head fewer for '+name+'"'+(shares[i] <= 0 ? ' disabled' : '')+'>−</button><button type="button" class="c-x" data-flip="'+i+'" aria-label="'+name+' shares '+shares[i]+' heads. Tap to switch between none and the usual number.">×'+shares[i]+'</button><button type="button" data-head="'+i+'" data-delta="1" aria-label="One head more for '+name+'"'+(shares[i] >= 15 ? ' disabled' : '')+'>+</button></div>'
+      : '<button type="button" class="c-in" data-out="'+i+'" aria-pressed="'+(shares[i] > 0)+'">'+(shares[i] > 0 ? 'Shares' : 'Not sharing')+'</button>';
   });
-  byId('c-preview').innerHTML = total > 0 && heads > 0 ? 'Total <b>'+c.cur+' '+money(total)+'</b> ÷ '+heads+' heads = <b>'+c.cur+' '+money(total / heads)+'</b> per head' : heads+' heads share this expense';
+  byId('c-preview').innerHTML = !parts ? 'Nobody is sharing this expense yet.'
+    : (total > 0 ? 'Total <b>'+UNIT+' '+money(total)+'</b> ÷ ' : 'Split between ')+parts+(head ? ' heads' : parts === 1 ? ' person' : ' people')+(total > 0 ? ' = <b>'+UNIT+' '+money(total / parts)+'</b> '+(head ? 'per head' : 'each') : '')
+      +(shares.some(n => !n) ? '. Not sharing: '+shares.map((n, i) => n ? '' : SHORT[i]).filter(Boolean).join(', ') : '');
+  byId('c-submit').textContent = draft.edit ? 'Save changes' : 'Add expense';
+  byId('c-cancel').hidden = !draft.edit;
+}
+function draftReset() {
+  draft.out = PEOPLE.map(() => false);
+  draft.heads = null;
+  draft.edit = '';
+  byId('c-what').value = '';
+  PEOPLE.forEach((_, i) => { byId('c-pay-'+i).value = ''; });
 }
 function renderCosts() {
   const {c, total, paid, share, balance, pays} = costSplit();
-  pressed('c-cur', 'cur', c.cur);
   costPreview();
   const list = costOrder(c.items);
   byId('cost-count').textContent = list.length ? 'Payment history · '+list.length : 'Payment history';
-  byId('cost-list').innerHTML = list.length ? list.map(item => '<li><div class="h-top"><b>'+esc(item.what)+'</b><strong>'+item.cur+' '+money(item.amt)+'</strong></div>'
-    +'<span class="h-meta">'+(item.day ? dShort(new Date(item.day+'T00:00:00Z'))+' · ' : '')+sum(item.h)+' heads · '+item.cur+' '+money(item.amt / sum(item.h))+' per head</span>'
-    +'<p><i>Paid</i>'+paidLine(item)+'</p><p><i>Share</i>'+shareLine(item)+'</p>'
-    +'<button type="button" data-cost-del="'+item.id+'" aria-label="Delete '+esc(item.what)+'">Delete</button></li>').join('') : '<li class="h-none">Nothing added yet. The first expense will appear here.</li>';
-  byId('cost-summary').innerHTML = '<div class="c-total"><div><span>Total spent</span><b>SAR '+money(total)+'</b></div><div><span>Expenses</span><b>'+list.length+'</b></div></div>'
+  byId('cost-list').innerHTML = list.length ? list.map(item => '<li><div class="h-top"><b>'+esc(item.what)+'</b><strong>'+UNIT+' '+money(item.amt)+'</strong></div>'
+    +'<span class="h-meta">'+(item.day ? dShort(new Date(item.day+'T00:00:00Z'))+' · ' : '')+splitLine(item)+'</span>'
+    +'<p><i>Paid</i>'+paidLine(item)+'</p><p><i>Share</i>'+shareLine(item)+'</p>'+(outLine(item) ? '<p><i>Not sharing</i>'+outLine(item)+'</p>' : '')
+    +'<div class="h-btns"><button type="button" class="h-edit" data-cost-edit="'+item.id+'" aria-label="Edit '+esc(item.what)+'">Edit</button><button type="button" data-cost-del="'+item.id+'" aria-label="Delete '+esc(item.what)+'">Delete</button></div></li>').join('') : '<li class="h-none">Nothing added yet. The first expense will appear here.</li>';
+  byId('cost-summary').innerHTML = '<div class="c-total"><div><span>Total spent</span><b>'+UNIT+' '+money(total)+'</b></div><div><span>Expenses</span><b>'+list.length+'</b></div></div>'
     +PEOPLE.map((name, i) => '<div class="c-person"><b>'+name+'</b><div class="c-nums"><span>Paid <b>'+money(paid[i])+'</b></span><span>Share <b>'+money(share[i])+'</b></span>'
       +'<span class="c-bal'+(balance[i] > .005 ? ' plus' : balance[i] < -.005 ? ' minus' : '')+'">'+(balance[i] > .005 ? 'Gets back '+money(balance[i]) : balance[i] < -.005 ? 'Owes '+money(-balance[i]) : 'Settled')+'</span></div></div>').join('')
-    +(pays.length ? '<h4>To settle up</h4><ul class="c-pays">'+pays.map(([from, to, n]) => '<li><b>'+PEOPLE[from]+'</b> pays <b>'+PEOPLE[to]+'</b> SAR '+money(n)+'</li>').join('')+'</ul>' : '')
-    +(c.items.some(item => item.cur === 'QAR') ? '<p class="c-fine">Totals are in SAR. QAR entries are counted at 1 QAR = '+QAR_TO_SAR.toFixed(2)+' SAR.</p>' : '');
+    +(pays.length ? '<h4>To settle up</h4><ul class="c-pays">'+pays.map(([from, to, n]) => '<li><b>'+PEOPLE[from]+'</b> pays <b>'+PEOPLE[to]+'</b> '+UNIT+' '+money(n)+'</li>').join('')+'</ul>' : '');
 }
 function costText() {
   const {c, total, paid, share, balance, pays} = costSplit();
-  return ['Umrah trip costs', 'Total: SAR '+money(total)]
+  return ['Umrah trip costs', 'Total: '+UNIT+' '+money(total)]
     .concat(PEOPLE.map((name, i) => name+': paid '+money(paid[i])+', share '+money(share[i])+', '+(balance[i] > .005 ? 'gets back '+money(balance[i]) : balance[i] < -.005 ? 'owes '+money(-balance[i]) : 'settled')),
-      pays.length ? ['', 'To settle up:'].concat(pays.map(([from, to, n]) => '- '+PEOPLE[from]+' pays '+PEOPLE[to]+' SAR '+money(n))) : [],
-      c.items.length ? ['', 'History:'].concat(costOrder(c.items).map(item => '- '+(item.day ? dShort(new Date(item.day+'T00:00:00Z'))+' ' : '')+item.what+': '+item.cur+' '+money(item.amt)+' ('+paidLine(item)+'), '+money(item.amt / sum(item.h))+' per head ('+item.h.map((n, i) => n > 0 ? SHORT[i]+' ×'+n : '').filter(Boolean).join(', ')+')')) : []).join('\n');
+      pays.length ? ['', 'To settle up:'].concat(pays.map(([from, to, n]) => '- '+PEOPLE[from]+' pays '+PEOPLE[to]+' '+UNIT+' '+money(n))) : [],
+      c.items.length ? ['', 'History:'].concat(costOrder(c.items).map(item => '- '+(item.day ? dShort(new Date(item.day+'T00:00:00Z'))+' ' : '')+item.what+': '+UNIT+' '+money(item.amt)+', paid by '+paidLine(item)+'; '+splitLine(item)+' ('+item.h.map((n, i) => n > 0 ? SHORT[i]+(isEqual(item.h) ? '' : ' ×'+n) : '').filter(Boolean).join(', ')+')')) : []).join('\n');
 }
 function mergeCosts(data) {
   const c = costState();
@@ -1800,7 +1828,7 @@ function mergeCosts(data) {
   for (const id of Array.isArray(data.g) ? data.g : []) if (costId.test(id) && !c.gone.includes(id)) c.gone.push(id);
   for (const row of Array.isArray(data.i) ? data.i : []) {
     if (!Array.isArray(row)) continue;
-    const item = cleanCost(Array.isArray(row[2]) ? {id:row[0], what:row[1], pay:row[2], cur:row[3], h:row[4], day:row[5]} : {id:row[0], what:row[1], amt:row[2], cur:row[3], by:row[4], day:row[5]}, c.heads);
+    const item = cleanCost(Array.isArray(row[2]) ? {id:row[0], what:row[1], pay:row[2], cur:row[3], h:row[4], day:row[5]} : {id:row[0], what:row[1], amt:row[2], cur:row[3], by:row[4], day:row[5]}, [1, 1, 1, 1]);
     if (item && !c.gone.includes(item.id) && !c.items.some(old => old.id === item.id)) { c.items.push(item); added++; }
   }
   costState();
@@ -1815,17 +1843,37 @@ async function costSend(text, done) {
   } catch (error) { if (!error || error.name !== 'AbortError') costNote('Could not share from this browser.'); }
 }
 byId('c-people').innerHTML = PEOPLE.map((name, i) => '<div class="c-line"><label for="c-pay-'+i+'" title="'+name+'">'+SHORT[i]+'</label><input id="c-pay-'+i+'" inputmode="decimal" placeholder="0" aria-label="Amount paid by '+name+'">'
-  +'<div class="c-heads"><button type="button" data-head="'+i+'" data-delta="-1" aria-label="One head fewer for '+name+'">−</button><output id="c-h-'+i+'"></output><button type="button" data-head="'+i+'" data-delta="1" aria-label="One head more for '+name+'">+</button></div></div>').join('');
+  +'<div class="c-ctl" id="c-ctl-'+i+'"></div></div>').join('');
 byId('cost-form').addEventListener('input', costPreview);
 byId('costs').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const c = costState();
-  if (button.dataset.cur) c.cur = button.dataset.cur;
-  else if (button.dataset.head) c.heads[Number(button.dataset.head)] = clamp(c.heads[Number(button.dataset.head)] + Number(button.dataset.delta), 0, 15);
+  if (button.dataset.mode) c.mode = button.dataset.mode;
+  else if (button.dataset.out) draft.out[Number(button.dataset.out)] = !draft.out[Number(button.dataset.out)];
+  else if (button.dataset.head) {
+    const i = Number(button.dataset.head), n = clamp(draftShares(c)[i] + Number(button.dataset.delta), 0, 15);
+    draft.heads[i] = n;
+  } else if (button.dataset.flip) {
+    const i = Number(button.dataset.flip);
+    draft.heads[i] = draftShares(c)[i] ? 0 : c.heads[i];
+  } else if (button.id === 'c-cancel') { draftReset(); costNote(''); }
+  else if (button.dataset.costEdit) {
+    const item = c.items.find(row => row.id === button.dataset.costEdit);
+    if (!item) return;
+    draftReset();
+    draft.edit = item.id;
+    c.mode = isEqual(item.h) ? 'equal' : 'head';
+    if (c.mode === 'equal') draft.out = item.h.map(n => !n);
+    else draft.heads = item.h.slice();
+    byId('c-what').value = item.what;
+    item.pay.forEach((n, i) => { byId('c-pay-'+i).value = n || ''; });
+    costNote('Editing “'+item.what+'”. Change it and tap Save changes.');
+    byId('cost-form').scrollIntoView({block:'start'});
+  }
   else if (button.dataset.costDel) {
     const item = c.items.find(row => row.id === button.dataset.costDel);
-    if (!item || !window.confirm('Delete “'+item.what+'” ('+item.cur+' '+money(item.amt)+')?')) return;
+    if (!item || !window.confirm('Delete “'+item.what+'” ('+UNIT+' '+money(item.amt)+')?')) return;
     c.gone.push(item.id);
   } else if (button.id === 'cost-copy') return void costSend(costText(), 'Summary copied. Paste it into your group chat.');
   else if (button.id === 'cost-share') {
@@ -1839,14 +1887,16 @@ byId('cost-form').addEventListener('submit', event => {
   event.preventDefault();
   const c = costState(), what = byId('c-what'), fields = PEOPLE.map((_, i) => byId('c-pay-'+i));
   const now = new Date(), day = now.getFullYear()+'-'+String(now.getMonth() + 1).padStart(2, '0')+'-'+String(now.getDate()).padStart(2, '0');
-  if (!c.heads.some(n => n > 0)) return costNote('Give at least one person a head count.');
-  const item = cleanCost({id:Date.now().toString(36)+Math.random().toString(36).slice(2, 6), what:what.value, pay:fields.map(field => String(field.value).trim().replace(',', '.') || 0), cur:c.cur, h:c.heads, day}, c.heads);
+  const shares = draftShares(c), old = c.items.find(row => row.id === draft.edit);
+  if (!shares.some(n => n > 0)) return costNote('At least one person has to share the expense.');
+  const item = cleanCost({id:Date.now().toString(36)+Math.random().toString(36).slice(2, 6), what:what.value, pay:fields.map(field => String(field.value).trim().replace(',', '.') || 0), cur:c.cur, h:shares, day:old ? old.day : day}, shares);
   if (!item) { costNote('Enter what each person paid. Use numbers only, and at least one amount above zero.'); fields[0].focus(); return; }
+  if (old) c.gone.push(old.id);
+  if (c.mode === 'head') shares.forEach((n, i) => { if (n > 0) c.heads[i] = n; });
   c.items.push(item);
+  draftReset();
   save();
-  what.value = '';
-  fields.forEach(field => { field.value = ''; });
-  costNote('Added: '+item.what+', '+item.cur+' '+money(item.amt)+', '+item.cur+' '+money(item.amt / sum(item.h))+' per head.');
+  costNote((old ? 'Saved: ' : 'Added: ')+item.what+', '+UNIT+' '+money(item.amt)+', '+splitLine(item)+'.');
   renderCosts();
 });
 try {
