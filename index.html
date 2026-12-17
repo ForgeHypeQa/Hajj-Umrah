@@ -418,7 +418,7 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 <div class="card"><h3>Who owes what</h3><p>Every expense keeps the split you chose when you added it.</p><div id="cost-summary"></div>
 <div class="c-actions"><button type="button" class="secondary" id="cost-copy">Share summary and history</button><button type="button" class="secondary" id="cost-share">Send my list to the group</button></div></div>
 </div><aside class="stack"><div class="well"><h3>How the split works</h3><p>Leave “Paid” empty for anyone who did not pay. “Equally” divides the expense between the people marked Shares. Tap Shares to take someone out of that expense. “Per head” divides it by head count. Tap a ×number to take that person out or put them back. After each expense everyone is back in. Use Edit in the history to correct an expense.</p></div>
-<div class="well"><h3>One list between four phones</h3><p>Expenses are saved on the phone where they are typed. To combine them, tap “Send my list to the group” and post the link in your chat. Whoever opens it gets your entries added to theirs, without duplicates.</p></div></aside></div></section>
+<div class="well"><h3>One list between four phones</h3><p>Expenses that are part of the site itself show on every phone. Anything typed on a phone stays on that phone. To pass those on, tap “Send my list to the group” and post the link in your chat. Whoever opens it gets your entries added to theirs, without duplicates.</p></div></aside></div></section>
 <section class="view" id="prep" hidden aria-labelledby="prep-title"><div class="eyebrow">Before you leave</div><h2 id="prep-title" tabindex="-1">Travel checklist</h2><p class="lead">Tick each item when it is ready. Checked against official sources on 8 December 2026. Rules change, so confirm for your own dates.</p>
 <div class="layout"><div class="stack" id="prep-list"></div><aside class="stack">
 <div class="well"><h3 id="prep-status"></h3><progress id="prep-progress" value="0" max="6" aria-label="Travel checklist completed"></progress><p>Your plan, notes, ticks and counts stay in this browser when local storage is available.</p></div>
@@ -1908,6 +1908,14 @@ try {
     costNote(added ? 'Added '+added+(added === 1 ? ' new expense' : ' new expenses')+' from the shared link.' : 'Nothing new in that link. Your list is up to date.');
   }
 } catch {}
+const costSeed = {g:['d16dinner1', 'd16bazar01'], i:[
+  ['d16dinner2', 'Dinner (141 + 134)', [0, 275, 0, 0], 'SAR', [1, 1, 1, 0], '2026-12-16'],
+  ['d16bazar02', 'Bazar', [0, 141, 0, 0], 'SAR', [1, 1, 1, 0], '2026-12-16'],
+  ['d17lunch01', 'Lunch', [700, 100, 0, 0], 'SAR', [3, 2, 4, 4], '2026-12-17'],
+  ['d17dinner1', 'Dinner', [0, 340, 0, 0], 'SAR', [1, 1, 1, 0], '2026-12-17'],
+  ['d17kids001', 'Kids’ lunch', [0, 96, 0, 0], 'SAR', [1, 1, 0, 0], '2026-12-17']
+]};
+if (mergeCosts(costSeed)) save();
 renderCosts();
 renderSteps();
 renderDhikr();
