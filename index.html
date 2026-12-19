@@ -231,41 +231,12 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 #map>p{flex-basis:100%;margin:0!important}
 @media(max-width:440px){.nav a{font-size:.72rem;letter-spacing:-.01em}}
 .c-form{display:grid;gap:12px}
-.c-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
 .c-form .control{margin:0}
 .c-add{width:100%;min-height:50px;font-size:1rem;border:0;cursor:pointer}
 .c-status{min-height:1.2em;font-size:.9rem;color:var(--green);font-weight:650}
-.c-total{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.c-total div{background:var(--mint);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
-.c-total span{font-size:.8rem;font-weight:700;color:var(--soft)}
-.c-total b{font-size:1.35rem;color:var(--deep);line-height:1.15}
-.c-person{border-top:1px solid var(--line);padding:10px 0}
-.c-name{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .c-heads{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:650;color:var(--soft)}
 .c-heads button{width:36px;height:36px;border-radius:11px;background:var(--mint);color:var(--green);font-size:1.15rem;font-weight:700}
 .c-heads button:disabled{opacity:.4}
-.c-nums{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px;font-size:.92rem;color:var(--soft)}
-.c-nums b{color:var(--ink)}
-.c-bal{font-weight:750;margin-left:auto}
-.c-bal.plus{color:#0b7a55}
-.c-bal.minus{color:#b4521c}
-#cost-summary h4{margin:12px 0 4px;font-size:1rem}
-.c-pays{margin:0;padding-left:1.15rem}
-.c-pool{display:grid;gap:8px;margin-top:8px}
-.c-pool>div{border-radius:14px;padding:9px 12px;background:#f4ece6}
-.c-pool>div+div{background:var(--mint)}
-.c-pool span{font-size:.8rem;font-weight:740;color:var(--soft)}
-.c-pays li{margin:.3rem 0}
-.c-fine{font-size:.84rem;margin-top:8px}
-.c-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.c-actions button{border:0;cursor:pointer;background:var(--mint);color:var(--green);border-radius:100px;padding:9px 16px;min-height:44px;font-weight:720;font-size:.94rem}
-.c-list{list-style:none;margin:8px 0 0;padding:0}
-.c-list li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0}
-.c-list div{flex:1;min-width:0;display:grid}
-.c-list div b{overflow-wrap:anywhere}
-.c-list span{font-size:.84rem;color:var(--soft)}
-.c-list strong{white-space:nowrap}
-.c-list button{flex:none;width:36px;height:36px;border-radius:50%;background:#f4ece6;color:#b4521c;font-size:1.2rem;line-height:1}
 .prayers{margin-top:10px;font-size:.86rem;line-height:1.45;color:var(--soft);background:var(--mint);border-radius:12px;padding:8px 11px}
 .day details.sess{margin-top:10px}
 .sess summary{display:grid;gap:1px;line-height:1.3}
@@ -284,25 +255,102 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 .c-line label{font-weight:740;color:var(--green)}
 .c-line input{font:inherit;color:var(--ink);background:var(--white);border:1px solid #c9d6cb;border-radius:12px;padding:9px 11px;min-height:44px;width:100%;min-width:0}
 .c-line .c-heads{width:118px;justify-content:space-between}
-.c-heads output{min-width:2.2ch;text-align:center;font-weight:760;color:var(--deep);font-size:1rem}
 .c-preview{background:var(--mint);border-radius:12px;padding:8px 11px;font-size:.92rem;color:var(--ink)}
-.c-list li{display:block;position:relative;padding:11px 0}
-.c-list .h-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.c-list .h-meta{display:block;margin-top:1px}
-.c-list p{margin:5px 0 0;font-size:.9rem;line-height:1.45;color:var(--ink)}
-.c-list p i{font-style:normal;font-weight:740;color:var(--green);margin-right:7px}
-.c-list button{width:auto;height:auto;border-radius:100px;padding:4px 11px;margin-top:7px;font-size:.8rem;font-weight:700}
-.c-list .h-none{color:var(--soft);border-top:0}
-.c-person>b{display:block}
 .c-ctl{width:118px;display:flex;justify-content:flex-end}
 .c-ctl .c-heads{width:118px;justify-content:space-between}
 .c-in{width:118px;min-height:40px;border-radius:100px;background:#f4ece6;color:#b4521c;font-weight:720;font-size:.84rem}
 .c-in[aria-pressed="true"]{background:var(--mint);color:var(--green)}
 .c-cancel{display:block;margin:0 auto;background:transparent;color:var(--green);font-weight:700;text-decoration:underline;padding:6px}
-.c-list .h-btns{display:flex;gap:8px;margin-top:7px}
-.c-list .h-btns button{flex:none;margin-top:0}
 .c-heads .c-x{width:auto;min-width:2.6rem;height:36px;padding:0 4px;background:transparent;color:var(--deep);font-size:1rem;font-weight:760}
-.c-list .h-edit{background:var(--mint);color:var(--green)}
+#costs{font-variant-numeric:tabular-nums}
+#costs h2{font-size:clamp(2.1rem,5vw,3.2rem);margin:2px 0}
+#costs h3{margin:0;font-size:1.1rem}
+.cx-top,.cx-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cx-subtitle,.cx-disclaimer,.cx-set-note{color:var(--soft);font-size:.86rem;line-height:1.45}
+.cx-disclaimer{margin:20px 4px 4px}
+.cx-set-note{margin-top:10px}
+.cx-add{white-space:nowrap;min-height:46px}
+.cx-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e7ece4;padding:5px;border-radius:14px;margin:16px 0}
+.cx-tabs button,.cx-toggle button{padding:11px 3px;font-size:.9rem;font-weight:700;color:var(--soft);background:transparent;border-radius:10px;line-height:1.1;min-height:44px}
+.cx-tabs button[aria-selected=true],.cx-toggle button[aria-pressed=true]{color:var(--green);background:var(--white);box-shadow:0 2px 8px #143a2210}
+.cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-top:14px}
+.cx-hero{background:var(--deep);color:#fffefa;padding:22px;border-radius:21px;display:grid;gap:15px;box-shadow:var(--shadow)}
+.cx-hero small{color:#d8e8dd;font-size:.9rem}
+.cx-big{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;letter-spacing:-.05em;line-height:1.12}
+.cx-big span{font-size:.47em;letter-spacing:0;font-weight:650}
+.cx-hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid #ffffff2c;padding-top:13px}
+.cx-hero-bottom b{display:block;font-size:1.14rem}
+.cx-lines{margin-top:8px}
+.cx-lineitem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cx-lineitem:last-child{border-bottom:0}
+.cx-lineitem strong{white-space:nowrap}
+.cx-av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.cx-flex{flex:1;min-width:0}
+.cx-label{display:block;font-size:.8rem;color:var(--soft);line-height:1.3;font-weight:600}
+#costs .cx-pos{color:#0f6b48}
+#costs .cx-neg{color:#9a4a1b}
+.cx-link{background:transparent;color:var(--green);font-size:.86rem;font-weight:750;padding:10px 0;min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:.2em}
+.cx-link[aria-pressed=true]{text-decoration:none;color:var(--soft)}
+.cx-cat{display:flex;align-items:center;gap:9px;font-size:.92rem;margin:13px 0 5px}
+.cx-dot{width:11px;height:11px;border-radius:4px;flex:none}
+.cx-cat b{margin-left:auto;white-space:nowrap}
+.cx-pct{min-width:3.3rem;text-align:right;font-size:.8rem;color:var(--soft)}
+.cx-track{height:7px;border-radius:9px;overflow:hidden;background:#e9eee7}
+.cx-track i{height:100%;display:block;border-radius:9px}
+.cx-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.card.cx-acct{padding:15px}
+.cx-acct .cx-head{justify-content:flex-start;line-height:1.2}
+.cx-acct>.cx-label{margin-top:12px}
+.cx-amt{font-size:1.55rem;font-weight:800;letter-spacing:-.04em;line-height:1.2;overflow-wrap:anywhere}
+.cx-dual{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px}
+.cx-filters,.cx-formfields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cx-filters{margin:12px 0}
+.cx-filters label{font-size:.84rem;font-weight:700;color:var(--soft)}
+#costs select,#costs input[type=date]{display:block;width:100%;min-width:0;min-height:46px;font:inherit;font-weight:400;border-radius:12px;border:1px solid #c9d6cb;background:var(--white);padding:10px;color:var(--ink)}
+.cx-filters select{margin-top:4px}
+.cx-filter-summary{background:var(--mint);border-radius:12px;padding:11px 13px;margin:8px 0 6px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.cx-day{display:flex;justify-content:space-between;color:var(--soft);font-size:.84rem;font-weight:740;padding:14px 0 4px}
+#costs details.cx-exp{box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0;background:transparent}
+#costs .cx-exp summary{list-style:none;display:flex;align-items:center;gap:10px;color:var(--ink);min-height:62px;padding:9px 0;line-height:1.3;font-weight:400;cursor:pointer}
+.cx-exp summary::-webkit-details-marker{display:none}
+.cx-exp summary::after,.cx-exp summary::before{content:none!important}
+.cx-amount{font-weight:750;white-space:nowrap;font-size:.95rem}
+.cx-chevron{color:var(--soft);font-size:1.1rem;line-height:1}
+.cx-exp[open] .cx-chevron{transform:rotate(180deg)}
+.cx-exp-title{font-size:.95rem;font-weight:750;display:block;overflow-wrap:anywhere}
+.cx-exp-detail{padding:10px 11px 12px;background:#f2f5ef;border-radius:12px;margin-bottom:10px}
+.cx-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
+.cx-table th,.cx-table td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:right;white-space:nowrap;vertical-align:top}
+.cx-table th:first-child,.cx-table td:first-child{text-align:left;white-space:normal}
+.cx-table th{color:var(--soft);font-size:.8rem}
+.cx-table tr:last-child td{border-bottom:0}
+.cx-scroll{overflow-x:auto}
+#costs .cx-small{min-height:44px;font-size:.84rem;padding:8px 14px;border:0;cursor:pointer}
+.cx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cx-edit,.cx-del{border-radius:100px;background:var(--mint);color:var(--green);padding:8px 16px;min-height:44px;font-size:.86rem;font-weight:700;margin:10px 6px 0 0}
+.cx-del{background:#f4ece6;color:#9a4a1b}
+.cx-ask{margin:10px 0 0;font-size:.9rem;font-weight:700;color:#9a4a1b}
+.cx-toggle{display:grid;grid-template-columns:1fr 1fr;background:#e7ece4;border-radius:12px;padding:4px;gap:4px;margin:14px 0}
+.cx-set-total{background:var(--mint);padding:15px;border-radius:13px;margin:12px 0}
+.cx-set-total strong{display:block;font-size:1.9rem;color:var(--green);line-height:1.25;letter-spacing:-.04em}
+.cx-transfer{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.cx-transfer b{display:block;font-size:1.02rem;line-height:1.25}
+.cx-transfer small{color:var(--soft)}
+.cx-transfer>span{color:var(--soft)}
+.cx-recipient{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cx-recipient strong{font-weight:800;white-space:nowrap}
+.cx-pool-section{padding:14px;border-radius:13px;margin:10px 0;background:#f5eee7}
+.cx-pool-section.receive{background:var(--mint)}
+.cx-pool-section .cx-lineitem{border-color:#b5c9b64d}
+.cx-icon{flex:none;background:transparent;font-size:1.6rem;line-height:1;color:var(--soft);width:44px;height:44px;border-radius:50%}
+.cx-notice{background:var(--mint);border-radius:12px;padding:4px 4px 4px 15px;margin:10px 0;font-size:.92rem;font-weight:650;color:var(--deep)}
+.cx-copy{display:block;width:calc(100% - 11px);min-height:170px;margin:4px 0 8px;font:inherit;font-weight:400;font-size:.84rem;border:1px solid #c9d6cb;border-radius:10px;padding:8px}
+#cost-form{margin-bottom:14px}
+#cost-form[hidden],#cx-new[hidden]{display:none}
+@media(min-width:900px){.cx-account-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.cx-wide{font-size:.8rem}.cx-wide{font-size:.78rem}.cx-wide th,.cx-wide td{padding:8px 2px}.cx-wide th:last-child,.cx-wide td:last-child{display:none}.cx-grid{grid-template-columns:1fr;gap:12px}.cx-add{padding:9px 13px;font-size:.86rem}.cx-tabs button{font-size:.84rem}.cx-account-grid{gap:8px}.card.cx-acct{padding:12px}.cx-acct .cx-av{width:30px;height:30px;font-size:.7rem}.cx-acct .cx-head{gap:6px;font-size:.9rem}.cx-amt{font-size:1.3rem}.cx-dual strong{font-size:.95rem}.cx-hero{padding:18px}.card.cx-history{padding:14px}}
+@media(max-width:350px){.cx-account-grid,.cx-filters,.cx-formfields{grid-template-columns:1fr}}
+@media print{#costs .cx-tabs,#costs button,#cost-form,.cx-notice{display:none!important}#costs .cx-panel[hidden]{display:block!important}#costs details.cx-exp>.cx-exp-detail{display:block}.cx-hero{color:var(--ink);background:var(--mint);box-shadow:none}.cx-hero small{color:var(--ink)}}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:4px 0 18px}
 .flow button{position:relative;background:none;padding:0 2px;color:var(--soft);font-size:.78rem;font-weight:720;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px}
 .flow button::before{content:"";position:absolute;top:19px;right:calc(50% + 20px);width:calc(100% - 40px);height:3px;background:var(--line)}
@@ -410,19 +458,25 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 <div class="control" id="dhikr-options" aria-label="Choose remembrance"><button data-dhikr="subhan" type="button">Subḥān Allāh</button><button data-dhikr="hamd" type="button">Alḥamdulillāh</button><button data-dhikr="akbar" type="button">Allāhu akbar</button><button data-dhikr="free" type="button">Free count</button></div>
 <p id="dhikr-meaning"></p><div id="dhikr-counter"></div><p>In the narration, each is said 33 times, then the hundredth is completed with the longer declaration of Allah’s oneness.</p><a href="https://sunnah.com/muslim:597a" target="_blank" rel="noopener" class="ref">Muslim 597a</a></div>
 <div class="well"><h3>A family dua activity</h3><p>Before leaving the hotel, let each child choose one person to pray for and one blessing to thank Allah for. Take turns sharing the meaning of a dua.</p></div></aside></div></section>
-<section class="view" id="costs" hidden aria-labelledby="costs-title"><div class="eyebrow">Shared money</div><h2 id="costs-title" tabindex="-1">Trip costs</h2><p class="lead">Add each expense with what every person paid towards it. Choose for each one whether it is split equally or per head, and who shares it.</p>
-<div class="layout"><div class="stack">
-<form class="card c-form" id="cost-form" autocomplete="off"><h3>Add an expense</h3>
+<section class="view" id="costs" hidden aria-labelledby="costs-title">
+<div class="cx-top"><div><div class="eyebrow">Shared money</div><h2 id="costs-title" tabindex="-1">Trip costs</h2><p class="cx-subtitle" id="cx-subtitle"></p></div><button class="primary cx-add" id="cx-new" type="button">+ Add expense</button></div>
+<div class="cx-tabs" id="cx-tabs" role="tablist" aria-label="Costs views"><button type="button" role="tab" id="cx-tab-overview" data-cx-tab="overview" aria-controls="cx-overview" aria-selected="true">Overview</button><button type="button" role="tab" id="cx-tab-expenses" data-cx-tab="expenses" aria-controls="cx-expenses" aria-selected="false">Expenses</button><button type="button" role="tab" id="cx-tab-accounts" data-cx-tab="accounts" aria-controls="cx-accounts" aria-selected="false">Accounts</button><button type="button" role="tab" id="cx-tab-settle" data-cx-tab="settle" aria-controls="cx-settle" aria-selected="false">Settle</button></div>
+<form class="card c-form" id="cost-form" hidden autocomplete="off"><div class="cx-head"><h3 id="cx-form-title">Add an expense</h3><button type="button" class="cx-icon" id="cx-close" aria-label="Close the expense form">×</button></div>
 <label class="field">What was it for<input id="c-what" maxlength="60" placeholder="Lunch, dinner, fuel, hotel" required></label>
+<div class="cx-formfields"><label class="field">Date<input type="date" id="cx-date"></label><label class="field">Category<select id="cx-category"><option value="">Pick for me</option><option>Food</option><option>Hotel</option><option>Transport &amp; parking</option><option>Shopping</option><option>Haircuts</option><option>Other</option></select></label></div>
 <div class="field">How to split it<div class="control" id="c-mode"><button type="button" data-mode="equal">Equally</button><button type="button" data-mode="head">Per head</button></div></div>
 <div class="c-head"><span>Who</span><span>Paid</span><span id="c-col"></span></div><div id="c-people"></div>
 <p class="c-preview" id="c-preview"></p>
-<button class="primary c-add" id="c-submit" type="submit">Add expense</button><button type="button" class="c-cancel" id="c-cancel" hidden>Cancel editing</button><p class="c-status" id="cost-status" role="status"></p></form>
-<div class="card"><h3 id="cost-count"></h3><ul class="c-list" id="cost-list"></ul></div>
-<div class="card"><h3>Who owes what</h3><p>Every expense keeps the split you chose when you added it. To settle, those who owe pay into one pool and those who are owed take from it.</p><div id="cost-summary"></div>
-<div class="c-actions"><button type="button" class="secondary" id="cost-copy">Share summary and history</button><button type="button" class="secondary" id="cost-share">Send my list to the group</button></div></div>
-</div><aside class="stack"><div class="well"><h3>How the split works</h3><p>Leave “Paid” empty for anyone who did not pay. “Equally” divides the expense between the people marked Shares. Tap Shares to take someone out of that expense. “Per head” divides it by head count. Tap a ×number to take that person out or put them back. After each expense everyone is back in. Use Edit in the history to correct an expense.</p></div>
-<div class="well"><h3>One list between four phones</h3><p>Expenses that are part of the site itself show on every phone. Anything typed on a phone stays on that phone. To pass those on, tap “Send my list to the group” and post the link in your chat. Whoever opens it gets your entries added to theirs, without duplicates.</p></div></aside></div></section>
+<button class="primary c-add" id="c-submit" type="submit">Add expense</button><button type="button" class="c-cancel" id="c-cancel">Cancel</button><p class="c-status" id="cost-status" role="status"></p></form>
+<div class="cx-notice" id="cx-notice" role="status" hidden><div class="cx-head"><span id="cx-notice-text"></span><button type="button" class="cx-icon" id="cx-notice-close" aria-label="Dismiss this message">×</button></div></div>
+<div class="cx-panel" id="cx-overview" role="tabpanel" aria-labelledby="cx-tab-overview"><div id="cx-dashboard"></div></div>
+<div class="cx-panel" id="cx-expenses" role="tabpanel" aria-labelledby="cx-tab-expenses" hidden><div class="card cx-history"><h3 id="cost-count">Expenses</h3>
+<div class="cx-filters"><label>Family<select id="cx-person"><option value="all">All families</option><option value="0">Arif Shaon</option><option value="1">Arifur Rahman</option><option value="2">Ashraf Azad</option><option value="3">Noor</option></select></label><label>Category<select id="cx-filter"><option value="all">All categories</option><option>Food</option><option>Hotel</option><option>Transport &amp; parking</option><option>Shopping</option><option>Haircuts</option><option>Other</option></select></label></div>
+<div id="cx-filtered"></div><div id="cost-list"></div>
+<div class="cx-actions"><button type="button" class="secondary cx-small" id="cost-share">Send my list to the group</button><button type="button" class="secondary cx-small" id="cx-csv">Export CSV</button></div></div></div>
+<div class="cx-panel" id="cx-accounts" role="tabpanel" aria-labelledby="cx-tab-accounts" hidden><div id="cx-account-body"></div></div>
+<div class="cx-panel" id="cx-settle" role="tabpanel" aria-labelledby="cx-tab-settle" hidden><div class="card"><div class="cx-head"><h3>Settle up</h3><button type="button" class="secondary cx-small" id="cost-copy">Share summary</button></div><div class="cx-toggle" role="group" aria-label="Settlement method"><button type="button" data-cx-method="direct" aria-pressed="true">Direct transfers</button><button type="button" data-cx-method="pool" aria-pressed="false">Common pool</button></div><div id="cost-summary"></div></div></div>
+<p class="cx-disclaimer">Amounts are in QR, rounded to whole numbers. Expenses typed here are saved on this phone. Use “Send my list to the group” in Expenses to pass them on. Whoever opens the link gets your entries added, without duplicates.</p></section>
 <section class="view" id="prep" hidden aria-labelledby="prep-title"><div class="eyebrow">Before you leave</div><h2 id="prep-title" tabindex="-1">Travel checklist</h2><p class="lead">Tick each item when it is ready. Checked against official sources on 8 December 2026. Rules change, so confirm for your own dates.</p>
 <div class="layout"><div class="stack" id="prep-list"></div><aside class="stack">
 <div class="well"><h3 id="prep-status"></h3><progress id="prep-progress" value="0" max="6" aria-label="Travel checklist completed"></progress><p>Your plan, notes, ticks and counts stay in this browser when local storage is available.</p></div>
@@ -1726,12 +1780,22 @@ document.addEventListener('click',event => {
 window.addEventListener('beforeprint', () => document.querySelectorAll('main details:not(.custom)').forEach(item => { item.open = true; }));
 byId('kid-toggle').setAttribute('aria-pressed',String(state.kids));
 byId('kid-toggle').textContent=state.kids?'Kids mode on':'Kids mode';
-const PEOPLE = ['Arif Shaon', 'Arifur Rahman', 'Ashraf Azad', 'Noor'], SHORT = ['Shaon', 'Arif', 'Azad', 'Noor'], HEADS = [3, 2, 4, 4], UNIT = 'QR', costId = /^[a-z0-9]{6,24}$/;
-const sum = list => list.reduce((a, b) => a + b, 0), cents = n => Math.round(Number(n) * 100) / 100;
+const PEOPLE = ['Arif Shaon', 'Arifur Rahman', 'Ashraf Azad', 'Noor'], SHORT = ['Shaon', 'Arif', 'Azad', 'Noor'], INITIALS = ['AS', 'AR', 'AA', 'N'], HEADS = [3, 2, 4, 4], UNIT = 'QR', costId = /^[a-z0-9]{6,24}$/;
+const CATS = ['Food', 'Hotel', 'Transport & parking', 'Shopping', 'Haircuts', 'Other'], CAT_MARK = ['F', 'H', 'T', 'S', 'C', 'O'], CAT_TINT = ['#c79853', '#367d65', '#7c9fba', '#9b83b7', '#8b9a8f', '#b0b99f'];
+const sum = list => list.reduce((a, b) => a + b, 0), cents = n => Math.round(Number(n) * 100) / 100, toInt = n => Math.round(Number(n) * 100);
+const money = n => Math.round(n / 100).toLocaleString('en-GB'), qr = n => UNIT+' '+money(n), whole = n => Math.round(n / 100) * 100;
 const headList = list => PEOPLE.map((_, i) => { const n = Math.round(Number((list || [])[i])); return Number.isFinite(n) ? clamp(n, 0, 15) : 0; });
 const draft = {out:PEOPLE.map(() => false), heads:null, edit:''};
+const view = {tab:'overview', method:'direct', account:'all', ask:''};
 const isEqual = h => h.every(n => n <= 1);
 const draftShares = c => { if (!draft.heads) draft.heads = c.heads.slice(); return c.mode === 'head' ? draft.heads.slice() : draft.out.map(out => out ? 0 : 1); };
+const today = () => { const now = new Date(); return now.getFullYear()+'-'+String(now.getMonth() + 1).padStart(2, '0')+'-'+String(now.getDate()).padStart(2, '0'); };
+const dayLabel = day => day ? dShort(new Date(day+'T00:00:00Z')) : 'No date';
+function categoryOf(name) {
+  const text = String(name || '').toLowerCase();
+  return /uber|taxi|parking|fuel|petrol|toll|transport|careem/.test(text) ? 'Transport & parking' : /hotel|méridien|meridien|airbnb|room/.test(text) ? 'Hotel'
+    : /lunch|dinner|breakfast|food|meal|tea|coffee|snack|restaurant/.test(text) ? 'Food' : /bazar|bazaar|shopping|market|grocer/.test(text) ? 'Shopping' : /haircut|hair cut|barber/.test(text) ? 'Haircuts' : 'Other';
+}
 function cleanCost(item, heads) {
   if (!item || typeof item !== 'object' || !costId.test(item.id)) return null;
   let pay = Array.isArray(item.pay) ? PEOPLE.map((_, i) => cents(item.pay[i] || 0)) : null;
@@ -1740,9 +1804,9 @@ function cleanCost(item, heads) {
     if (!Number.isInteger(by) || by < 0 || by >= PEOPLE.length) return null;
     pay = PEOPLE.map((_, i) => i === by ? cents(item.amt) : 0);
   }
-  const amt = cents(sum(pay)), h = headList(Array.isArray(item.h) ? item.h : heads);
+  const amt = cents(sum(pay)), h = headList(Array.isArray(item.h) ? item.h : heads), what = String(item.what || '').trim().slice(0, 60) || 'Expense';
   if (pay.some(n => !(n >= 0) || n > 9999999) || !(amt > 0) || !h.some(n => n > 0)) return null;
-  return {id:item.id, what:String(item.what || '').trim().slice(0, 60) || 'Expense', pay, amt, cur:item.cur === 'QAR' ? 'QAR' : 'SAR', h, day:/^\d{4}-\d{2}-\d{2}$/.test(item.day) ? item.day : ''};
+  return {id:item.id, what, pay, amt, cur:item.cur === 'QAR' ? 'QAR' : 'SAR', h, day:/^\d{4}-\d{2}-\d{2}$/.test(item.day) ? item.day : '', category:CATS.includes(item.category) ? item.category : categoryOf(what)};
 }
 function costState() {
   const c = state.costs && typeof state.costs === 'object' ? state.costs : (state.costs = {});
@@ -1754,33 +1818,57 @@ function costState() {
   c.cur = c.cur === 'QAR' ? 'QAR' : 'SAR';
   return c;
 }
-const money = n => cents(n).toLocaleString('en-GB', {maximumFractionDigits:2});
+/* All sums are whole hundredths. An expense is shared by largest remainder, so its shares always add up to what was paid.
+   Ties for the odd hundredth rotate with the amount, so the same expense splits the same way on every phone. */
+function allocate(total, weights) {
+  const parts = sum(weights);
+  if (!parts) return weights.map(() => 0);
+  const base = weights.map(weight => Math.floor(total * weight / parts));
+  const who = weights.map((_, i) => i).filter(i => weights[i] > 0), turn = Math.floor(total / parts) % who.length;
+  const order = who.map((i, at) => ({i, rest:(total * weights[i]) % parts, place:(at - turn + who.length) % who.length})).sort((a, b) => b.rest - a.rest || a.place - b.place);
+  for (let left = total - sum(base), n = 0; n < left; n++) base[order[n].i]++;
+  return base;
+}
+const itemPaid = item => item.pay.map(toInt), itemTotal = item => sum(itemPaid(item)), itemShares = item => allocate(itemTotal(item), item.h);
+/* Everything on screen is whole QR. A set of amounts is rounded together, so the rounded parts still add up to the rounded total. */
+function wholeSet(values, target) {
+  const base = values.map(n => Math.floor(n / 100)), goal = Math.round((target === undefined ? whole(sum(values)) : target) / 100);
+  const order = values.map((n, i) => ({i, rest:n % 100})).sort((a, b) => b.rest - a.rest || a.i - b.i);
+  for (let left = clamp(goal - sum(base), 0, values.length), n = 0; n < left; n++) base[order[n].i]++;
+  return base.map(n => n * 100);
+}
+const itemWhole = item => { const total = whole(itemTotal(item)); return {total, paid:wholeSet(itemPaid(item), total), share:wholeSet(itemShares(item), total)}; };
 function costSplit() {
   const c = costState(), paid = PEOPLE.map(() => 0), share = PEOPLE.map(() => 0);
   for (const item of c.items) {
-    const per = item.amt / sum(item.h);
-    item.pay.forEach((n, i) => { paid[i] += n; share[i] += item.h[i] * per; });
+    const part = itemShares(item);
+    itemPaid(item).forEach((n, i) => { paid[i] += n; share[i] += part[i]; });
   }
-  const balance = paid.map((n, i) => cents(n - share[i]));
-  const owed = PEOPLE.map(() => PEOPLE.map(() => 0));
-  for (const item of c.items) item.h.forEach((n, i) => item.pay.forEach((part, j) => { if (i !== j) owed[i][j] += n * item.amt / sum(item.h) * part / item.amt; }));
+  const exact = {total:sum(paid), paid:paid.slice(), share:share.slice(), balance:paid.map((n, i) => n - share[i])};
+  const total = whole(exact.total), paidW = wholeSet(paid, total), shareW = wholeSet(share, total), balance = paidW.map((n, i) => n - shareW[i]);
+  const owes = balance.map((n, i) => ({i, n:-n})).filter(row => row.n > 0).sort((a, b) => b.n - a.n || a.i - b.i);
+  const gets = balance.map((n, i) => ({i, n})).filter(row => row.n > 0).sort((a, b) => b.n - a.n || a.i - b.i);
   const pays = [];
-  for (let i = 0; i < PEOPLE.length; i++) for (let j = i + 1; j < PEOPLE.length; j++) {
-    const net = cents(owed[i][j] - owed[j][i]);
-    if (net > .005) pays.push([i, j, net]);
-    else if (net < -.005) pays.push([j, i, -net]);
+  let a = 0, b = 0;
+  while (a < owes.length && b < gets.length) {
+    const n = Math.min(owes[a].n, gets[b].n);
+    pays.push([owes[a].i, gets[b].i, n]);
+    owes[a].n -= n;
+    gets[b].n -= n;
+    if (!owes[a].n) a++;
+    if (!gets[b].n) b++;
   }
-  pays.sort((x, y) => y[2] - x[2]);
-  return {c, total:sum(paid), paid, share, balance, pays};
+  return {c, total, paid:paidW, share:shareW, balance, pays, due:sum(balance.filter(n => n < 0).map(n => -n)), exact};
 }
-const paidLine = item => item.pay.map((n, i) => n > 0 ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(' · ');
-const shareLine = item => item.h.map((n, i) => n > 0 ? SHORT[i]+(isEqual(item.h) ? ' ' : ' ×'+n+' = ')+money(n * item.amt / sum(item.h)) : '').filter(Boolean).join(' · ');
-const outLine = item => item.h.map((n, i) => n > 0 ? '' : SHORT[i]).filter(Boolean).join(', ');
-const splitLine = item => isEqual(item.h) ? 'split equally between '+sum(item.h)+' · '+UNIT+' '+money(item.amt / sum(item.h))+' each' : sum(item.h)+' heads · '+UNIT+' '+money(item.amt / sum(item.h))+' per head';
 const costOrder = list => list.slice().sort((x, y) => (y.day + y.id).localeCompare(x.day + x.id));
+const payers = item => item.pay.map((n, i) => n > 0 ? SHORT[i] : '').filter(Boolean).join(', ');
+const splitWords = item => isEqual(item.h) ? 'Equal split between '+sum(item.h) : 'Per head, '+sum(item.h)+' heads';
+const balanceWord = n => n > 0 ? 'Gets back' : n < 0 ? 'Owes' : 'Settled';
+const tone = n => n > 0 ? 'cx-pos' : n < 0 ? 'cx-neg' : '';
+const avatar = i => '<span class="cx-av" aria-hidden="true">'+INITIALS[i]+'</span>';
 function costPreview() {
   const c = costState(), shares = draftShares(c), head = c.mode === 'head', parts = sum(shares);
-  const total = sum(PEOPLE.map((_, i) => Number(String(byId('c-pay-'+i).value).replace(',', '.')) || 0));
+  const total = sum(PEOPLE.map((_, i) => { const n = toInt(String(byId('c-pay-'+i).value).replace(',', '.')); return n > 0 ? n : 0; }));
   pressed('c-mode', 'mode', c.mode);
   byId('c-col').textContent = head ? 'Heads' : 'Shares in it';
   PEOPLE.forEach((name, i) => {
@@ -1789,47 +1877,145 @@ function costPreview() {
       : '<button type="button" class="c-in" data-out="'+i+'" aria-pressed="'+(shares[i] > 0)+'">'+(shares[i] > 0 ? 'Shares' : 'Not sharing')+'</button>';
   });
   byId('c-preview').innerHTML = !parts ? 'Nobody is sharing this expense yet.'
-    : (total > 0 ? 'Total <b>'+UNIT+' '+money(total)+'</b> ÷ ' : 'Split between ')+parts+(head ? ' heads' : parts === 1 ? ' person' : ' people')+(total > 0 ? ' = <b>'+UNIT+' '+money(total / parts)+'</b> '+(head ? 'per head' : 'each') : '')
+    : (total > 0 ? 'Total <b>'+qr(total)+'</b> ÷ ' : 'Split between ')+parts+(head ? ' heads' : parts === 1 ? ' person' : ' people')+(total > 0 ? (Math.round(total / 100) % parts ? ' = about <b>' : ' = <b>')+qr(Math.round(total / parts))+'</b> '+(head ? 'per head' : 'each') : '')
       +(shares.some(n => !n) ? '. Not sharing: '+shares.map((n, i) => n ? '' : SHORT[i]).filter(Boolean).join(', ') : '');
+  byId('cx-form-title').textContent = draft.edit ? 'Edit expense' : 'Add an expense';
   byId('c-submit').textContent = draft.edit ? 'Save changes' : 'Add expense';
-  byId('c-cancel').hidden = !draft.edit;
 }
 function draftReset() {
   draft.out = PEOPLE.map(() => false);
   draft.heads = null;
   draft.edit = '';
   byId('c-what').value = '';
+  byId('cx-date').value = today();
+  byId('cx-category').value = '';
   PEOPLE.forEach((_, i) => { byId('c-pay-'+i).value = ''; });
+  byId('cost-status').textContent = '';
 }
-const poolRows = (balance, sign) => balance.map((n, i) => [i, n * sign]).filter(row => row[1] > .005).sort((a, b) => b[1] - a[1]);
-function poolHtml(balance) {
-  const pay = poolRows(balance, -1), take = poolRows(balance, 1);
-  if (!pay.length) return '';
-  const line = verb => ([i, n]) => '<li><b>'+PEOPLE[i]+'</b> '+verb+' '+UNIT+' '+money(n)+'</li>';
-  return '<h4>To settle up through one pool</h4><p class="c-fine">Pool total '+UNIT+' '+money(sum(pay.map(row => row[1])))+'. Nobody pays anyone directly.</p>'
-    +'<div class="c-pool"><div><span>Pay into the pool</span><ul class="c-pays">'+pay.map(line('pays in')).join('')+'</ul></div><div><span>Take from the pool</span><ul class="c-pays">'+take.map(line('takes out')).join('')+'</ul></div></div>';
+function formOpen(show) {
+  byId('cost-form').hidden = !show;
+  byId('cx-new').hidden = show;
+  if (show) { costPreview(); byId('cost-form').scrollIntoView({block:'start'}); }
+}
+function costNote(text) {
+  byId('cx-notice').hidden = !text;
+  byId('cx-notice-text').textContent = text || '';
+}
+function setTab(tab, focus) {
+  view.tab = tab;
+  document.querySelectorAll('[data-cx-tab]').forEach(button => {
+    const on = button.dataset.cxTab === tab;
+    button.setAttribute('aria-selected', String(on));
+    button.tabIndex = on ? 0 : -1;
+    if (on && focus) button.focus();
+  });
+  document.querySelectorAll('.cx-panel').forEach(panel => { panel.hidden = panel.id !== 'cx-'+tab; });
+}
+function categoryTotals(items) {
+  return CATS.map((name, i) => ({name, i, total:sum(items.filter(item => item.category === name).map(itemTotal))})).filter(row => row.total > 0).sort((a, b) => b.total - a.total);
+}
+function renderOverview(m) {
+  const {c, total, balance, due} = m, cats = categoryTotals(c.items), shown = wholeSet(cats.map(row => row.total), total), exact = m.exact.total;
+  cats.forEach((row, at) => { row.shown = shown[at]; });
+  const hotel = (cats.find(row => row.name === 'Hotel') || {shown:0}).shown;
+  const days = c.items.map(item => item.day).filter(Boolean).sort();
+  byId('cx-subtitle').textContent = (days.length ? (days[0] === days[days.length - 1] ? dayLabel(days[0]) : dayLabel(days[0])+' to '+dayLabel(days[days.length - 1]))+' '+days[days.length - 1].slice(0, 4)+' · ' : '')+PEOPLE.length+' families';
+  byId('cx-dashboard').innerHTML = '<div class="cx-hero"><div><small>Total trip expenses</small><div class="cx-big"><span>'+UNIT+'</span> '+money(total)+'</div><small>'+c.items.length+(c.items.length === 1 ? ' expense' : ' expenses')+' · '+PEOPLE.length+' families</small></div>'
+    +'<div class="cx-hero-bottom"><div><small>Hotel</small><b>'+qr(hotel)+'</b></div><div><small>Everything else</small><b>'+qr(total - hotel)+'</b></div></div></div>'
+    +'<div class="cx-grid"><div class="card"><div class="cx-head"><h3>Family balances</h3><button type="button" class="cx-link" data-cx-goto="accounts">View accounts</button></div><div class="cx-lines">'
+    +PEOPLE.map((name, i) => '<div class="cx-lineitem">'+avatar(i)+'<div class="cx-flex"><b>'+name+'</b><span class="cx-label '+tone(balance[i])+'">'+balanceWord(balance[i])+'</span></div><strong class="'+tone(balance[i])+'">'+qr(Math.abs(balance[i]))+'</strong></div>').join('')
+    +'</div>'+(due ? '<button type="button" class="primary c-add" data-cx-goto="settle">Settle '+qr(due)+'</button>' : '<p class="cx-set-note">Everyone is settled.</p>')+'</div>'
+    +'<div class="card"><div class="cx-head"><h3>Where it went</h3><button type="button" class="cx-link" data-cx-goto="expenses">View expenses</button></div>'
+    +(cats.map(row => '<div class="cx-cat"><span class="cx-dot" style="background:'+CAT_TINT[row.i]+'"></span><span>'+row.name+'</span><b>'+money(row.shown)+'</b><span class="cx-pct">'+Math.round(row.total / exact * 100)+'%</span></div><div class="cx-track"><i style="background:'+CAT_TINT[row.i]+';width:'+(row.total / exact * 100).toFixed(2)+'%"></i></div>').join('') || '<p class="cx-set-note">No expenses yet. Tap “Add expense” to start.</p>')+'</div></div>';
+}
+function expenseRow(item) {
+  const {total, paid, share:part} = itemWhole(item), mark = CATS.indexOf(item.category);
+  return '<details class="cx-exp" data-id="'+item.id+'"><summary><span class="cx-av" aria-hidden="true" style="background:'+CAT_TINT[mark]+'26;color:'+CAT_TINT[mark]+'">'+CAT_MARK[mark]+'</span><div class="cx-flex"><span class="cx-exp-title">'+esc(item.what)+'</span><span class="cx-label">Paid by '+payers(item)+'</span></div><span class="cx-amount">'+qr(total)+'</span><span class="cx-chevron" aria-hidden="true">⌄</span></summary>'
+    +'<div class="cx-exp-detail"><span class="cx-label">'+item.category+' · '+splitWords(item)+'</span><table class="cx-table"><thead><tr><th scope="col">Family</th><th scope="col">Paid</th><th scope="col">Share</th></tr></thead><tbody>'
+    +PEOPLE.map((_, i) => '<tr><td>'+SHORT[i]+(!isEqual(item.h) && item.h[i] ? ' ×'+item.h[i] : '')+'</td><td>'+(paid[i] ? money(paid[i]) : '–')+'</td><td>'+(part[i] ? money(part[i]) : '–')+'</td></tr>').join('')
+    +'<tr><td><b>Total</b></td><td><b>'+money(total)+'</b></td><td><b>'+money(total)+'</b></td></tr></tbody></table>'+(view.ask === item.id ? '<p class="cx-ask">Delete this expense for good?</p><button class="cx-del" type="button" data-cost-del-yes="'+item.id+'">Yes, delete</button><button class="cx-edit" type="button" data-cost-keep="1">Keep it</button>' : '<button class="cx-edit" type="button" data-cost-edit="'+item.id+'">Edit</button><button class="cx-del" type="button" data-cost-del="'+item.id+'">Delete</button>')+'</div></details>';
+}
+function renderExpenses(m) {
+  const who = byId('cx-person').value, kind = byId('cx-filter').value, p = Number(who);
+  const items = costOrder(m.c.items).filter(item => (kind === 'all' || item.category === kind) && (who === 'all' || item.h[p] > 0 || item.pay[p] > 0));
+  const open = new Set([...byId('cost-list').querySelectorAll('details[open]')].map(node => node.dataset.id));
+  byId('cost-count').textContent = 'Expenses · '+items.length+(items.length < m.c.items.length ? ' of '+m.c.items.length : '');
+  byId('cx-filtered').innerHTML = who === 'all'
+    ? '<div class="cx-filter-summary"><span>'+(kind === 'all' ? 'All expenses' : kind)+'</span><b>'+qr(kind === 'all' ? m.total : sum(items.map(itemTotal)))+'</b></div>'
+    : '<div class="cx-filter-summary"><div><span class="cx-label">'+SHORT[p]+' paid</span><b>'+qr(kind === 'all' ? m.paid[p] : sum(items.map(item => itemPaid(item)[p])))+'</b></div><div><span class="cx-label">'+SHORT[p]+'’s share</span><b>'+qr(kind === 'all' ? m.share[p] : sum(items.map(item => itemShares(item)[p])))+'</b></div></div>';
+  byId('cost-list').innerHTML = [...new Set(items.map(item => item.day))].map(day => {
+    const list = items.filter(item => item.day === day);
+    return '<div class="cx-day"><span>'+dayLabel(day)+'</span><span>'+qr(sum(list.map(item => whole(itemTotal(item)))))+'</span></div>'+list.map(expenseRow).join('');
+  }).join('') || '<p class="cx-set-note">'+(m.c.items.length ? 'No expenses match these filters.' : 'No expenses yet. Tap “Add expense” to start.')+'</p>';
+  byId('cost-list').querySelectorAll('details').forEach(node => { node.open = open.has(node.dataset.id); });
+}
+function renderAccounts(m) {
+  const {c, paid, share, balance} = m, one = view.account === 'all' ? -1 : Number(view.account);
+  const cards = PEOPLE.map((name, i) => '<div class="card cx-acct"><div class="cx-head">'+avatar(i)+'<b>'+name+'</b></div><span class="cx-label '+tone(balance[i])+'">'+balanceWord(balance[i])+'</span><div class="cx-amt '+tone(balance[i])+'">'+qr(Math.abs(balance[i]))+'</div>'
+    +'<div class="cx-dual"><div><span class="cx-label">Paid</span><strong>'+money(paid[i])+'</strong></div><div><span class="cx-label">Share</span><strong>'+money(share[i])+'</strong></div></div><button type="button" class="cx-link" data-cx-account="'+i+'" aria-pressed="'+(one === i)+'">View statement</button></div>').join('');
+  let body;
+  if (one < 0) {
+    const cats = CATS.filter(name => c.items.some(item => item.category === name));
+    const cells = PEOPLE.map((_, i) => wholeSet(cats.map(name => sum(c.items.filter(item => item.category === name).map(item => itemShares(item)[i]))), share[i]));
+    const line = (label, values, strong) => '<tr><td>'+(strong ? '<b>'+label+'</b>' : label)+'</td>'+values.map(n => '<td>'+(strong ? '<b>'+n+'</b>' : n)+'</td>').join('')+'</tr>';
+    body = '<p class="cx-label">Each family’s share by category · '+UNIT+'</p><div class="cx-scroll"><table class="cx-table cx-wide"><thead><tr><th scope="col">Category</th>'+SHORT.map(name => '<th scope="col">'+name+'</th>').join('')+'<th scope="col">Total</th></tr></thead><tbody>'
+      +cats.map((name, at) => { const row = cells.map(column => column[at]); return line(name, row.concat(sum(row)).map(money)); }).join('')
+      +line('Share', share.concat(sum(share)).map(money), true)+line('Paid', paid.concat(sum(paid)).map(money), true)
+      +line('Balance', balance.map(n => (n > 0 ? '+' : n < 0 ? '−' : '')+money(Math.abs(n))).concat(money(sum(balance))), true)+'</tbody></table></div>'
+      +'<p class="cx-set-note">A plus balance gets money back. A minus balance owes. Amounts are rounded to whole QR.</p>';
+  } else {
+    const rows = costOrder(c.items).filter(item => item.pay[one] > 0 || item.h[one] > 0).reverse();
+    const paidLine = wholeSet(rows.map(item => itemPaid(item)[one]), paid[one]), shareLine = wholeSet(rows.map(item => itemShares(item)[one]), share[one]);
+    body = '<p class="cx-label">Every expense '+SHORT[one]+' paid for or shares · '+UNIT+'</p><div class="cx-scroll"><table class="cx-table"><thead><tr><th scope="col">Expense</th><th scope="col">Paid</th><th scope="col">Share</th></tr></thead><tbody>'
+      +rows.map((item, at) => '<tr><td>'+esc(item.what)+'<span class="cx-label">'+dayLabel(item.day)+'</span></td><td>'+(paidLine[at] ? money(paidLine[at]) : '–')+'</td><td>'+(shareLine[at] ? money(shareLine[at]) : '–')+'</td></tr>').join('')
+      +'<tr><td><b>Total</b></td><td><b>'+money(paid[one])+'</b></td><td><b>'+money(share[one])+'</b></td></tr><tr><td><b>'+balanceWord(balance[one])+'</b></td><td colspan="2"><b class="'+tone(balance[one])+'">'+qr(Math.abs(balance[one]))+'</b></td></tr></tbody></table></div>'
+      +'<p class="cx-set-note">Amounts are rounded to whole QR.</p><button type="button" class="secondary cx-small" data-cx-person-exp="'+one+'">See these in Expenses</button>';
+  }
+  byId('cx-account-body').innerHTML = '<div class="cx-account-grid">'+cards+'</div><div class="card" id="cx-statement"><div class="cx-head"><h3>'+(one < 0 ? 'Consolidated statement' : PEOPLE[one]+'’s statement')+'</h3>'+(one < 0 ? '' : '<button type="button" class="cx-link" data-cx-account="all">All families</button>')+'</div>'+body+'</div>';
+}
+function renderSettle(m) {
+  const {balance, pays, due} = m, direct = view.method === 'direct';
+  document.querySelectorAll('[data-cx-method]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cxMethod === view.method)));
+  const side = (sign, title) => '<div class="cx-pool-section'+(sign > 0 ? ' receive' : '')+'"><b>'+title+'</b>'+balance.map((n, i) => [i, n * sign]).filter(row => row[1] > 0).sort((a, b) => b[1] - a[1])
+    .map(([i, n]) => '<div class="cx-lineitem">'+avatar(i)+'<span class="cx-flex">'+PEOPLE[i]+'</span><strong class="'+(sign > 0 ? 'cx-pos' : 'cx-neg')+'">'+qr(n)+'</strong></div>').join('')+'</div>';
+  byId('cost-summary').innerHTML = '<div class="cx-set-total"><span class="cx-label">Total to settle</span><strong>'+qr(due)+'</strong><span class="cx-label">'+(!due ? 'Nothing to pay' : direct ? pays.length+(pays.length === 1 ? ' transfer' : ' transfers') : 'One common pool')+'</span></div>'
+    +(!due ? '<p class="cx-set-note">All balances are settled.</p>' : direct
+      ? pays.map(([from, to, n]) => '<div class="cx-transfer"><div><small>Pays</small><b>'+PEOPLE[from]+'</b></div><span aria-hidden="true">→</span><div><small>Receives</small><b>'+PEOPLE[to]+'</b></div><div class="cx-recipient"><span class="cx-label">Amount</span><strong>'+qr(n)+'</strong></div></div>').join('')
+      : side(-1, 'Pay into the pool')+side(1, 'Take from the pool'))
+    +'<p class="cx-set-note">'+(direct ? 'The fewest transfers that clear every balance.' : 'Nobody pays anyone directly. What goes into the pool equals what comes out.')+' Amounts are rounded to whole QR. This is a plan, not a record of money already sent.</p>';
 }
 function renderCosts() {
-  const {c, total, paid, share, balance, pays} = costSplit();
+  const m = costSplit();
   costPreview();
-  const list = costOrder(c.items);
-  byId('cost-count').textContent = list.length ? 'Payment history · '+list.length : 'Payment history';
-  byId('cost-list').innerHTML = list.length ? list.map(item => '<li><div class="h-top"><b>'+esc(item.what)+'</b><strong>'+UNIT+' '+money(item.amt)+'</strong></div>'
-    +'<span class="h-meta">'+(item.day ? dShort(new Date(item.day+'T00:00:00Z'))+' · ' : '')+splitLine(item)+'</span>'
-    +'<p><i>Paid</i>'+paidLine(item)+'</p><p><i>Share</i>'+shareLine(item)+'</p>'+(outLine(item) ? '<p><i>Not sharing</i>'+outLine(item)+'</p>' : '')
-    +'<div class="h-btns"><button type="button" class="h-edit" data-cost-edit="'+item.id+'" aria-label="Edit '+esc(item.what)+'">Edit</button><button type="button" data-cost-del="'+item.id+'" aria-label="Delete '+esc(item.what)+'">Delete</button></div></li>').join('') : '<li class="h-none">Nothing added yet. The first expense will appear here.</li>';
-  byId('cost-summary').innerHTML = '<div class="c-total"><div><span>Total spent</span><b>'+UNIT+' '+money(total)+'</b></div><div><span>Expenses</span><b>'+list.length+'</b></div></div>'
-    +PEOPLE.map((name, i) => '<div class="c-person"><b>'+name+'</b><div class="c-nums"><span>Paid <b>'+money(paid[i])+'</b></span><span>Share <b>'+money(share[i])+'</b></span>'
-      +'<span class="c-bal'+(balance[i] > .005 ? ' plus' : balance[i] < -.005 ? ' minus' : '')+'">'+(balance[i] > .005 ? 'Gets back '+money(balance[i]) : balance[i] < -.005 ? 'Owes '+money(-balance[i]) : 'Settled')+'</span></div></div>').join('')
-    +poolHtml(balance);
+  renderOverview(m);
+  renderExpenses(m);
+  renderAccounts(m);
+  renderSettle(m);
 }
 function costText() {
-  const {c, total, paid, share, balance, pays} = costSplit();
-  return ['Umrah trip costs', 'Total: '+UNIT+' '+money(total)]
-    .concat(PEOPLE.map((name, i) => name+': paid '+money(paid[i])+', share '+money(share[i])+', '+(balance[i] > .005 ? 'gets back '+money(balance[i]) : balance[i] < -.005 ? 'owes '+money(-balance[i]) : 'settled')),
-      poolRows(balance, -1).length ? ['', 'Settle up through the pool ('+UNIT+' '+money(sum(poolRows(balance, -1).map(row => row[1])))+'):'].concat(poolRows(balance, -1).map(([i, n]) => '- '+PEOPLE[i]+' pays in '+money(n)), poolRows(balance, 1).map(([i, n]) => '- '+PEOPLE[i]+' takes out '+money(n))) : [],
-      c.items.length ? ['', 'History:'].concat(costOrder(c.items).map(item => '- '+(item.day ? dShort(new Date(item.day+'T00:00:00Z'))+' ' : '')+item.what+': '+UNIT+' '+money(item.amt)+', paid by '+paidLine(item)+'; '+splitLine(item)+' ('+item.h.map((n, i) => n > 0 ? SHORT[i]+(isEqual(item.h) ? '' : ' ×'+n) : '').filter(Boolean).join(', ')+')')) : []).join('\n');
+  const {c, total, paid, share, balance, pays, due} = costSplit();
+  return ['Umrah trip costs · '+qr(total)]
+    .concat(PEOPLE.map((name, i) => name+': paid '+money(paid[i])+', share '+money(share[i])+', '+balanceWord(balance[i]).toLowerCase()+(balance[i] ? ' '+money(Math.abs(balance[i])) : '')),
+      !due ? [] : view.method === 'direct' ? ['', 'To settle up:'].concat(pays.map(([from, to, n]) => '- '+PEOPLE[from]+' pays '+PEOPLE[to]+' '+qr(n)))
+        : ['', 'Settle up through the pool ('+qr(due)+'):'].concat(balance.map((n, i) => n < 0 ? '- '+PEOPLE[i]+' pays in '+money(-n) : '').filter(Boolean), balance.map((n, i) => n > 0 ? '- '+PEOPLE[i]+' takes out '+money(n) : '').filter(Boolean)),
+      c.items.length ? ['', 'History:'].concat(costOrder(c.items).map(item => '- '+dayLabel(item.day)+' '+item.what+': '+qr(itemWhole(item).total)+', paid by '+itemWhole(item).paid.map((n, i) => item.pay[i] > 0 ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(' · ')+'; '+splitWords(item).toLowerCase()+' ('+itemWhole(item).share.map((n, i) => n ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(', ')+')')) : []).join('\n');
 }
+function costCsv() {
+  const rows = [['Date', 'Expense', 'Category', 'Split', 'Total '+UNIT].concat(SHORT.map(name => name+' paid'), SHORT.map(name => name+' share'))]
+    .concat(costOrder(costState().items).reverse().map(item => { const shown = itemWhole(item); return [item.day, item.what, item.category, splitWords(item), shown.total / 100].concat(shown.paid.map(n => n / 100), shown.share.map(n => n / 100)); }));
+  const safe = cell => { const text = String(cell); return '"'+(/^[=+\-@]/.test(text) ? "'" : '')+text.replace(/"/g, '""')+'"'; };
+  const link = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff'+rows.map(row => row.map(safe).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'}));
+  link.href = url;
+  link.download = 'Umrah_trip_costs.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  costNote('Saved Umrah_trip_costs.csv to your downloads.');
+}
+/* Five seeded expenses were first typed on one phone under other IDs. They are matched by payments and split so they are not added twice. */
+const softSeed = ['d18uber001', 'd18park001', 'd18lunch01', 'd16lunch01', 'd16dinner3'];
+const sameMoney = (x, y) => itemPaid(x).join() === itemPaid(y).join() && x.h.join() === y.h.join();
 function mergeCosts(data) {
   const c = costState();
   let added = 0;
@@ -1837,38 +2023,62 @@ function mergeCosts(data) {
   for (const id of Array.isArray(data.g) ? data.g : []) if (costId.test(id) && !c.gone.includes(id)) c.gone.push(id);
   for (const row of Array.isArray(data.i) ? data.i : []) {
     if (!Array.isArray(row)) continue;
-    const item = cleanCost(Array.isArray(row[2]) ? {id:row[0], what:row[1], pay:row[2], cur:row[3], h:row[4], day:row[5]} : {id:row[0], what:row[1], amt:row[2], cur:row[3], by:row[4], day:row[5]}, [1, 1, 1, 1]);
-    if (item && !c.gone.includes(item.id) && !c.items.some(old => old.id === item.id)) { c.items.push(item); added++; }
+    const item = cleanCost(Array.isArray(row[2]) ? {id:row[0], what:row[1], pay:row[2], cur:row[3], h:row[4], day:row[5], category:row[6]} : {id:row[0], what:row[1], amt:row[2], cur:row[3], by:row[4], day:row[5]}, [1, 1, 1, 1]);
+    if (!item || c.gone.includes(item.id) || c.items.some(old => old.id === item.id)) continue;
+    if (c.items.some(old => (softSeed.includes(item.id) || softSeed.includes(old.id)) && sameMoney(old, item))) continue;
+    c.items.push(item);
+    added++;
   }
   costState();
   return added;
 }
-function costNote(text) { byId('cost-status').textContent = text; }
 async function costSend(text, done) {
-  try {
-    if (navigator.share) { await navigator.share({text}); return; }
-    await navigator.clipboard.writeText(text);
-    costNote(done);
-  } catch (error) { if (!error || error.name !== 'AbortError') costNote('Could not share from this browser.'); }
+  if (navigator.share) {
+    try { await navigator.share({text}); return; } catch (error) { if (error && error.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); costNote(done); }
+  catch {
+    costNote('Copy the text below and paste it into your group chat.');
+    const box = document.createElement('textarea');
+    box.value = text;
+    box.readOnly = true;
+    box.className = 'cx-copy';
+    box.setAttribute('aria-label', 'Text to copy');
+    byId('cx-notice').appendChild(box);
+    box.select();
+  }
 }
 byId('c-people').innerHTML = PEOPLE.map((name, i) => '<div class="c-line"><label for="c-pay-'+i+'" title="'+name+'">'+SHORT[i]+'</label><input id="c-pay-'+i+'" inputmode="decimal" placeholder="0" aria-label="Amount paid by '+name+'">'
   +'<div class="c-ctl" id="c-ctl-'+i+'"></div></div>').join('');
 byId('cost-form').addEventListener('input', costPreview);
+byId('cx-person').addEventListener('change', () => renderExpenses(costSplit()));
+byId('cx-filter').addEventListener('change', () => renderExpenses(costSplit()));
+byId('cx-tabs').addEventListener('keydown', event => {
+  const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0, tabs = ['overview', 'expenses', 'accounts', 'settle'];
+  if (!step) return;
+  event.preventDefault();
+  setTab(tabs[(tabs.indexOf(view.tab) + step + tabs.length) % tabs.length], true);
+});
 byId('costs').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  const c = costState();
-  if (button.dataset.mode) c.mode = button.dataset.mode;
-  else if (button.dataset.out) draft.out[Number(button.dataset.out)] = !draft.out[Number(button.dataset.out)];
-  else if (button.dataset.head) {
-    const i = Number(button.dataset.head), n = clamp(draftShares(c)[i] + Number(button.dataset.delta), 0, 15);
-    draft.heads[i] = n;
-  } else if (button.dataset.flip) {
-    const i = Number(button.dataset.flip);
-    draft.heads[i] = draftShares(c)[i] ? 0 : c.heads[i];
-  } else if (button.id === 'c-cancel') { draftReset(); costNote(''); }
-  else if (button.dataset.costEdit) {
-    const item = c.items.find(row => row.id === button.dataset.costEdit);
+  const c = costState(), data = button.dataset;
+  byId('cx-notice').querySelectorAll('textarea').forEach(box => box.remove());
+  if (data.cxTab || data.cxGoto) return setTab(data.cxTab || data.cxGoto);
+  if (data.cxMethod) { view.method = data.cxMethod; return renderSettle(costSplit()); }
+  if (data.cxAccount) { view.account = data.cxAccount; renderAccounts(costSplit()); return byId('cx-statement').scrollIntoView({block:'nearest'}); }
+  if (data.cxPersonExp) { byId('cx-person').value = data.cxPersonExp; byId('cx-filter').value = 'all'; renderExpenses(costSplit()); return setTab('expenses'); }
+  if (button.id === 'cx-notice-close') return costNote('');
+  if (button.id === 'cx-csv') return costCsv();
+  if (button.id === 'cost-copy') return void costSend(costText(), 'Summary copied. Paste it into your group chat.');
+  if (button.id === 'cost-share') {
+    const list = {i:c.items.map(item => [item.id, item.what, item.pay, item.cur, item.h, item.day, item.category]), g:c.gone};
+    return void costSend('Umrah costs: open this link to add my entries to your list.\n'+location.href.split(/[?#]/)[0]+'?costs='+encodeURIComponent(JSON.stringify(list)), 'Link copied. Send it to the group.');
+  }
+  if (button.id === 'cx-new') { draftReset(); costNote(''); formOpen(true); return byId('c-what').focus(); }
+  if (button.id === 'c-cancel' || button.id === 'cx-close') { draftReset(); return formOpen(false); }
+  if (data.costEdit) {
+    const item = c.items.find(row => row.id === data.costEdit);
     if (!item) return;
     draftReset();
     draft.edit = item.id;
@@ -1876,47 +2086,50 @@ byId('costs').addEventListener('click', event => {
     if (c.mode === 'equal') draft.out = item.h.map(n => !n);
     else draft.heads = item.h.slice();
     byId('c-what').value = item.what;
+    byId('cx-date').value = item.day || today();
+    byId('cx-category').value = item.category;
     item.pay.forEach((n, i) => { byId('c-pay-'+i).value = n || ''; });
-    costNote('Editing “'+item.what+'”. Change it and tap Save changes.');
-    byId('cost-form').scrollIntoView({block:'start'});
+    costNote('');
+    save();
+    return formOpen(true);
   }
-  else if (button.dataset.costDel) {
-    const item = c.items.find(row => row.id === button.dataset.costDel);
-    if (!item || !window.confirm('Delete “'+item.what+'” ('+UNIT+' '+money(item.amt)+')?')) return;
+  if (data.costDel || data.costKeep) { view.ask = data.costDel || ''; return renderExpenses(costSplit()); }
+  if (data.costDelYes) {
+    const item = c.items.find(row => row.id === data.costDelYes);
+    view.ask = '';
+    if (!item) return;
     c.gone.push(item.id);
-  } else if (button.id === 'cost-copy') return void costSend(costText(), 'Summary copied. Paste it into your group chat.');
-  else if (button.id === 'cost-share') {
-    const data = {i:c.items.map(item => [item.id, item.what, item.pay, item.cur, item.h, item.day]), g:c.gone};
-    return void costSend('Umrah costs: open this link to add my entries to your list.\n'+location.href.split(/[?#]/)[0]+'?costs='+encodeURIComponent(JSON.stringify(data)), 'Link copied. Send it to the group.');
+    if (draft.edit === item.id) { draftReset(); formOpen(false); }
+    costNote('Deleted: '+item.what+' · '+qr(itemTotal(item)));
+  } else if (data.mode) c.mode = data.mode;
+  else if (data.out) draft.out[Number(data.out)] = !draft.out[Number(data.out)];
+  else if (data.head) {
+    const i = Number(data.head), n = clamp(draftShares(c)[i] + Number(data.delta), 0, 15);
+    draft.heads[i] = n;
+  } else if (data.flip) {
+    const i = Number(data.flip);
+    draft.heads[i] = draftShares(c)[i] ? 0 : c.heads[i];
   } else return;
   save();
   renderCosts();
 });
 byId('cost-form').addEventListener('submit', event => {
   event.preventDefault();
-  const c = costState(), what = byId('c-what'), fields = PEOPLE.map((_, i) => byId('c-pay-'+i));
-  const now = new Date(), day = now.getFullYear()+'-'+String(now.getMonth() + 1).padStart(2, '0')+'-'+String(now.getDate()).padStart(2, '0');
-  const shares = draftShares(c), old = c.items.find(row => row.id === draft.edit);
-  if (!shares.some(n => n > 0)) return costNote('At least one person has to share the expense.');
-  const item = cleanCost({id:Date.now().toString(36)+Math.random().toString(36).slice(2, 6), what:what.value, pay:fields.map(field => String(field.value).trim().replace(',', '.') || 0), cur:c.cur, h:shares, day:old ? old.day : day}, shares);
-  if (!item) { costNote('Enter what each person paid. Use numbers only, and at least one amount above zero.'); fields[0].focus(); return; }
+  const c = costState(), fields = PEOPLE.map((_, i) => byId('c-pay-'+i)), status = byId('cost-status');
+  const shares = draftShares(c), old = c.items.find(row => row.id === draft.edit), day = byId('cx-date').value;
+  if (!shares.some(n => n > 0)) { status.textContent = 'At least one person has to share the expense.'; return; }
+  const item = cleanCost({id:Date.now().toString(36)+Math.random().toString(36).slice(2, 6), what:byId('c-what').value, pay:fields.map(field => String(field.value).trim().replace(',', '.') || 0), cur:c.cur, h:shares,
+    day:/^\d{4}-\d{2}-\d{2}$/.test(day) ? day : old ? old.day : today(), category:byId('cx-category').value}, shares);
+  if (!item) { status.textContent = 'Enter what each person paid. Use numbers only, and at least one amount above zero.'; fields[0].focus(); return; }
   if (old) c.gone.push(old.id);
   if (c.mode === 'head') shares.forEach((n, i) => { if (n > 0) c.heads[i] = n; });
   c.items.push(item);
   draftReset();
   save();
-  costNote((old ? 'Saved: ' : 'Added: ')+item.what+', '+UNIT+' '+money(item.amt)+', '+splitLine(item)+'.');
+  formOpen(false);
+  costNote((old ? 'Saved: ' : 'Added: ')+item.what+' · '+qr(itemTotal(item))+' · '+item.category);
   renderCosts();
 });
-try {
-  const sent = new URLSearchParams(location.search).get('costs');
-  if (sent) {
-    const added = mergeCosts(JSON.parse(sent));
-    save();
-    history.replaceState(null, '', location.pathname+'#costs');
-    costNote(added ? 'Added '+added+(added === 1 ? ' new expense' : ' new expenses')+' from the shared link.' : 'Nothing new in that link. Your list is up to date.');
-  }
-} catch {}
 const costSeed = {g:['d16dinner1', 'd16bazar01'], i:[
   ['d16dinner2', 'Dinner (141 + 134)', [0, 275, 0, 0], 'SAR', [1, 1, 1, 0], '2026-12-16'],
   ['d16bazar02', 'Bazar', [0, 141, 0, 0], 'SAR', [1, 1, 1, 0], '2026-12-16'],
@@ -1926,10 +2139,28 @@ const costSeed = {g:['d16dinner1', 'd16bazar01'], i:[
   ['d18hotel01', 'Le Méridien Towers, 18–21 Dec', [2737.18, 0, 0, 0], 'SAR', [0, 0, 1, 1], '2026-12-18'],
   ['d17uber001', 'Uber, hotel to the Prophet’s Mosque', [60, 40, 20, 0], 'SAR', [1, 1, 1, 0], '2026-12-17'],
   ['d19hairsh1', 'Haircut for Shaon', [0, 0, 0, 40], 'SAR', [1, 0, 0, 0], '2026-12-19'],
-  ['d19hairaz1', 'Haircut for Azad', [0, 0, 0, 20], 'SAR', [0, 0, 1, 0], '2026-12-19']
+  ['d19hairaz1', 'Haircut for Azad', [0, 0, 0, 20], 'SAR', [0, 0, 1, 0], '2026-12-19'],
+  ['d18uber001', 'Uber morning 17 dec', [35, 0, 30, 0], 'SAR', [1, 1, 1, 0], '2026-12-18'],
+  ['d18park001', 'Shaon parking', [17, 0, 0, 0], 'SAR', [0, 1, 0, 0], '2026-12-18'],
+  ['d18lunch01', '16 dec - lunch', [0, 0, 105, 0], 'SAR', [1, 0, 1, 1], '2026-12-18'],
+  ['d16lunch01', 'Lunch', [0, 0, 124, 0], 'SAR', [0, 1, 1, 0], '2026-12-16'],
+  ['d16dinner3', 'Dinner', [130, 0, 0, 0], 'SAR', [1, 1, 1, 1], '2026-12-16']
 ]};
+let costLinkNote = '';
+try {
+  const sent = new URLSearchParams(location.search).get('costs');
+  if (sent) {
+    const added = mergeCosts(JSON.parse(sent));
+    save();
+    history.replaceState(null, '', location.pathname+'#costs');
+    costLinkNote = added ? 'Added '+added+(added === 1 ? ' new expense' : ' new expenses')+' from the shared link.' : 'Nothing new in that link. Your list is up to date.';
+  }
+} catch {}
 if (mergeCosts(costSeed)) save();
+draftReset();
+setTab('overview');
 renderCosts();
+if (costLinkNote) { setTab('expenses'); costNote(costLinkNote); }
 renderSteps();
 renderDhikr();
 renderAll();
