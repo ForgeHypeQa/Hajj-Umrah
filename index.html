@@ -415,7 +415,7 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 <p class="c-preview" id="c-preview"></p>
 <button class="primary c-add" id="c-submit" type="submit">Add expense</button><button type="button" class="c-cancel" id="c-cancel" hidden>Cancel editing</button><p class="c-status" id="cost-status" role="status"></p></form>
 <div class="card"><h3 id="cost-count"></h3><ul class="c-list" id="cost-list"></ul></div>
-<div class="card"><h3>Who owes what</h3><p>Every expense keeps the split you chose when you added it.</p><div id="cost-summary"></div>
+<div class="card"><h3>Who owes what</h3><p>Every expense keeps the split you chose when you added it. Each person pays back whoever actually paid for their share.</p><div id="cost-summary"></div>
 <div class="c-actions"><button type="button" class="secondary" id="cost-copy">Share summary and history</button><button type="button" class="secondary" id="cost-share">Send my list to the group</button></div></div>
 </div><aside class="stack"><div class="well"><h3>How the split works</h3><p>Leave “Paid” empty for anyone who did not pay. “Equally” divides the expense between the people marked Shares. Tap Shares to take someone out of that expense. “Per head” divides it by head count. Tap a ×number to take that person out or put them back. After each expense everyone is back in. Use Edit in the history to correct an expense.</p></div>
 <div class="well"><h3>One list between four phones</h3><p>Expenses that are part of the site itself show on every phone. Anything typed on a phone stays on that phone. To pass those on, tap “Send my list to the group” and post the link in your chat. Whoever opens it gets your entries added to theirs, without duplicates.</p></div></aside></div></section>
@@ -1758,18 +1758,15 @@ function costSplit() {
     item.pay.forEach((n, i) => { paid[i] += n; share[i] += item.h[i] * per; });
   }
   const balance = paid.map((n, i) => cents(n - share[i]));
-  const owes = balance.map((n, i) => [i, -n]).filter(row => row[1] > .005).sort((a, b) => b[1] - a[1]);
-  const gets = balance.map((n, i) => [i, n]).filter(row => row[1] > .005).sort((a, b) => b[1] - a[1]);
+  const owed = PEOPLE.map(() => PEOPLE.map(() => 0));
+  for (const item of c.items) item.h.forEach((n, i) => item.pay.forEach((part, j) => { if (i !== j) owed[i][j] += n * item.amt / sum(item.h) * part / item.amt; }));
   const pays = [];
-  let a = 0, b = 0;
-  while (a < owes.length && b < gets.length) {
-    const n = Math.min(owes[a][1], gets[b][1]);
-    if (n > .005) pays.push([owes[a][0], gets[b][0], n]);
-    owes[a][1] -= n;
-    gets[b][1] -= n;
-    if (owes[a][1] <= .005) a++;
-    if (gets[b][1] <= .005) b++;
+  for (let i = 0; i < PEOPLE.length; i++) for (let j = i + 1; j < PEOPLE.length; j++) {
+    const net = cents(owed[i][j] - owed[j][i]);
+    if (net > .005) pays.push([i, j, net]);
+    else if (net < -.005) pays.push([j, i, -net]);
   }
+  pays.sort((x, y) => y[2] - x[2]);
   return {c, total:sum(paid), paid, share, balance, pays};
 }
 const paidLine = item => item.pay.map((n, i) => n > 0 ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(' · ');
@@ -1913,7 +1910,8 @@ const costSeed = {g:['d16dinner1', 'd16bazar01'], i:[
   ['d16bazar02', 'Bazar', [0, 141, 0, 0], 'SAR', [1, 1, 1, 0], '2026-12-16'],
   ['d17lunch01', 'Lunch', [700, 100, 0, 0], 'SAR', [3, 2, 4, 4], '2026-12-17'],
   ['d17dinner1', 'Dinner', [0, 340, 0, 0], 'SAR', [1, 1, 1, 0], '2026-12-17'],
-  ['d17kids001', 'Kids’ lunch', [0, 96, 0, 0], 'SAR', [1, 1, 0, 0], '2026-12-17']
+  ['d17kids001', 'Kids’ lunch', [0, 96, 0, 0], 'SAR', [1, 1, 0, 0], '2026-12-17'],
+  ['d18hotel01', 'Le Méridien Towers, 18–21 Dec', [2737.18, 0, 0, 0], 'SAR', [0, 0, 1, 1], '2026-12-18']
 ]};
 if (mergeCosts(costSeed)) save();
 renderCosts();
