@@ -251,6 +251,10 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 .c-bal.minus{color:#b4521c}
 #cost-summary h4{margin:12px 0 4px;font-size:1rem}
 .c-pays{margin:0;padding-left:1.15rem}
+.c-pool{display:grid;gap:8px;margin-top:8px}
+.c-pool>div{border-radius:14px;padding:9px 12px;background:#f4ece6}
+.c-pool>div+div{background:var(--mint)}
+.c-pool span{font-size:.8rem;font-weight:740;color:var(--soft)}
 .c-pays li{margin:.3rem 0}
 .c-fine{font-size:.84rem;margin-top:8px}
 .c-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -415,7 +419,7 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 <p class="c-preview" id="c-preview"></p>
 <button class="primary c-add" id="c-submit" type="submit">Add expense</button><button type="button" class="c-cancel" id="c-cancel" hidden>Cancel editing</button><p class="c-status" id="cost-status" role="status"></p></form>
 <div class="card"><h3 id="cost-count"></h3><ul class="c-list" id="cost-list"></ul></div>
-<div class="card"><h3>Who owes what</h3><p>Every expense keeps the split you chose when you added it. Each person pays back whoever actually paid for their share.</p><div id="cost-summary"></div>
+<div class="card"><h3>Who owes what</h3><p>Every expense keeps the split you chose when you added it. To settle, those who owe pay into one pool and those who are owed take from it.</p><div id="cost-summary"></div>
 <div class="c-actions"><button type="button" class="secondary" id="cost-copy">Share summary and history</button><button type="button" class="secondary" id="cost-share">Send my list to the group</button></div></div>
 </div><aside class="stack"><div class="well"><h3>How the split works</h3><p>Leave “Paid” empty for anyone who did not pay. “Equally” divides the expense between the people marked Shares. Tap Shares to take someone out of that expense. “Per head” divides it by head count. Tap a ×number to take that person out or put them back. After each expense everyone is back in. Use Edit in the history to correct an expense.</p></div>
 <div class="well"><h3>One list between four phones</h3><p>Expenses that are part of the site itself show on every phone. Anything typed on a phone stays on that phone. To pass those on, tap “Send my list to the group” and post the link in your chat. Whoever opens it gets your entries added to theirs, without duplicates.</p></div></aside></div></section>
@@ -1797,6 +1801,14 @@ function draftReset() {
   byId('c-what').value = '';
   PEOPLE.forEach((_, i) => { byId('c-pay-'+i).value = ''; });
 }
+const poolRows = (balance, sign) => balance.map((n, i) => [i, n * sign]).filter(row => row[1] > .005).sort((a, b) => b[1] - a[1]);
+function poolHtml(balance) {
+  const pay = poolRows(balance, -1), take = poolRows(balance, 1);
+  if (!pay.length) return '';
+  const line = verb => ([i, n]) => '<li><b>'+PEOPLE[i]+'</b> '+verb+' '+UNIT+' '+money(n)+'</li>';
+  return '<h4>To settle up through one pool</h4><p class="c-fine">Pool total '+UNIT+' '+money(sum(pay.map(row => row[1])))+'. Nobody pays anyone directly.</p>'
+    +'<div class="c-pool"><div><span>Pay into the pool</span><ul class="c-pays">'+pay.map(line('pays in')).join('')+'</ul></div><div><span>Take from the pool</span><ul class="c-pays">'+take.map(line('takes out')).join('')+'</ul></div></div>';
+}
 function renderCosts() {
   const {c, total, paid, share, balance, pays} = costSplit();
   costPreview();
@@ -1809,13 +1821,13 @@ function renderCosts() {
   byId('cost-summary').innerHTML = '<div class="c-total"><div><span>Total spent</span><b>'+UNIT+' '+money(total)+'</b></div><div><span>Expenses</span><b>'+list.length+'</b></div></div>'
     +PEOPLE.map((name, i) => '<div class="c-person"><b>'+name+'</b><div class="c-nums"><span>Paid <b>'+money(paid[i])+'</b></span><span>Share <b>'+money(share[i])+'</b></span>'
       +'<span class="c-bal'+(balance[i] > .005 ? ' plus' : balance[i] < -.005 ? ' minus' : '')+'">'+(balance[i] > .005 ? 'Gets back '+money(balance[i]) : balance[i] < -.005 ? 'Owes '+money(-balance[i]) : 'Settled')+'</span></div></div>').join('')
-    +(pays.length ? '<h4>To settle up</h4><ul class="c-pays">'+pays.map(([from, to, n]) => '<li><b>'+PEOPLE[from]+'</b> pays <b>'+PEOPLE[to]+'</b> '+UNIT+' '+money(n)+'</li>').join('')+'</ul>' : '');
+    +poolHtml(balance);
 }
 function costText() {
   const {c, total, paid, share, balance, pays} = costSplit();
   return ['Umrah trip costs', 'Total: '+UNIT+' '+money(total)]
     .concat(PEOPLE.map((name, i) => name+': paid '+money(paid[i])+', share '+money(share[i])+', '+(balance[i] > .005 ? 'gets back '+money(balance[i]) : balance[i] < -.005 ? 'owes '+money(-balance[i]) : 'settled')),
-      pays.length ? ['', 'To settle up:'].concat(pays.map(([from, to, n]) => '- '+PEOPLE[from]+' pays '+PEOPLE[to]+' '+UNIT+' '+money(n))) : [],
+      poolRows(balance, -1).length ? ['', 'Settle up through the pool ('+UNIT+' '+money(sum(poolRows(balance, -1).map(row => row[1])))+'):'].concat(poolRows(balance, -1).map(([i, n]) => '- '+PEOPLE[i]+' pays in '+money(n)), poolRows(balance, 1).map(([i, n]) => '- '+PEOPLE[i]+' takes out '+money(n))) : [],
       c.items.length ? ['', 'History:'].concat(costOrder(c.items).map(item => '- '+(item.day ? dShort(new Date(item.day+'T00:00:00Z'))+' ' : '')+item.what+': '+UNIT+' '+money(item.amt)+', paid by '+paidLine(item)+'; '+splitLine(item)+' ('+item.h.map((n, i) => n > 0 ? SHORT[i]+(isEqual(item.h) ? '' : ' ×'+n) : '').filter(Boolean).join(', ')+')')) : []).join('\n');
 }
 function mergeCosts(data) {
