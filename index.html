@@ -329,6 +329,7 @@ button.spot:hover span,button.spot:focus-visible span{background:var(--mint)}
 .cx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .cx-edit,.cx-del{border-radius:100px;background:var(--mint);color:var(--green);padding:8px 16px;min-height:44px;font-size:.86rem;font-weight:700;margin:10px 6px 0 0}
 .cx-del{background:#f4ece6;color:#9a4a1b}
+.cx-ask{margin:10px 0 0;font-size:.9rem;font-weight:700;color:#9a4a1b}
 .cx-toggle{display:grid;grid-template-columns:1fr 1fr;background:#e7ece4;border-radius:12px;padding:4px;gap:4px;margin:14px 0}
 .cx-set-total{background:var(--mint);padding:15px;border-radius:13px;margin:12px 0}
 .cx-set-total strong{display:block;font-size:1.9rem;color:var(--green);line-height:1.25;letter-spacing:-.04em}
@@ -1785,7 +1786,7 @@ const sum = list => list.reduce((a, b) => a + b, 0), cents = n => Math.round(Num
 const money = n => (n / 100).toLocaleString('en-GB', {minimumFractionDigits:2, maximumFractionDigits:2}), qr = n => UNIT+' '+money(n);
 const headList = list => PEOPLE.map((_, i) => { const n = Math.round(Number((list || [])[i])); return Number.isFinite(n) ? clamp(n, 0, 15) : 0; });
 const draft = {out:PEOPLE.map(() => false), heads:null, edit:''};
-const view = {tab:'overview', method:'direct', account:'all'};
+const view = {tab:'overview', method:'direct', account:'all', ask:''};
 const isEqual = h => h.every(n => n <= 1);
 const draftShares = c => { if (!draft.heads) draft.heads = c.heads.slice(); return c.mode === 'head' ? draft.heads.slice() : draft.out.map(out => out ? 0 : 1); };
 const today = () => { const now = new Date(); return now.getFullYear()+'-'+String(now.getMonth() + 1).padStart(2, '0')+'-'+String(now.getDate()).padStart(2, '0'); };
@@ -1921,7 +1922,7 @@ function expenseRow(item) {
   return '<details class="cx-exp" data-id="'+item.id+'"><summary><span class="cx-av" aria-hidden="true" style="background:'+CAT_TINT[mark]+'26;color:'+CAT_TINT[mark]+'">'+CAT_MARK[mark]+'</span><div class="cx-flex"><span class="cx-exp-title">'+esc(item.what)+'</span><span class="cx-label">Paid by '+payers(item)+'</span></div><span class="cx-amount">'+qr(itemTotal(item))+'</span><span class="cx-chevron" aria-hidden="true">⌄</span></summary>'
     +'<div class="cx-exp-detail"><span class="cx-label">'+item.category+' · '+splitWords(item)+'</span><table class="cx-table"><thead><tr><th scope="col">Family</th><th scope="col">Paid</th><th scope="col">Share</th></tr></thead><tbody>'
     +PEOPLE.map((_, i) => '<tr><td>'+SHORT[i]+(!isEqual(item.h) && item.h[i] ? ' ×'+item.h[i] : '')+'</td><td>'+(paid[i] ? money(paid[i]) : '–')+'</td><td>'+(part[i] ? money(part[i]) : '–')+'</td></tr>').join('')
-    +'<tr><td><b>Total</b></td><td><b>'+money(sum(paid))+'</b></td><td><b>'+money(sum(part))+'</b></td></tr></tbody></table><button class="cx-edit" type="button" data-cost-edit="'+item.id+'">Edit</button><button class="cx-del" type="button" data-cost-del="'+item.id+'">Delete</button></div></details>';
+    +'<tr><td><b>Total</b></td><td><b>'+money(sum(paid))+'</b></td><td><b>'+money(sum(part))+'</b></td></tr></tbody></table>'+(view.ask === item.id ? '<p class="cx-ask">Delete this expense for good?</p><button class="cx-del" type="button" data-cost-del-yes="'+item.id+'">Yes, delete</button><button class="cx-edit" type="button" data-cost-keep="1">Keep it</button>' : '<button class="cx-edit" type="button" data-cost-edit="'+item.id+'">Edit</button><button class="cx-del" type="button" data-cost-del="'+item.id+'">Delete</button>')+'</div></details>';
 }
 function renderExpenses(m) {
   const who = byId('cx-person').value, kind = byId('cx-filter').value, p = Number(who);
@@ -2079,9 +2080,11 @@ byId('costs').addEventListener('click', event => {
     save();
     return formOpen(true);
   }
-  if (data.costDel) {
-    const item = c.items.find(row => row.id === data.costDel);
-    if (!item || !window.confirm('Delete “'+item.what+'” ('+qr(itemTotal(item))+')?')) return;
+  if (data.costDel || data.costKeep) { view.ask = data.costDel || ''; return renderExpenses(costSplit()); }
+  if (data.costDelYes) {
+    const item = c.items.find(row => row.id === data.costDelYes);
+    view.ask = '';
+    if (!item) return;
     c.gone.push(item.id);
     if (draft.edit === item.id) { draftReset(); formOpen(false); }
     costNote('Deleted: '+item.what+' · '+qr(itemTotal(item)));
