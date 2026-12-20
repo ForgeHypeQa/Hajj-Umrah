@@ -2014,7 +2014,7 @@ function costCsv() {
   costNote('Saved Umrah_trip_costs.csv to your downloads.');
 }
 /* Five seeded expenses were first typed on one phone under other IDs. They are matched by payments and split so they are not added twice. */
-const softSeed = ['d18uber001', 'd18park001', 'd18lunch01', 'd16lunch01', 'd16dinner3'];
+const softSeed = ['d18uber001', 'd18park001', 'd18lunch01', 'd16lunch01', 'd16dinner3', 'd20kids001'];
 const sameMoney = (x, y) => itemPaid(x).join() === itemPaid(y).join() && x.h.join() === y.h.join();
 function mergeCosts(data) {
   const c = costState();
@@ -2144,7 +2144,8 @@ const costSeed = {g:['d16dinner1', 'd16bazar01'], i:[
   ['d18park001', 'Shaon parking', [17, 0, 0, 0], 'SAR', [0, 1, 0, 0], '2026-12-18'],
   ['d18lunch01', '16 dec - lunch', [0, 0, 105, 0], 'SAR', [1, 0, 1, 1], '2026-12-18'],
   ['d16lunch01', 'Lunch', [0, 0, 124, 0], 'SAR', [0, 1, 1, 0], '2026-12-16'],
-  ['d16dinner3', 'Dinner', [130, 0, 0, 0], 'SAR', [1, 1, 1, 1], '2026-12-16']
+  ['d16dinner3', 'Dinner', [130, 0, 0, 0], 'SAR', [1, 1, 1, 1], '2026-12-16'],
+  ['d20kids001', 'Kids’ lunch, KFC', [0, 0, 157, 0], 'SAR', [1, 1, 1, 0], '2026-12-20']
 ]};
 let costLinkNote = '';
 try {
