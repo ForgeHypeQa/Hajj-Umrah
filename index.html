@@ -1806,7 +1806,7 @@ function cleanCost(item, heads) {
   }
   const amt = cents(sum(pay)), h = headList(Array.isArray(item.h) ? item.h : heads), what = String(item.what || '').trim().slice(0, 60) || 'Expense';
   if (pay.some(n => !(n >= 0) || n > 9999999) || !(amt > 0) || !h.some(n => n > 0)) return null;
-  return {id:item.id, what, pay, amt, cur:item.cur === 'QAR' ? 'QAR' : 'SAR', h, day:/^\d{4}-\d{2}-\d{2}$/.test(item.day) ? item.day : '', category:CATS.includes(item.category) ? item.category : categoryOf(what)};
+  return {id:item.id, what, pay, amt, cur:item.cur === 'QAR' ? 'QAR' : 'SAR', h, day:/^\d{4}-\d{2}-\d{2}$/.test(item.day) ? item.day : '', category:CATS.includes(item.category) || item.category === 'Payment' ? item.category : categoryOf(what)};
 }
 function costState() {
   const c = state.costs && typeof state.costs === 'object' ? state.costs : (state.costs = {});
@@ -1837,28 +1837,25 @@ function wholeSet(values, target) {
   for (let left = clamp(goal - sum(base), 0, values.length), n = 0; n < left; n++) base[order[n].i]++;
   return base.map(n => n * 100);
 }
+/* A payment is money one family handed another to settle up. It is not a trip expense: it only moves balances. */
+const isPay = item => item.category === 'Payment', payFrom = item => item.pay.findIndex(n => n > 0), payTo = item => item.h.findIndex(n => n > 0);
+const spentItems = items => items.filter(item => !isPay(item)), payItems = items => items.filter(isPay);
 const itemWhole = item => { const total = whole(itemTotal(item)); return {total, paid:wholeSet(itemPaid(item), total), share:wholeSet(itemShares(item), total)}; };
 function costSplit() {
   const c = costState(), paid = PEOPLE.map(() => 0), share = PEOPLE.map(() => 0);
-  for (const item of c.items) {
+  for (const item of spentItems(c.items)) {
     const part = itemShares(item);
     itemPaid(item).forEach((n, i) => { paid[i] += n; share[i] += part[i]; });
   }
+  const sent = PEOPLE.map(() => 0), got = PEOPLE.map(() => 0);
+  for (const item of payItems(c.items)) { const n = whole(itemTotal(item)); sent[payFrom(item)] += n; got[payTo(item)] += n; }
   const exact = {total:sum(paid), paid:paid.slice(), share:share.slice(), balance:paid.map((n, i) => n - share[i])};
-  const total = whole(exact.total), paidW = wholeSet(paid, total), shareW = wholeSet(share, total), balance = paidW.map((n, i) => n - shareW[i]);
+  const total = whole(exact.total), paidW = wholeSet(paid, total), shareW = wholeSet(share, total), balance = paidW.map((n, i) => n - shareW[i] + sent[i] - got[i]);
   const owes = balance.map((n, i) => ({i, n:-n})).filter(row => row.n > 0).sort((a, b) => b.n - a.n || a.i - b.i);
   const gets = balance.map((n, i) => ({i, n})).filter(row => row.n > 0).sort((a, b) => b.n - a.n || a.i - b.i);
-  const pays = [];
-  let a = 0, b = 0;
-  while (a < owes.length && b < gets.length) {
-    const n = Math.min(owes[a].n, gets[b].n);
-    pays.push([owes[a].i, gets[b].i, n]);
-    owes[a].n -= n;
-    gets[b].n -= n;
-    if (!owes[a].n) a++;
-    if (!gets[b].n) b++;
-  }
-  return {c, total, paid:paidW, share:shareW, balance, pays, due:sum(balance.filter(n => n < 0).map(n => -n)), exact};
+  const hub = gets.length ? gets[0].i : -1;
+  const pays = owes.map(row => [row.i, hub, row.n]).concat(gets.slice(1).map(row => [hub, row.i, row.n])).filter(row => hub >= 0 && row[2] > 0);
+  return {c, total, paid:paidW, share:shareW, balance, sent, got, hub, pays, due:sum(balance.filter(n => n < 0).map(n => -n)), exact};
 }
 const costOrder = list => list.slice().sort((x, y) => (y.day + y.id).localeCompare(x.day + x.id));
 const payers = item => item.pay.map((n, i) => n > 0 ? SHORT[i] : '').filter(Boolean).join(', ');
@@ -1920,7 +1917,7 @@ function renderOverview(m) {
   const hotel = (cats.find(row => row.name === 'Hotel') || {shown:0}).shown;
   const days = c.items.map(item => item.day).filter(Boolean).sort();
   byId('cx-subtitle').textContent = (days.length ? (days[0] === days[days.length - 1] ? dayLabel(days[0]) : dayLabel(days[0])+' to '+dayLabel(days[days.length - 1]))+' '+days[days.length - 1].slice(0, 4)+' · ' : '')+PEOPLE.length+' families';
-  byId('cx-dashboard').innerHTML = '<div class="cx-hero"><div><small>Total trip expenses</small><div class="cx-big"><span>'+UNIT+'</span> '+money(total)+'</div><small>'+c.items.length+(c.items.length === 1 ? ' expense' : ' expenses')+' · '+PEOPLE.length+' families</small></div>'
+  byId('cx-dashboard').innerHTML = '<div class="cx-hero"><div><small>Total trip expenses</small><div class="cx-big"><span>'+UNIT+'</span> '+money(total)+'</div><small>'+spentItems(c.items).length+(spentItems(c.items).length === 1 ? ' expense' : ' expenses')+' · '+PEOPLE.length+' families</small></div>'
     +'<div class="cx-hero-bottom"><div><small>Hotel</small><b>'+qr(hotel)+'</b></div><div><small>Everything else</small><b>'+qr(total - hotel)+'</b></div></div></div>'
     +'<div class="cx-grid"><div class="card"><div class="cx-head"><h3>Family balances</h3><button type="button" class="cx-link" data-cx-goto="accounts">View accounts</button></div><div class="cx-lines">'
     +PEOPLE.map((name, i) => '<div class="cx-lineitem">'+avatar(i)+'<div class="cx-flex"><b>'+name+'</b><span class="cx-label '+tone(balance[i])+'">'+balanceWord(balance[i])+'</span></div><strong class="'+tone(balance[i])+'">'+qr(Math.abs(balance[i]))+'</strong></div>').join('')
@@ -1929,6 +1926,9 @@ function renderOverview(m) {
     +(cats.map(row => '<div class="cx-cat"><span class="cx-dot" style="background:'+CAT_TINT[row.i]+'"></span><span>'+row.name+'</span><b>'+money(row.shown)+'</b><span class="cx-pct">'+Math.round(row.total / exact * 100)+'%</span></div><div class="cx-track"><i style="background:'+CAT_TINT[row.i]+';width:'+(row.total / exact * 100).toFixed(2)+'%"></i></div>').join('') || '<p class="cx-set-note">No expenses yet. Tap “Add expense” to start.</p>')+'</div></div>';
 }
 function expenseRow(item) {
+  if (isPay(item)) return '<details class="cx-exp" data-id="'+item.id+'"><summary><span class="cx-av" aria-hidden="true" style="background:#367d6526;color:#367d65">P</span><div class="cx-flex"><span class="cx-exp-title">'+esc(item.what)+'</span><span class="cx-label">Payment · '+SHORT[payFrom(item)]+' to '+SHORT[payTo(item)]+'</span></div><span class="cx-amount">'+qr(whole(itemTotal(item)))+'</span><span class="cx-chevron" aria-hidden="true">⌄</span></summary>'
+    +'<div class="cx-exp-detail"><p class="cx-set-note">'+PEOPLE[payFrom(item)]+' paid '+PEOPLE[payTo(item)]+' '+qr(whole(itemTotal(item)))+' towards settling up. Not a trip expense: it lowers what '+SHORT[payFrom(item)]+' owes and what '+SHORT[payTo(item)]+' gets back.</p>'
+    +(view.ask === item.id ? '<p class="cx-ask">Delete this payment for good?</p><button class="cx-del" type="button" data-cost-del-yes="'+item.id+'">Yes, delete</button><button class="cx-edit" type="button" data-cost-keep="1">Keep it</button>' : '<button class="cx-del" type="button" data-cost-del="'+item.id+'">Delete</button>')+'</div></details>';
   const {total, paid, share:part} = itemWhole(item), mark = CATS.indexOf(item.category);
   return '<details class="cx-exp" data-id="'+item.id+'"><summary><span class="cx-av" aria-hidden="true" style="background:'+CAT_TINT[mark]+'26;color:'+CAT_TINT[mark]+'">'+CAT_MARK[mark]+'</span><div class="cx-flex"><span class="cx-exp-title">'+esc(item.what)+'</span><span class="cx-label">Paid by '+payers(item)+'</span></div><span class="cx-amount">'+qr(total)+'</span><span class="cx-chevron" aria-hidden="true">⌄</span></summary>'
     +'<div class="cx-exp-detail"><span class="cx-label">'+item.category+' · '+splitWords(item)+'</span><table class="cx-table"><thead><tr><th scope="col">Family</th><th scope="col">Paid</th><th scope="col">Share</th></tr></thead><tbody>'
@@ -1945,12 +1945,12 @@ function renderExpenses(m) {
     : '<div class="cx-filter-summary"><div><span class="cx-label">'+SHORT[p]+' paid</span><b>'+qr(kind === 'all' ? m.paid[p] : sum(items.map(item => itemPaid(item)[p])))+'</b></div><div><span class="cx-label">'+SHORT[p]+'’s share</span><b>'+qr(kind === 'all' ? m.share[p] : sum(items.map(item => itemShares(item)[p])))+'</b></div></div>';
   byId('cost-list').innerHTML = [...new Set(items.map(item => item.day))].map(day => {
     const list = items.filter(item => item.day === day);
-    return '<div class="cx-day"><span>'+dayLabel(day)+'</span><span>'+qr(sum(list.map(item => whole(itemTotal(item)))))+'</span></div>'+list.map(expenseRow).join('');
+    return '<div class="cx-day"><span>'+dayLabel(day)+'</span><span>'+qr(sum(spentItems(list).map(item => whole(itemTotal(item)))))+'</span></div>'+list.map(expenseRow).join('');
   }).join('') || '<p class="cx-set-note">'+(m.c.items.length ? 'No expenses match these filters.' : 'No expenses yet. Tap “Add expense” to start.')+'</p>';
   byId('cost-list').querySelectorAll('details').forEach(node => { node.open = open.has(node.dataset.id); });
 }
 function renderAccounts(m) {
-  const {c, paid, share, balance} = m, one = view.account === 'all' ? -1 : Number(view.account);
+  const {c, paid, share, balance, sent, got} = m, one = view.account === 'all' ? -1 : Number(view.account);
   const cards = PEOPLE.map((name, i) => '<div class="card cx-acct"><div class="cx-head">'+avatar(i)+'<b>'+name+'</b></div><span class="cx-label '+tone(balance[i])+'">'+balanceWord(balance[i])+'</span><div class="cx-amt '+tone(balance[i])+'">'+qr(Math.abs(balance[i]))+'</div>'
     +'<div class="cx-dual"><div><span class="cx-label">Paid</span><strong>'+money(paid[i])+'</strong></div><div><span class="cx-label">Share</span><strong>'+money(share[i])+'</strong></div></div><button type="button" class="cx-link" data-cx-account="'+i+'" aria-pressed="'+(one === i)+'">View statement</button></div>').join('');
   let body;
@@ -1960,21 +1960,21 @@ function renderAccounts(m) {
     const line = (label, values, strong) => '<tr><td>'+(strong ? '<b>'+label+'</b>' : label)+'</td>'+values.map(n => '<td>'+(strong ? '<b>'+n+'</b>' : n)+'</td>').join('')+'</tr>';
     body = '<p class="cx-label">Each family’s share by category · '+UNIT+'</p><div class="cx-scroll"><table class="cx-table cx-wide"><thead><tr><th scope="col">Category</th>'+SHORT.map(name => '<th scope="col">'+name+'</th>').join('')+'<th scope="col">Total</th></tr></thead><tbody>'
       +cats.map((name, at) => { const row = cells.map(column => column[at]); return line(name, row.concat(sum(row)).map(money)); }).join('')
-      +line('Share', share.concat(sum(share)).map(money), true)+line('Paid', paid.concat(sum(paid)).map(money), true)
+      +line('Share', share.concat(sum(share)).map(money), true)+line('Paid', paid.concat(sum(paid)).map(money), true)+(sum(sent) ? line('Payments made', sent.concat(sum(sent)).map(n => n ? '+'+money(n) : '–')) + line('Payments received', got.concat(sum(got)).map(n => n ? '−'+money(n) : '–')) : '')
       +line('Balance', balance.map(n => (n > 0 ? '+' : n < 0 ? '−' : '')+money(Math.abs(n))).concat(money(sum(balance))), true)+'</tbody></table></div>'
       +'<p class="cx-set-note">A plus balance gets money back. A minus balance owes. Amounts are rounded to whole QR.</p>';
   } else {
-    const rows = costOrder(c.items).filter(item => item.pay[one] > 0 || item.h[one] > 0).reverse();
+    const rows = spentItems(costOrder(c.items)).filter(item => item.pay[one] > 0 || item.h[one] > 0).reverse(), moves = payItems(costOrder(c.items)).filter(item => payFrom(item) === one || payTo(item) === one).reverse();
     const paidLine = wholeSet(rows.map(item => itemPaid(item)[one]), paid[one]), shareLine = wholeSet(rows.map(item => itemShares(item)[one]), share[one]);
     body = '<p class="cx-label">Every expense '+SHORT[one]+' paid for or shares · '+UNIT+'</p><div class="cx-scroll"><table class="cx-table"><thead><tr><th scope="col">Expense</th><th scope="col">Paid</th><th scope="col">Share</th></tr></thead><tbody>'
       +rows.map((item, at) => '<tr><td>'+esc(item.what)+'<span class="cx-label">'+dayLabel(item.day)+'</span></td><td>'+(paidLine[at] ? money(paidLine[at]) : '–')+'</td><td>'+(shareLine[at] ? money(shareLine[at]) : '–')+'</td></tr>').join('')
-      +'<tr><td><b>Total</b></td><td><b>'+money(paid[one])+'</b></td><td><b>'+money(share[one])+'</b></td></tr><tr><td><b>'+balanceWord(balance[one])+'</b></td><td colspan="2"><b class="'+tone(balance[one])+'">'+qr(Math.abs(balance[one]))+'</b></td></tr></tbody></table></div>'
+      +'<tr><td><b>Total</b></td><td><b>'+money(paid[one])+'</b></td><td><b>'+money(share[one])+'</b></td></tr>'+moves.map(item => '<tr><td>'+(payFrom(item) === one ? 'Paid '+SHORT[payTo(item)] : 'Received from '+SHORT[payFrom(item)])+'<span class="cx-label">'+dayLabel(item.day)+'</span></td><td colspan="2">'+(payFrom(item) === one ? '+' : '−')+money(whole(itemTotal(item)))+'</td></tr>').join('')+'<tr><td><b>'+balanceWord(balance[one])+'</b></td><td colspan="2"><b class="'+tone(balance[one])+'">'+qr(Math.abs(balance[one]))+'</b></td></tr></tbody></table></div>'
       +'<p class="cx-set-note">Amounts are rounded to whole QR.</p><button type="button" class="secondary cx-small" data-cx-person-exp="'+one+'">See these in Expenses</button>';
   }
   byId('cx-account-body').innerHTML = '<div class="cx-account-grid">'+cards+'</div><div class="card" id="cx-statement"><div class="cx-head"><h3>'+(one < 0 ? 'Consolidated statement' : PEOPLE[one]+'’s statement')+'</h3>'+(one < 0 ? '' : '<button type="button" class="cx-link" data-cx-account="all">All families</button>')+'</div>'+body+'</div>';
 }
 function renderSettle(m) {
-  const {balance, pays, due} = m, direct = view.method === 'direct';
+  const {balance, pays, due, hub} = m, direct = view.method === 'direct';
   document.querySelectorAll('[data-cx-method]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cxMethod === view.method)));
   const side = (sign, title) => '<div class="cx-pool-section'+(sign > 0 ? ' receive' : '')+'"><b>'+title+'</b>'+balance.map((n, i) => [i, n * sign]).filter(row => row[1] > 0).sort((a, b) => b[1] - a[1])
     .map(([i, n]) => '<div class="cx-lineitem">'+avatar(i)+'<span class="cx-flex">'+PEOPLE[i]+'</span><strong class="'+(sign > 0 ? 'cx-pos' : 'cx-neg')+'">'+qr(n)+'</strong></div>').join('')+'</div>';
@@ -1982,7 +1982,7 @@ function renderSettle(m) {
     +(!due ? '<p class="cx-set-note">All balances are settled.</p>' : direct
       ? pays.map(([from, to, n]) => '<div class="cx-transfer"><div><small>Pays</small><b>'+PEOPLE[from]+'</b></div><span aria-hidden="true">→</span><div><small>Receives</small><b>'+PEOPLE[to]+'</b></div><div class="cx-recipient"><span class="cx-label">Amount</span><strong>'+qr(n)+'</strong></div></div>').join('')
       : side(-1, 'Pay into the pool')+side(1, 'Take from the pool'))
-    +'<p class="cx-set-note">'+(direct ? 'The fewest transfers that clear every balance.' : 'Nobody pays anyone directly. What goes into the pool equals what comes out.')+' Amounts are rounded to whole QR. This is a plan, not a record of money already sent.</p>';
+    +'<p class="cx-set-note">'+(direct ? 'Everyone who owes pays '+(hub >= 0 ? PEOPLE[hub] : 'the family owed most')+', who then pays the others what they are owed.' : 'Nobody pays anyone directly. What goes into the pool equals what comes out.')+' Amounts are rounded to whole QR. This is a plan, not a record of money already sent.</p>';
 }
 function renderCosts() {
   const m = costSplit();
@@ -1998,7 +1998,7 @@ function costText() {
     .concat(PEOPLE.map((name, i) => name+': paid '+money(paid[i])+', share '+money(share[i])+', '+balanceWord(balance[i]).toLowerCase()+(balance[i] ? ' '+money(Math.abs(balance[i])) : '')),
       !due ? [] : view.method === 'direct' ? ['', 'To settle up:'].concat(pays.map(([from, to, n]) => '- '+PEOPLE[from]+' pays '+PEOPLE[to]+' '+qr(n)))
         : ['', 'Settle up through the pool ('+qr(due)+'):'].concat(balance.map((n, i) => n < 0 ? '- '+PEOPLE[i]+' pays in '+money(-n) : '').filter(Boolean), balance.map((n, i) => n > 0 ? '- '+PEOPLE[i]+' takes out '+money(n) : '').filter(Boolean)),
-      c.items.length ? ['', 'History:'].concat(costOrder(c.items).map(item => '- '+dayLabel(item.day)+' '+item.what+': '+qr(itemWhole(item).total)+', paid by '+itemWhole(item).paid.map((n, i) => item.pay[i] > 0 ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(' · ')+'; '+splitWords(item).toLowerCase()+' ('+itemWhole(item).share.map((n, i) => n ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(', ')+')')) : []).join('\n');
+      c.items.length ? ['', 'History:'].concat(costOrder(c.items).map(item => isPay(item) ? '- '+dayLabel(item.day)+' '+PEOPLE[payFrom(item)]+' paid '+PEOPLE[payTo(item)]+' '+qr(whole(itemTotal(item)))+' (settling up)' : '- '+dayLabel(item.day)+' '+item.what+': '+qr(itemWhole(item).total)+', paid by '+itemWhole(item).paid.map((n, i) => item.pay[i] > 0 ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(' · ')+'; '+splitWords(item).toLowerCase()+' ('+itemWhole(item).share.map((n, i) => n ? SHORT[i]+' '+money(n) : '').filter(Boolean).join(', ')+')')) : []).join('\n');
 }
 function costCsv() {
   const rows = [['Date', 'Expense', 'Category', 'Split', 'Total '+UNIT].concat(SHORT.map(name => name+' paid'), SHORT.map(name => name+' share'))]
@@ -2145,7 +2145,8 @@ const costSeed = {g:['d16dinner1', 'd16bazar01'], i:[
   ['d18lunch01', '16 dec - lunch', [0, 0, 105, 0], 'SAR', [1, 0, 1, 1], '2026-12-18'],
   ['d16lunch01', 'Lunch', [0, 0, 124, 0], 'SAR', [0, 1, 1, 0], '2026-12-16'],
   ['d16dinner3', 'Dinner', [130, 0, 0, 0], 'SAR', [1, 1, 1, 1], '2026-12-16'],
-  ['d20kids001', 'Kids’ lunch, KFC', [0, 0, 157, 0], 'SAR', [1, 1, 1, 0], '2026-12-20']
+  ['d20kids001', 'Kids’ lunch, KFC', [0, 0, 157, 0], 'SAR', [1, 1, 1, 0], '2026-12-20'],
+  ['d20pay0001', 'Azad paid Arif', [0, 0, 260, 0], 'SAR', [0, 1, 0, 0], '2026-12-20', 'Payment']
 ]};
 let costLinkNote = '';
 try {
